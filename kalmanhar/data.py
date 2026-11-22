@@ -60,9 +60,13 @@ def subject_split(subjects, seed, fixed_test=None):
     return train, val, test
 
 
-def prepare_dataset(root, seed):
+def prepare_dataset(root, seed, dataset=None):
     """-> (data, class_names, metadata); data[k] = (X[N,T,C] normalised, y, subject)."""
-    X, y, subject, official_test, classes = load_uci(root)
+    if dataset is None or dataset == "uci_har":
+        X, y, subject, official_test, classes = load_uci(root)
+    else:
+        from . import datasets
+        X, y, subject, official_test, classes = datasets.load_raw(dataset)
     train_s, val_s, test_s = subject_split(subject, seed, official_test)
     masks = {k: np.isin(subject, s) for k, s in
              (("train", train_s), ("val", val_s), ("test", test_s))}
@@ -78,7 +82,7 @@ def prepare_dataset(root, seed):
 
 
 def load(seed):
-    return prepare_dataset(cfg.UCI_ROOT, seed)
+    return prepare_dataset(cfg.UCI_ROOT, seed, cfg.DATASET)
 
 
 def load_official_split():

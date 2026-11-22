@@ -1,19 +1,18 @@
 """Continuous-stream view of UCI-HAR windows.
 
-UCI-HAR windows are 128 samples with 50% overlap and are stored in time order per
-subject. Runs of consecutive overlapping windows can be stitched back into a
+Windows have 50% overlap and are stored in time order per subject (all datasets). Runs of consecutive overlapping windows can be stitched back into a
 continuous recording (detected from raw samples only, never from labels), so a
 corruption can be applied once per sample and shared by overlapping windows,
 as it would be on a real sensor.
 """
 import numpy as np
 
-HALF = 64
 
 
 def find_runs(X, subject):
     """Return run_id (N,) : windows i,i+1 are in the same run iff they are the same
     subject and the second half of i equals the first half of i+1."""
+    HALF = X.shape[1] // 2
     same = np.array([subject[i] == subject[i + 1] and np.array_equal(X[i, HALF:], X[i + 1, :HALF])
                      for i in range(len(X) - 1)], dtype=bool)
     run_id = np.concatenate(([0], np.cumsum(~same)))
@@ -21,6 +20,7 @@ def find_runs(X, subject):
 
 
 def _stream(X, idx):
+    HALF = X.shape[1] // 2
     return np.concatenate([X[idx, :HALF].reshape(-1, X.shape[-1]), X[idx[-1], HALF:]], axis=0)
 
 
@@ -33,6 +33,7 @@ def corrupt_stream(X, run_id, kind, severity, rng):
         return X.copy()
     out = X.copy()
     T = X.shape[1]
+    HALF = T // 2
     for r in np.unique(run_id):
         idx = np.flatnonzero(run_id == r)
         S = _stream(X, idx).astype(np.float32)

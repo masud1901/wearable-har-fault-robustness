@@ -14,16 +14,22 @@ features**, instead of on the raw signal.
 ## Abstract
 
 Wearable inertial sensors suffer from noise, baseline drift, spikes and missing samples, and it is common practice
-to clean the signal before classification. We ask when that actually helps. On UCI-HAR with strictly subject-wise
-evaluation, we cross three preprocessing steps (Butterworth low-pass, Kalman filtering with fixed and
-blind-adaptive gain, wavelet denoising) with three recognisers (Random Forest on hand-crafted features, 1D-CNN,
-CNN-LSTM) under four synthetic corruption types at three severities, without ever telling a model the severity.
-We further study Kalman filtering of CNN **features**, before pooling (along time inside a window) and after pooling
-(across consecutive windows), as plug-in filters on a trained network and as layers trained end to end, and we add
-training-free temporal-smoothing controls and corruption-aware training to attribute the effects. Reconstruction
-quality is reported but not treated as a proxy for task performance.
+to clean the signal before classification. We ask when that actually helps, and what the best robust pipeline is when
+Kalman filters are one of the available tools. On four datasets (UCI-HAR, MotionSense, WISDM, PAMAP2) with strictly
+subject-wise evaluation, we cross three preprocessing steps (Butterworth low-pass, Kalman filtering with fixed and
+blind-adaptive gain, wavelet denoising) with three recognisers (Random Forest on hand-crafted features, a small
+1D-CNN, a small CNN-LSTM; the networks have about 10-25K parameters) under four synthetic corruption types at three
+severities, without ever telling a model the severity. We further study Kalman filtering of CNN **features** (before
+pooling along time, after pooling across consecutive windows) and of the network's **logits**, as plug-in filters on a
+trained network and as layers trained end to end. Training-free temporal smoothers (EMA, moving average, online HMM)
+and corruption-aware training are the controls. Finally, a validation-only search over backbones (including a tiny
+Transformer), Kalman stages and training regimes picks the best robust pipeline and compares it with the best
+non-Kalman pipeline. Every criterion (accuracy, robustness, worst case, cost) is reported on every dataset.
 
-## Key findings
+## Key findings (preliminary study: UCI-HAR with the original, larger networks)
+
+The numbers in this section come from the first full run (UCI-HAR only, networks of about 0.2-0.3M parameters). The multi-dataset
+run with small networks is described below and its results replace these once published (`results/cross_dataset/`).
 
 Numbers are subject-averaged accuracy on the 9 official test subjects, mean of 5 seeds, severe corruption level unless noted;
 "points" are percentage points; intervals are 95% bootstrap over subjects.
@@ -47,11 +53,12 @@ Numbers are subject-averaged accuracy on the 9 official test subjects, mean of 5
 ## Repository structure
 
 ```
-kalmanhar/            package: data, stream corruption, preprocessing, models, Kalman layers, metrics
-experiments/          one entry point per experiment (tuning, grid, feature-space Kalman, controls, ...)
+kalmanhar/            package: datasets, stream corruption, preprocessing, small models, Kalman layers, temporal stages, metrics
+experiments/          one entry point per experiment (tuning, grid, feature-space Kalman, controls, best-pipeline search, ...)
 analysis/             aggregation, bootstrap CIs, paired tests, figures, LaTeX tables, summary
 configs/              preprocessing hyper-parameters chosen on validation subjects
-scripts/              dataset download
+scripts/              dataset download (UCI-HAR, MotionSense, WISDM, PAMAP2)
+docs/                 literature review (with a claim-and-source table) and its BibTeX file
 notebooks/            Colab notebook: the whole study in one run
 run_all.py            one-go driver: data -> experiments -> analysis -> results_bundle.zip
 tests/                unit tests
@@ -62,55 +69,69 @@ tests/                unit tests
 ```bash
 git clone https://github.com/masud1901/kalman-har-robustness.git && cd kalman-har-robustness
 pip install -r requirements.txt && pip install -e .
-python scripts/download_data.py            # UCI-HAR (CC BY 4.0), ~60 MB, verified 7,352 / 2,947 windows
+python scripts/download_data.py            # UCI-HAR, MotionSense, WISDM, PAMAP2 (~800 MB, PAMAP2 is most of it)
 python -m pytest tests -q
 ```
 
 ## Reproducing the results
 
-**One command** (about 2-3 h on a single T4 GPU; each stage is resumable):
+**One command** (all four datasets, small networks; each stage is resumable):
 
 ```bash
-python run_all.py            # writes results/ and results_bundle.zip (CSV, figures, tables, logs; no models)
-python run_all.py --quick    # ~10 min smoke test of every stage
+python run_all.py                       # writes results/<dataset>/, results/cross_dataset/ and results_bundle.zip (no models)
+python run_all.py --quick               # ~15 min smoke test of every stage on all datasets
+python run_all.py --datasets uci_har    # one dataset only
+python run_all.py --size full           # the original larger networks (slower)
 ```
 
 or open the Colab notebook (badge above), choose a GPU runtime and run all cells; it ends with one zip download.
 
-Output is streamed live: each line is prefixed with the task that printed it (`[grid_s0] ... epoch 10/30 val_acc=...`),
+Output is streamed live: each line is prefixed with the task that printed it (`[wisdm_grid_s0] ... epoch 10/15 val_acc=...`),
 `>> START` / `<< DONE` mark tasks with a progress count, and a heartbeat every minute lists what is running, its last
 output line and a rough ETA (`--quiet` keeps only task starts/finishes and heartbeats). Full logs: `results/logs/`.
 
-| Item | Command | Output (under `results/`) |
+| Item | Command (set `KALMANHAR_DATASET=<name>` or use `run_all.py`) | Output (under `results/<dataset>/`) |
 |---|---|---|
 | Preprocessing tuning (validation subjects only) | `python -m experiments.tune_preprocess` | `tuned_params.json` |
-| Main grid: 5 preprocessing x 3 models x 13 conditions x 5 seeds | `python -m experiments.run_grid` then `python -m analysis.analyze_grid` | `analysis/aggregate.csv`, `paired_vs_none.csv`, `table_severe_accuracy.*`, `fig_*` |
+| Main grid: 5 preprocessing x 3 models x 13 conditions | `python -m experiments.run_grid` then `python -m analysis.analyze_grid` | `analysis/aggregate.csv`, `paired_vs_none.csv`, `table_severe_accuracy.*`, `fig_*` |
 | Feature-space Kalman (pre-pool / post-pool, plug-in / end-to-end) | `python -m experiments.run_feature_kalman` then `python -m analysis.analyze_feature_kalman` | `analysis_feature_kalman/` |
 | Temporal-smoothing controls | `python -m experiments.run_control` then `python -m analysis.analyze_control` | `analysis_feature_kalman/control_*.csv` |
 | Corruption-aware training | `python -m experiments.run_noiseaware` then `python -m analysis.analyze_noiseaware` | `analysis_feature_kalman/noiseaware_*.csv` |
-| Literature comparison (final fit + 561-feature SVM) | `python -m experiments.run_literature` then `python -m analysis.analyze_literature` | `analysis/table_literature.*` |
-| All key numbers | `python -m analysis.summary` | `results_summary.md` |
+| Best-pipeline search (backbones x Kalman/HMM/EMA stages x clean/aug) | `python -m experiments.run_best` then `python -m analysis.analyze_best` | `analysis_best/criteria_table.csv`, `best_vs_nonkalman.csv`, `fig_best_candidates.png` |
+| Literature comparison, UCI-HAR (final fit + 561-feature SVM) | `python -m experiments.run_literature` then `python -m analysis.analyze_literature` | `analysis/table_literature.*` |
+| Per-dataset key numbers | `python -m analysis.summary` | `results_summary.md` |
+| All datasets: criteria, hypotheses H1-H4, average ranks | `python -m analysis.cross_dataset --results-root results` | `results/cross_dataset/` |
 
 ## Method in brief
 
-**Data and protocol.** UCI-HAR raw inertial signals (9 channels, 128 samples, 50 Hz, 6 activities). The official
-subject-disjoint test subjects are kept as test; training subjects are split into train/validation per seed;
-normalisation uses training subjects only. Metrics are accuracy and macro-F1 averaged over test subjects, with 95%
-bootstrap intervals over subjects and paired comparisons against no preprocessing. Five seeds.
+**Datasets and protocol.** UCI-HAR (30 subjects, 9 channels, 128-sample windows at 50 Hz), MotionSense (24 subjects, 9 channels, 50 Hz),
+WISDM v1.1 (36 users, accelerometer only, 20 Hz, 64-sample windows) and PAMAP2 (9 subjects, hand/chest/ankle IMUs = 18 channels,
+resampled to 50 Hz). Windows overlap by 50%. Test subjects are fixed per dataset (UCI-HAR: the official split; others: every third
+subject); validation subjects are drawn per seed; normalisation uses training subjects only. Metrics are accuracy and macro-F1 averaged
+over test subjects, with 95% bootstrap intervals over subjects and paired comparisons against no preprocessing. Five seeds on UCI-HAR, three on the others.
 
 **Corruptions** (synthetic stress tests; severity is never given to any model): Gaussian noise (15/5/0 dB), baseline
 drift (0.25/0.75/1.5), spikes (rate/magnitude), and missing samples (5/15/30% of a window, zero-filled, no mask).
 
 **Preprocessing**: Butterworth low-pass; random-walk Kalman filter with a fixed gain or with a blind per-window noise
-estimate and innovation gating; wavelet soft-thresholding. All parameters are tuned on validation subjects only.
+estimate and innovation gating; wavelet soft-thresholding. All parameters are tuned per dataset on validation subjects only.
 
-**Models**: Random Forest on about 160 hand-crafted time/frequency features, 1D-CNN, CNN-LSTM.
+**Models** (small, about 10-25K parameters): Random Forest on about 160 hand-crafted time/frequency features; a depthwise-separable
+1D-CNN; a CNN-LSTM; in the best-pipeline search also a tiny Transformer encoder.
 
-**Feature-space Kalman**: a Kalman stage on CNN features, either along time on the pre-pool feature map, or across
-consecutive windows on the pooled vector (reset only at subject boundaries, never on labels). For these experiments
-corruption is applied to the stitched continuous stream, so overlapping windows share the same noise.
+**Feature-space and logit-space Kalman**: a Kalman stage on CNN features, either along time on the pre-pool feature map, or across
+consecutive windows on the pooled vector (reset only at subject boundaries, never on labels); or a Kalman filter on the logits with the
+network's inference as the measurement and its entropy as measurement noise. Corruption is applied to the stitched continuous stream,
+so overlapping windows share the same noise.
 
-## Results
+**Best-pipeline search**: every candidate (backbone x {none, signal Kalman, trained post-pool Kalman layer, EMA, moving average, HMM,
+logit Kalman} x {clean, corruption-aware training}) gets a validation score; the best Kalman-family and best non-Kalman candidates are
+chosen on validation subjects only and compared on the test subjects with paired intervals.
+
+**Criteria reported on every dataset**: clean accuracy and macro-F1, mean accuracy over the 12 corruption conditions, worst-condition and
+worst-subject accuracy, parameters, MACs, CPU latency, training time, paired deltas with confidence intervals, average rank across datasets.
+
+## Results (preliminary study: UCI-HAR, original networks)
 
 Everything below is generated by `python -m analysis.summary` (`results_summary.md` in the bundle). The numbers come from one
 run on a Colab T4 GPU (commit `b01ba45`).
@@ -181,8 +202,12 @@ changed sign (fixed gain: -0.5 vs +7.1 on noise). We therefore treat the Kalman-
 
 ## Acknowledgments and data
 
-UCI-HAR: D. Anguita, A. Ghio, L. Oneto, X. Parra, J. L. Reyes-Ortiz, *A Public Domain Dataset for Human Activity
-Recognition Using Smartphones*, ESANN 2013 (CC BY 4.0, <https://archive.ics.uci.edu/dataset/240>).
+- UCI-HAR: D. Anguita, A. Ghio, L. Oneto, X. Parra, J. L. Reyes-Ortiz, *A Public Domain Dataset for Human Activity Recognition Using Smartphones*, ESANN 2013 (CC BY 4.0, <https://archive.ics.uci.edu/dataset/240>).
+- MotionSense: M. Malekzadeh, R. G. Clegg, A. Cavallaro, H. Haddadi, *Mobile Sensor Data Anonymization*, IoTDI 2019 (<https://github.com/mmalekzadeh/motion-sense>).
+- WISDM v1.1: J. R. Kwapisz, G. M. Weiss, S. A. Moore, *Activity Recognition using Cell Phone Accelerometers*, SIGKDD Explorations 2011 (<https://www.cis.fordham.edu/wisdm/dataset.php>).
+- PAMAP2: A. Reiss, D. Stricker, *Introducing a New Benchmarked Dataset for Activity Monitoring*, ISWC 2012 (CC BY 4.0, <https://archive.ics.uci.edu/dataset/231>).
+
+The datasets are downloaded from their original hosts by `scripts/download_data.py`; none is redistributed here. See `docs/literature_review.md` for the literature this work builds on.
 
 ## License
 

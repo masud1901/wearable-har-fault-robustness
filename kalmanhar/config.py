@@ -5,7 +5,11 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UCI_ROOT = os.environ.get("KALMANHAR_DATA", os.path.join(ROOT, "data", "UCI HAR Dataset"))
 OUT_DIR = os.path.join(ROOT, "results")
-FS = 50.0                      # UCI-HAR sampling rate (Hz)
+DATASETS = ["uci_har", "motionsense", "wisdm", "pamap2"]
+FS_TABLE = {"uci_har": 50.0, "motionsense": 50.0, "wisdm": 20.0, "pamap2": 50.0}   # Hz
+DATASET = os.environ.get("KALMANHAR_DATASET", "uci_har")
+FS = FS_TABLE[DATASET]         # sampling rate (Hz) of the active dataset
+SIZE = os.environ.get("KALMANHAR_SIZE", "small")   # "small" (15-50K params) or "full" (original models)
 SEEDS = [0, 1, 2, 3, 4]
 
 # Corruption types and three severities each.
@@ -33,7 +37,19 @@ PREP_PARAMS = {
 # Reduced set (clean + the severe level of each corruption) for smoke tests (`run_all.py --quick`).
 QUICK_CONDITIONS = [("clean", 0), ("awgn", 0.0), ("drift", 1.5), ("spikes", (.03, 4.0)), ("dropout", 0.30)]
 
-TRAIN = {"epochs": 30, "batch_size": 64, "lr": 1e-3}
+TRAIN_BY_SIZE = {"small": {"epochs": 15, "batch_size": 128, "lr": 2e-3},
+                 "full": {"epochs": 30, "batch_size": 64, "lr": 1e-3}}
+TRAIN = dict(TRAIN_BY_SIZE[SIZE])
+
+
+def set_dataset(name):
+    """Select the active dataset (sets the sampling rate used by filters and features)."""
+    global DATASET, FS
+    if name not in FS_TABLE:
+        raise ValueError(f"unknown dataset {name!r}; choose from {DATASETS}")
+    DATASET = name
+    FS = FS_TABLE[name]
+    return name
 
 
 def condition_name(kind, severity):

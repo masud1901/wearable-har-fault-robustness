@@ -16,17 +16,17 @@ import torch
 from kalmanhar import config as cfg, data as D, models as M, preprocess as pp
 
 GRIDS = {
-    "butterworth": {"cutoff": [3.0, 5.0, 8.0, 12.0, 16.0]},
-    "kalman_fixed": {"q": [0.2, 0.5, 1.0, 2.0], "r": [0.1, 0.5, 2.0]},
-    "kalman_adaptive": {"q": [0.2, 0.5, 1.0, 2.0], "alpha": [0.25, 0.5, 1.0]},
-    "wavelet": {"level": [1, 2, 3], "thr_scale": [0.5, 1.0, 1.5]},
+    "butterworth": {"cutoff": [0.12, 0.2, 0.32, 0.48, 0.64]},   # fractions of Nyquist; converted to Hz below
+    "kalman_fixed": {"q": [0.2, 0.5, 2.0], "r": [0.1, 0.5, 2.0]},
+    "kalman_adaptive": {"q": [0.2, 0.5, 2.0], "alpha": [0.25, 0.5, 1.0]},
+    "wavelet": {"level": [1, 2], "thr_scale": [0.5, 1.0, 1.5]},
 }
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--epochs", type=int, default=20)
+    ap.add_argument("--epochs", type=int, default=min(10, cfg.TRAIN["epochs"]))
     ap.add_argument("--only", nargs="*", default=list(GRIDS))
     ap.add_argument("--out-dir", default=cfg.OUT_DIR)
     args = ap.parse_args()
@@ -40,7 +40,10 @@ def main():
     state = json.load(open(out_path)) if os.path.exists(out_path) else {"best": {}, "trials": []}
     for name in args.only:
         keys = list(GRIDS[name])
-        for values in itertools.product(*GRIDS[name].values()):
+        grid = dict(GRIDS[name])
+        if name == "butterworth":                                   # same Hz grid as before at 50 Hz (3..16 Hz)
+            grid["cutoff"] = [round(f * cfg.FS / 2.0, 2) for f in grid["cutoff"]]
+        for values in itertools.product(*grid.values()):
             params = dict(zip(keys, values))
             t = time.time()
             d = {"train": (pp.apply(name, Xtr, params), ytr), "val": (pp.apply(name, Xv, params), yv)}

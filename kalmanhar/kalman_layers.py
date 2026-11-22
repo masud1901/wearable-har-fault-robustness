@@ -14,7 +14,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from .models import CNN1D
+from . import models
 
 
 def kalman_time(z, Q, R):
@@ -57,13 +57,14 @@ class KFCNN(nn.Module):
     """1D-CNN with an optional Kalman stage. place in {'none','pre','post'},
     mode in {'fixed','adaptive'}."""
 
-    def __init__(self, channels, classes, place="none", mode="fixed", learn=True, q=0.3, alpha=1.0):
+    def __init__(self, channels, classes, place="none", mode="fixed", learn=True, q=0.3, alpha=1.0, backbone="cnn"):
         super().__init__()
-        self.cnn = CNN1D(channels, classes)
+        self.cnn = models.build_torch(backbone, channels, classes)
+        F = self.cnn.feat_dim
         self.place, self.mode = place, mode
-        self.log_q = nn.Parameter(torch.full((128,), float(np.log(q))), requires_grad=learn)
-        self.log_alpha = nn.Parameter(torch.full((128,), float(np.log(alpha))), requires_grad=learn)
-        self.register_buffer("ref", torch.ones(128))
+        self.log_q = nn.Parameter(torch.full((F,), float(np.log(q))), requires_grad=learn)
+        self.log_alpha = nn.Parameter(torch.full((F,), float(np.log(alpha))), requires_grad=learn)
+        self.register_buffer("ref", torch.ones(F))
 
     def set_scalars(self, q, alpha):
         self.log_q.data.fill_(float(np.log(q)))
@@ -105,8 +106,10 @@ class KFCNN(nn.Module):
             self.update_ref(z)
         rough = roughness_sq(z).view(B, L, -1)
         h = self.cnn.pool(z).squeeze(-1).view(B, L, -1)
-        hf = kalman_seq(h, self.log_q.exp(), self._R(rough))
-        return self.cnn.head(hf)
+        return self.seq_head(h, rough)
+
+    def seq_head(self, h, rough):                          # h, rough: (B,L,F) pooled embeddings / roughness
+        return self.cnn.head(kalman_seq(h, self.log_q.exp(), self._R(rough)))
 
 
 @torch.no_grad()
@@ -120,15 +123,28 @@ def predict_windows(model, X, device, batch=1024):
 
 
 @torch.no_grad()
-def predict_stream(model, X, subject, device):
-    """Run the cross-window filter over each subject's full stream (reset only at
-    subject boundaries; labels never used)."""
+def predict_stream(model, X, subject, device, chunk=2048):
+    """Run the cross-window filter over each subject's full stream (reset only at subject boundaries;
+    labels never used). Embeddings are computed in large batches and all subjects are filtered together
+    (zero-padded at the end, which cannot affect earlier outputs because the filter is causal)."""
     model.eval()
+    H, R = [], []
+    for s0 in range(0, len(X), chunk):
+        z = model.cnn.trunk(models.to_device(X[s0:s0 + chunk], device))
+        R.append(roughness_sq(z))
+        H.append(model.cnn.pool(z).squeeze(-1))
+    H, R = torch.cat(H), torch.cat(R)
+    groups = [np.flatnonzero(subject == s) for s in np.unique(subject)]
+    Lmax = max(len(g) for g in groups)
+    Hp = torch.zeros(len(groups), Lmax, H.shape[1], device=device)
+    Rp = torch.ones_like(Hp)
+    for k, g in enumerate(groups):
+        gi = torch.from_numpy(g).to(device)
+        Hp[k, :len(g)], Rp[k, :len(g)] = H[gi], R[gi]
+    out = model.seq_head(Hp, Rp).argmax(-1).cpu().numpy()
     pred = np.empty(len(X), dtype=np.int64)
-    for s in np.unique(subject):
-        idx = np.flatnonzero(subject == s)
-        xb = torch.from_numpy(X[idx].transpose(0, 2, 1)).to(device).unsqueeze(0)
-        pred[idx] = model.forward_seq(xb).argmax(-1).squeeze(0).cpu().numpy()
+    for k, g in enumerate(groups):
+        pred[g] = out[k, :len(g)]
     return pred
 
 
@@ -137,7 +153,7 @@ def predict(model, X, subject, device):
         else predict_windows(model, X, device)
 
 
-def fit_kf(model, data, device, seed, epochs=30, batch_size=64, lr=1e-3, seq_len=16, tag="",
+def fit_kf(model, data, device, seed, epochs=None, batch_size=None, lr=None, seq_len=16, tag="",
            augment=None, transform=None, val_extra=None, log_every=5):
     """End-to-end training; best epoch by validation-subject accuracy.
 
@@ -146,6 +162,10 @@ def fit_kf(model, data, device, seed, epochs=30, batch_size=64, lr=1e-3, seq_len
       transform(X)  -> applied to training and validation windows (e.g. a preprocessing step)
       val_extra     -> corrupted validation windows; selection score = mean(clean, corrupted) accuracy
     """
+    from . import config as cfg
+    epochs = epochs or cfg.TRAIN["epochs"]
+    batch_size = batch_size or models.auto_batch(len(data["train"][0]))
+    lr = lr or cfg.TRAIN["lr"]
     X, y, subj = data["train"]
     Xv, yv, sv = data["val"]
     torch.manual_seed(seed)
@@ -162,6 +182,7 @@ def fit_kf(model, data, device, seed, epochs=30, batch_size=64, lr=1e-3, seq_len
         Xe = X if augment is None else augment(rng)
         if transform:
             Xe = transform(Xe)
+        Xg, yg = models.to_device(Xe, device), torch.from_numpy(y).long().to(device)
         if model.place == "post":
             starts = []                                   # contiguous chunks inside one subject
             for s in np.unique(subj):
@@ -169,11 +190,11 @@ def fit_kf(model, data, device, seed, epochs=30, batch_size=64, lr=1e-3, seq_len
                 off = int(rng.integers(0, seq_len))
                 starts += [idx[i:i + seq_len] for i in range(off, len(idx) - seq_len + 1, seq_len)]
             order = rng.permutation(len(starts))
-            bs = max(1, batch_size // seq_len)
+            bs = max(32, batch_size // seq_len)          # the filter loop is sequential: more sequences per step is cheaper
             for b in range(0, len(order), bs):
                 chunk = np.stack([starts[i] for i in order[b:b + bs]])          # (B,L)
-                xb = torch.from_numpy(Xe[chunk].transpose(0, 1, 3, 2)).to(device)  # (B,L,C,T)
-                yb = torch.from_numpy(y[chunk]).long().to(device)
+                ci = torch.from_numpy(chunk).to(device)
+                xb, yb = Xg[ci], yg[ci]                                          # (B,L,C,T), (B,L)
                 opt.zero_grad()
                 loss = ce(model.forward_seq(xb).flatten(0, 1), yb.flatten())
                 loss.backward()
@@ -182,11 +203,9 @@ def fit_kf(model, data, device, seed, epochs=30, batch_size=64, lr=1e-3, seq_len
         else:
             order = rng.permutation(len(X))
             for b in range(0, len(order), batch_size):
-                idx = order[b:b + batch_size]
-                xb = torch.from_numpy(Xe[idx].transpose(0, 2, 1)).to(device)
-                yb = torch.from_numpy(y[idx]).long().to(device)
+                idx = torch.from_numpy(order[b:b + batch_size]).to(device)
                 opt.zero_grad()
-                loss = ce(model(xb), yb)
+                loss = ce(model(Xg[idx]), yg[idx])
                 loss.backward()
                 opt.step()
                 losses.append(loss.item())

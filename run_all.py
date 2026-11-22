@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Run the whole study in one go and bundle the results into a single zip.
 
-    python run_all.py                  # full study (several hours on one GPU)
+    python run_all.py                  # full study: 4 datasets, small networks
     python run_all.py --quick          # smoke test of every stage (minutes)
+    python run_all.py --datasets uci_har --seeds 0 1 2
 
+Datasets: UCI-HAR (primary, 5 seeds), MotionSense, WISDM, PAMAP2 (3 seeds). Results go to <out-dir>/<dataset>/.
 Stages (each resumable: finished per-seed outputs are skipped unless --force):
-  0  download UCI-HAR
-  1  tune preprocessing (validation subjects only)  ||  training-free controls + literature final-fit
-  2  main grid, feature-space Kalman, noise-aware training (per-seed tasks over `--jobs` workers)
-  3  analyses, figures, tables, results_summary.md
+  0  download the datasets
+  1  tune preprocessing per dataset (validation subjects only)
+  2  main grid, feature-space Kalman, controls, noise-aware training, best-pipeline search, literature final-fit (UCI-HAR)
+  3  per-dataset analyses + cross-dataset summary (criteria table, hypotheses H1-H4)
   4  results_bundle.zip  (CSV / figures / tables / logs / environment; no models, no data)
 
 Everything is streamed live: each output line is prefixed with the task name, a heartbeat every
@@ -47,7 +49,7 @@ def fmt(sec):
     return f"{sec // 3600}h{sec % 3600 // 60:02d}m" if sec >= 3600 else f"{sec // 60}m{sec % 60:02d}s"
 
 
-def run(cmd, name, desc, log_path):
+def run(cmd, name, desc, log_path, env=None):
     """Run `cmd`, streaming every output line live with a [name] prefix; also saved to log_path."""
     t0 = time.time()
     RUNNING[name] = {"start": t0, "last": "starting ..."}
@@ -55,7 +57,7 @@ def run(cmd, name, desc, log_path):
     with open(log_path, "a") as log:
         log.write(f"\n$ {' '.join(cmd)}\n")
         proc = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                text=True, bufsize=1)
+                                text=True, bufsize=1, env={**os.environ, **(env or {})})
         for line in proc.stdout:
             log.write(line)
             line = line.rstrip()
@@ -135,9 +137,12 @@ def main():
     global QUIET
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out-dir", default="results")
-    ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
+    ap.add_argument("--datasets", nargs="+", default=["uci_har", "motionsense", "wisdm", "pamap2"])
+    ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4], help="seeds for UCI-HAR (primary dataset)")
+    ap.add_argument("--seeds-other", type=int, nargs="+", default=[0, 1, 2], help="seeds for the other datasets")
+    ap.add_argument("--size", choices=["small", "full"], default="small", help="small (15-50K params) or the original models")
     ap.add_argument("--jobs", type=int, default=2, help="parallel workers on the one GPU (Colab has 2 CPU cores)")
-    ap.add_argument("--quick", action="store_true", help="smoke test: 1 seed, 1 epoch, reduced conditions")
+    ap.add_argument("--quick", action="store_true", help="smoke test: 1 seed, 1-3 epochs, reduced conditions")
     ap.add_argument("--skip-tune", action="store_true", help="use configs/tuned_params.json instead of re-tuning")
     ap.add_argument("--skip-extras", action="store_true", help="skip noise-aware training")
     ap.add_argument("--force", action="store_true")
@@ -147,15 +152,19 @@ def main():
     QUIET = args.quiet
     out = os.path.join(ROOT, args.out_dir)
     os.makedirs(os.path.join(out, "logs"), exist_ok=True)
-    seeds = [0] if args.quick else args.seeds
     py = sys.executable
-    q = ["--quick", "--epochs", "1"] if args.quick else []
     f = ["--force"] if args.force else []
     log = lambda name: os.path.join(out, "logs", f"{name}.log")
-    sd = [str(s) for s in seeds]
+    seeds_of = lambda d: [0] if args.quick else (args.seeds if d == "uci_har" else args.seeds_other)
+    q = ["--quick", "--epochs", "2"] if args.quick else []
+    dout = lambda d: os.path.join(out, d)
+    denv = lambda d: {"KALMANHAR_DATASET": d, "KALMANHAR_SIZE": args.size}
+    for d in args.datasets:
+        os.makedirs(os.path.join(dout(d), "logs"), exist_ok=True)
 
-    banner("STUDY: Kalman filtering for robust wearable activity recognition (UCI-HAR)",
-           f"mode={'QUICK smoke test' if args.quick else 'FULL'}  seeds={seeds}  parallel workers={args.jobs}  results dir={out}")
+    banner("STUDY: Kalman filtering for robust wearable activity recognition (4 datasets)",
+           f"mode={'QUICK smoke test' if args.quick else 'FULL'}  datasets={args.datasets}  networks={args.size}  "
+           f"parallel workers={args.jobs}  results dir={out}")
     for line in environment(out):
         say("  " + line)
     say("  (output lines below are prefixed with the task that printed them; a heartbeat appears every minute)")
@@ -164,57 +173,73 @@ def main():
     threading.Thread(target=heartbeat, args=(stop,), daemon=True).start()
 
     # ---- stage 0
-    banner("STAGE 0/4: dataset", "Download UCI-HAR (7,352 train + 2,947 test windows) and verify it.")
+    banner("STAGE 0/4: datasets", "Download UCI-HAR, MotionSense, WISDM, PAMAP2 and verify them (PAMAP2 is ~700 MB).")
     DONE["total"] += 1
-    run([py, "scripts/download_data.py", "--dest", os.path.join(ROOT, "data")], "download", "download + verify UCI-HAR", log("download"))
+    run([py, "scripts/download_data.py", "--dest", os.path.join(ROOT, "data"), "--datasets", *args.datasets],
+        "download", "download + verify datasets", log("download"))
 
     # ---- stage 1
-    banner("STAGE 1/4: tuning  ||  controls + literature final-fit   (two things run side by side)",
-           "tune     : choose Butterworth cutoff, Kalman Q/R/gate, wavelet level on VALIDATION subjects (~30 small CNN trainings)\n"
-           "control  : training-free temporal-smoothing controls on a clean-trained CNN, per seed\n"
-           "literature: refit RF/CNN/CNN-LSTM on all 21 training subjects + 561-feature SVM, to compare with published numbers")
-    tune = [py, "-m", "experiments.tune_preprocess", "--out-dir", out] + (["--epochs", "1", "--only", "butterworth"] if args.quick else [])
-    side = [("control", "training-free smoothing controls (all seeds)",
-             [py, "-m", "experiments.run_control", "--out-dir", out, "--seeds", *sd] + q + f),
-            ("literature", "final-fit + SVM benchmark (all seeds)",
-             [py, "-m", "experiments.run_literature", "--out-dir", out, "--seeds", *sd] + f + (["--skip-svm"] if args.quick else []))]
-    DONE["total"] += len(side) + (0 if args.skip_tune else 1)
-    with cf.ThreadPoolExecutor(max_workers=max(1, min(args.jobs, 2))) as ex:
-        futs = []
-        if not args.skip_tune:
-            futs.append(ex.submit(run, tune, "tune", "preprocessing hyper-parameter tuning", log("tune")))
-        futs.append(ex.submit(lambda: [run(c, n, d, log(n)) for n, d, c in side]))
-        for fu in futs:
+    banner("STAGE 1/4: tuning (per dataset, validation subjects only)",
+           "Choose Butterworth cutoff, Kalman Q/R/gate, wavelet level with a small CNN per candidate.")
+    tune_tasks = []
+    for d in args.datasets:
+        if args.skip_tune:
+            continue
+        cmd = [py, "-m", "experiments.tune_preprocess", "--out-dir", dout(d)] + (["--epochs", "2", "--only", "butterworth"] if args.quick else [])
+        tune_tasks.append((f"{d}_tune", f"{d}: preprocessing hyper-parameter tuning", cmd, d))
+    DONE["total"] += len(tune_tasks)
+    with cf.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as ex:
+        for fu in [ex.submit(run, c, n, desc, log(n), denv(d)) for n, desc, c, d in tune_tasks]:
             fu.result()
 
     # ---- stage 2
-    tasks = []                                     # (name, description, command); longest first for better packing
-    for s in sd:
-        tasks.append((f"feature_kalman_s{s}", f"seed {s}: Kalman on CNN features, 11 variants x 13 conditions",
-                      [py, "-m", "experiments.run_feature_kalman", "--out-dir", out, "--seeds", s] + q + f))
-        if not args.skip_extras:
-            tasks.append((f"noiseaware_s{s}", f"seed {s}: corruption-aware training of 6 variants",
-                          [py, "-m", "experiments.run_noiseaware", "--out-dir", out, "--seeds", s] + q + f))
-        tasks.append((f"grid_s{s}", f"seed {s}: main grid, 5 preprocessing x 3 models x 13 conditions",
-                      [py, "-m", "experiments.run_grid", "--out-dir", out, "--seeds", s] + q + f))
+    tasks = []                                     # (name, description, command, dataset)
+    for d in args.datasets:
+        sd = [str(s) for s in seeds_of(d)]
+        for s in sd:
+            base = ["--out-dir", dout(d), "--seeds", s]
+            tasks.append((f"{d}_best_s{s}", f"{d} seed {s}: best-pipeline search (3 backbones x Kalman/non-Kalman x clean/aug)",
+                          [py, "-m", "experiments.run_best"] + base + q + f, d))
+            tasks.append((f"{d}_feature_kalman_s{s}", f"{d} seed {s}: Kalman on CNN features, 11 variants x 13 conditions",
+                          [py, "-m", "experiments.run_feature_kalman"] + base + q + f, d))
+            if not args.skip_extras:
+                tasks.append((f"{d}_noiseaware_s{s}", f"{d} seed {s}: corruption-aware training of 6 variants",
+                              [py, "-m", "experiments.run_noiseaware"] + base + q + f, d))
+            tasks.append((f"{d}_control_s{s}", f"{d} seed {s}: training-free smoothing controls",
+                          [py, "-m", "experiments.run_control"] + base + q + f, d))
+            tasks.append((f"{d}_grid_s{s}", f"{d} seed {s}: main grid, 5 preprocessing x 3 models x 13 conditions",
+                          [py, "-m", "experiments.run_grid"] + base + q + f, d))
+            if d == "uci_har":
+                tasks.append((f"{d}_literature_s{s}", f"{d} seed {s}: final fit on all 21 training subjects + SVM (literature comparison)",
+                              [py, "-m", "experiments.run_literature"] + base + f + (["--skip-svm"] if args.quick else []), d))
     banner(f"STAGE 2/4: main experiments ({len(tasks)} per-seed tasks over {args.jobs} workers)",
-           "grid          : 5 preprocessing x 3 models x 13 conditions (75 model trainings per seed set)\n"
+           "grid          : 5 preprocessing x 3 models x 13 conditions\n"
            "feature_kalman: Kalman filtering of CNN features before/after pooling (plug-in and end-to-end)\n"
-           "noiseaware    : same variants trained on corrupted data, with a matched baseline\n"
+           "control       : training-free smoothing of the same network (EMA / moving average)\n"
+           "noiseaware    : the same variants trained on corrupted data, with a matched baseline\n"
+           "best          : search for the best pipeline (backbones x Kalman/HMM/EMA stages x clean/aug training)\n"
            "Per-epoch progress lines show: epoch, validation accuracy, best so far @ epoch.")
     DONE["total"] += len(tasks)
     with cf.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as ex:
-        for fu in [ex.submit(run, cmd, name, desc, log(name)) for name, desc, cmd in tasks]:
+        for fu in [ex.submit(run, cmd, name, desc, log(name), denv(d)) for name, desc, cmd, d in tasks]:
             fu.result()
 
     # ---- stage 3
-    banner("STAGE 3/4: analysis", "Aggregate seeds, bootstrap CIs over subjects, paired tests, figures, LaTeX tables, summary.")
-    analyses = ["analyze_grid", "analyze_feature_kalman", "analyze_control", "analyze_literature"]
-    if not args.skip_extras:
-        analyses.append("analyze_noiseaware")
-    DONE["total"] += len(analyses) + 1
-    for mod in analyses + ["summary"]:             # summary last: it reads every other table
-        run([py, "-m", f"analysis.{mod}", "--results-dir", out], mod, f"analysis step {mod}", log(f"analysis_{mod}"))
+    banner("STAGE 3/4: analysis", "Per dataset: aggregate seeds, bootstrap CIs over subjects, paired tests, figures, tables; then a cross-dataset summary.")
+    steps = []
+    for d in args.datasets:
+        mods = ["analyze_grid", "analyze_feature_kalman", "analyze_control", "analyze_best"]
+        if d == "uci_har":
+            mods.append("analyze_literature")
+        if not args.skip_extras:
+            mods.append("analyze_noiseaware")
+        for mod in mods:
+            steps.append((f"{d}_{mod}", [py, "-m", f"analysis.{mod}", "--results-dir", dout(d)], d))
+        steps.append((f"{d}_summary", [py, "-m", "analysis.summary", "--results-dir", dout(d)], d))
+    steps.append(("cross_dataset", [py, "-m", "analysis.cross_dataset", "--results-root", out], None))
+    DONE["total"] += len(steps)
+    for name, cmd, d in steps:
+        run(cmd, name, f"analysis step {name}", log(f"analysis_{name}"), denv(d) if d else None)
 
     # ---- stage 4
     banner("STAGE 4/4: bundle", "Zip CSVs, figures, tables, logs and environment info (no models, no data).")

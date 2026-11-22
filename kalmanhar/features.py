@@ -9,7 +9,7 @@ from scipy.stats import kurtosis, skew
 from . import config as cfg
 
 BANDS = ((0.0, 1.0), (1.0, 3.0), (3.0, 8.0), (8.0, 25.0))     # Hz
-GROUPS = ((0, 1, 2), (3, 4, 5), (6, 7, 8))                      # (x, y, z) triplets
+# (x, y, z) triplets of consecutive channels are built per dataset in extract()
 
 
 def extract(X):
@@ -37,7 +37,7 @@ def extract(X):
     feats.append(-(p * np.log(p + 1e-12)).sum(1))                           # spectral entropy
     cols = [f.astype(np.float32) for f in feats]                            # each (N, C)
     out = [np.concatenate(cols, axis=1)]
-    for g in GROUPS:                                                        # SMA + axis correlations
+    for g in [(k, k + 1, k + 2) for k in range(0, C - C % 3, 3)]:           # SMA + axis correlations per triplet
         out.append(np.abs(X[:, :, g]).sum(2).mean(1, keepdims=True))
         for i, j in ((0, 1), (0, 2), (1, 2)):
             a, b = centred[:, :, g[i]], centred[:, :, g[j]]

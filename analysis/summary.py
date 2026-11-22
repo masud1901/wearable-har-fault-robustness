@@ -22,7 +22,7 @@ def main(results):
     env = os.path.join(results, "environment.txt")
     if os.path.exists(env):
         out.append(f"```\n{open(env).read().strip()}\n```\n")
-    out.append("Accuracy numbers are subject-averaged over the 9 official test subjects, mean over seeds; "
+    out.append("Accuracy numbers are subject-averaged over the held-out test subjects, mean over seeds; "
                "'*' / CIs are 95% bootstrap intervals over subjects. Corruptions are synthetic stress tests.\n")
     out.append(block("Main grid: accuracy (%) at the severe level and clean", os.path.join(a, "table_severe_accuracy.csv")))
     p = os.path.join(a, "paired_vs_none.csv")
@@ -40,6 +40,9 @@ def main(results):
     out.append(block("Training-free smoothing controls: change vs their own baseline", os.path.join(fk, "control_delta_vs_own_baseline.csv")))
     out.append(block("Post-pool Kalman minus training-free controls", os.path.join(fk, "control_head_to_head.csv")))
     out.append(block("Noise-aware training: absolute accuracy (%)", os.path.join(fk, "noiseaware_accuracy.csv")))
+    ab = os.path.join(results, "analysis_best")
+    out.append(block("Best-pipeline search: candidates ranked by validation score", os.path.join(ab, "criteria_table.csv")))
+    out.append(block("Best Kalman-family minus best non-Kalman candidate (validation-selected)", os.path.join(ab, "best_vs_nonkalman.csv")))
     out.append(block("Literature comparison", os.path.join(a, "table_literature.csv")))
     tp = os.path.join(results, "tuned_params.json")
     if os.path.exists(tp):

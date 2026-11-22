@@ -39,9 +39,10 @@ def none(X, **_):
     return X.astype(np.float32, copy=True)
 
 
-def butterworth(X, cutoff=10.0, order=4, fs=cfg.FS, **_):
-    """Zero-phase (offline) low-pass along time."""
-    b, a = butter(order, cutoff / (fs / 2.0), btype="low")
+def butterworth(X, cutoff=10.0, order=4, fs=None, **_):
+    """Zero-phase (offline) low-pass along time. The cutoff (Hz) is clipped below Nyquist."""
+    fs = fs or cfg.FS
+    b, a = butter(order, min(cutoff / (fs / 2.0), 0.95), btype="low")
     return filtfilt(b, a, X, axis=1).astype(np.float32)
 
 
