@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Kalman filtering for robust wearable activity recognition: signal-space vs feature-space"
+type: software
+authors:
+  - family-names: Masud
+    given-names: Md Akmol
+repository-code: "https://github.com/masud1901/kalman-har-robustness"
+license: MIT
+version: 0.1.0
+date-released: 2026-11-21

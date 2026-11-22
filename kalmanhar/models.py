@@ -1,0 +1,131 @@
+"""The three recognisers: Random Forest, 1D-CNN, CNN-LSTM."""
+import numpy as np
+import torch
+from torch import nn
+from sklearn.ensemble import RandomForestClassifier
+
+from . import config as cfg
+from . import features
+
+
+class CNN1D(nn.Module):
+    """Same architecture as robust_pipeline.Recognizer, split so features can be
+    tapped before pooling: trunk -> (B,128,T/4), pool -> (B,128), head."""
+
+    def __init__(self, channels, classes):
+        super().__init__()
+        self.trunk = nn.Sequential(
+            nn.Conv1d(channels, 64, 5, padding=2), nn.ReLU(),
+            nn.Conv1d(64, 64, 5, padding=2), nn.ReLU(), nn.MaxPool1d(2),
+            nn.Conv1d(64, 128, 5, padding=2), nn.ReLU(),
+            nn.Conv1d(128, 128, 5, padding=2), nn.ReLU(), nn.MaxPool1d(2),
+            nn.Conv1d(128, 128, 5, padding=2), nn.ReLU())
+        self.pool = nn.AdaptiveAvgPool1d(1)
+        self.head = nn.Linear(128, classes)
+
+    def forward(self, x):
+        return self.head(self.pool(self.trunk(x)).squeeze(-1))
+
+
+class CNNLSTM(nn.Module):
+    """Conv trunk -> LSTM over the time axis -> linear head."""
+
+    def __init__(self, channels, classes, hidden=128, layers=1, dropout=0.3):
+        super().__init__()
+        self.trunk = nn.Sequential(
+            nn.Conv1d(channels, 64, 5, padding=2), nn.ReLU(),
+            nn.Conv1d(64, 64, 5, padding=2), nn.ReLU(), nn.MaxPool1d(2),
+            nn.Conv1d(64, 128, 5, padding=2), nn.ReLU(), nn.MaxPool1d(2))
+        self.lstm = nn.LSTM(128, hidden, num_layers=layers, batch_first=True)
+        self.drop = nn.Dropout(dropout)
+        self.head = nn.Linear(hidden, classes)
+
+    def forward(self, x):
+        h = self.trunk(x).transpose(1, 2)            # (B, T/4, 128)
+        out, _ = self.lstm(h)
+        return self.head(self.drop(out[:, -1]))
+
+
+@torch.no_grad()
+def predict(model, X, device, batch_size=1024):
+    """Predicted labels for a torch model on (N,T,C) windows."""
+    model.eval()
+    result = []
+    for start in range(0, len(X), batch_size):
+        xb = torch.from_numpy(X[start:start + batch_size].transpose(0, 2, 1)).to(device)
+        result.append(model(xb).argmax(1).cpu().numpy())
+    return np.concatenate(result)
+
+
+def build_torch(name, channels, classes):
+    return {"cnn": CNN1D, "cnn_lstm": CNNLSTM}[name](channels, classes)
+
+
+def fit_torch(model, data, device, seed, epochs=None, batch_size=None, lr=None):
+    """Train with Adam; keep the epoch with best validation-subject accuracy."""
+    epochs = epochs or cfg.TRAIN["epochs"]
+    batch_size = batch_size or cfg.TRAIN["batch_size"]
+    lr = lr or cfg.TRAIN["lr"]
+    X, y = data["train"][0], data["train"][1]
+    Xv, yv = data["val"][0], data["val"][1]
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed + 1000)
+    model.to(device)
+    opt = torch.optim.Adam(model.parameters(), lr=lr)
+    loss_fn = nn.CrossEntropyLoss()
+    best_acc, best, best_epoch = -1.0, None, 0
+    for epoch in range(epochs):
+        model.train()
+        order = rng.permutation(len(X))
+        for s in range(0, len(order), batch_size):
+            idx = order[s:s + batch_size]
+            xb = torch.from_numpy(X[idx].transpose(0, 2, 1)).to(device)
+            yb = torch.from_numpy(y[idx]).long().to(device)
+            opt.zero_grad()
+            loss_fn(model(xb), yb).backward()
+            opt.step()
+        acc = float(np.mean(predict(model, Xv, device) == yv))
+        if acc > best_acc:
+            best_acc, best_epoch = acc, epoch + 1
+            best = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+    model.load_state_dict(best)
+    model.eval()
+    model.best_epoch = best_epoch
+    return model, best_acc
+
+
+def train_fixed(model, X, y, device, seed, epochs, batch_size=None, lr=None):
+    """Train for a fixed number of epochs with no model selection (final-fit protocol)."""
+    batch_size = batch_size or cfg.TRAIN["batch_size"]
+    lr = lr or cfg.TRAIN["lr"]
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed + 1000)
+    model.to(device)
+    opt = torch.optim.Adam(model.parameters(), lr=lr)
+    loss_fn = nn.CrossEntropyLoss()
+    for _ in range(epochs):
+        model.train()
+        order = rng.permutation(len(X))
+        for s in range(0, len(order), batch_size):
+            idx = order[s:s + batch_size]
+            xb = torch.from_numpy(X[idx].transpose(0, 2, 1)).to(device)
+            yb = torch.from_numpy(y[idx]).long().to(device)
+            opt.zero_grad()
+            loss_fn(model(xb), yb).backward()
+            opt.step()
+    model.eval()
+    return model
+
+
+def fit_rf(X_train, y_train, seed, n_estimators=300, max_depth=None):
+    rf = RandomForestClassifier(n_estimators=n_estimators, max_depth=max_depth,
+                                n_jobs=-1, random_state=seed)
+    rf.fit(features.extract(X_train), y_train)
+    return rf
+
+
+def predict_any(model, X, device):
+    """Predicted labels for either an sklearn RF or a torch model on (N,T,C)."""
+    if isinstance(model, RandomForestClassifier):
+        return model.predict(features.extract(X))
+    return predict(model, X, device)

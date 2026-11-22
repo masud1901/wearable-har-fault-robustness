@@ -1,0 +1,12 @@
+data/
+results/
+results_*/
+*.zip
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+*.pt
+*.pth
+/data
