@@ -1,19 +1,19 @@
 {
-  "_note": "Preprocessing hyper-parameters chosen on validation subjects only (seed 0). Re-created by experiments/tune_preprocess.py.",
+  "_note": "Preprocessing hyper-parameters chosen on validation subjects only (seed 0), from the published Colab run. Re-created by experiments/tune_preprocess.py; near-tied candidates make this selection noisy, see README (sensitivity).",
   "best": {
     "butterworth": {
       "cutoff": 12.0
     },
     "kalman_fixed": {
       "q": 0.5,
-      "r": 0.5
+      "r": 0.1
     },
     "kalman_adaptive": {
-      "q": 0.2,
-      "alpha": 1.0
+      "q": 2.0,
+      "alpha": 0.5
     },
     "wavelet": {
-      "level": 2,
+      "level": 1,
       "thr_scale": 1.5
     }
   }
