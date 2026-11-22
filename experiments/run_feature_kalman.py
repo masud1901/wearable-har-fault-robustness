@@ -73,7 +73,7 @@ def run_seed(seed, args, device):
              "val": (pp.apply(prep, data["val"][0]), data["val"][1])}
         print(f"      training v1 signal-level {prep} CNN ...", flush=True)
         torch.manual_seed(seed)
-        m, v1val = M.fit_torch(M.build_torch("cnn", C, K), d, device, seed, epochs=args.epochs)
+        m, v1val = M.fit_torch(M.build_torch("cnn", C, K), d, device, seed, epochs=args.epochs, tag=f"v1 signal {prep}")
         print(f"      v1 {prep} best val_acc={v1val:.4f}", flush=True)
         models[f"v1_signal_{prep}"] = lambda X, m=m, prep=prep: M.predict(m, pp.apply(prep, X), device)
     stamp("v1 done")

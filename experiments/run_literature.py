@@ -39,7 +39,9 @@ def run_models(seed, device):
     rows.append(dict(seed=seed, model="rf", epochs=0, pooled_accuracy=p, subject_accuracy=a, subject_macro_f1=f))
     print(f"  [seed {seed}] rf pooled={p:.4f} subject-avg={a:.4f}", flush=True)
     for name in ("cnn", "cnn_lstm"):
-        val_model, _ = M.fit_torch(M.build_torch(name, C, K), val_data, device, seed)
+        print(f"  [seed {seed}] {name}: step 1/2 find the best epoch count on the validation split", flush=True)
+        val_model, _ = M.fit_torch(M.build_torch(name, C, K), val_data, device, seed, tag=f"lit s{seed} {name}")
+        print(f"  [seed {seed}] {name}: step 2/2 refit on all 21 training subjects", flush=True)
         epochs = int(np.clip(val_model.best_epoch, 10, 30))
         model = M.train_fixed(M.build_torch(name, C, K), Xtr, ytr, device, seed, epochs)
         p, a, f = score(M.predict_any(model, Xte, device), yte, ste, K)
@@ -62,9 +64,10 @@ def run_svm(out_dir):
     sc = StandardScaler().fit(Xtr)
     Xtr, Xte = sc.transform(Xtr), sc.transform(Xte)
     t0 = time.time()
+    print("  SVM on 561 official features: 3x3 grid, 5 subject-grouped folds (a few minutes, silent between lines)", flush=True)
     gs = GridSearchCV(OneVsRestClassifier(SVC(kernel="rbf")),
                       {"estimator__C": [1, 10, 100], "estimator__gamma": [1e-4, 1e-3, 1e-2]},
-                      cv=GroupKFold(5), n_jobs=-1)
+                      cv=GroupKFold(5), n_jobs=-1, verbose=2)
     gs.fit(Xtr, ytr, groups=str_)
     pred = gs.predict(Xte)
     p, a, f = score(pred, yte, ste, 6)

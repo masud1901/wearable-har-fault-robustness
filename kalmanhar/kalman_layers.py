@@ -138,7 +138,7 @@ def predict(model, X, subject, device):
 
 
 def fit_kf(model, data, device, seed, epochs=30, batch_size=64, lr=1e-3, seq_len=16, tag="",
-           augment=None, transform=None, val_extra=None):
+           augment=None, transform=None, val_extra=None, log_every=5):
     """End-to-end training; best epoch by validation-subject accuracy.
 
     Default: clean training data. Optional hooks for noise-aware training:
@@ -199,7 +199,8 @@ def fit_kf(model, data, device, seed, epochs=30, batch_size=64, lr=1e-3, seq_len
             best = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         kal = (f" q={model.log_q.detach().exp().mean():.3f} alpha={model.log_alpha.detach().exp().mean():.3f}"
                if model.place != "none" else "")
-        print(f"      {tag:22s} epoch {epoch+1:2d}/{epochs} loss={np.mean(losses):.4f} val_acc={acc:.4f}{kal}{mark}", flush=True)
+        if (epoch + 1) % log_every == 0 or epoch + 1 == epochs or epoch == 0:
+            print(f"      {tag:22s} epoch {epoch+1:2d}/{epochs} loss={np.mean(losses):.4f} val_acc={acc:.4f} best={best_acc:.4f}{kal}", flush=True)
     model.load_state_dict(best)
     model.eval()
     return model, best_acc

@@ -46,7 +46,7 @@ def main():
             d = {"train": (pp.apply(name, Xtr, params), ytr), "val": (pp.apply(name, Xv, params), yv)}
             torch.manual_seed(args.seed)
             model, _ = M.fit_torch(M.build_torch("cnn", Xtr.shape[-1], len(names)), d, device,
-                                   args.seed, epochs=args.epochs)
+                                   args.seed, epochs=args.epochs, tag=f"tune {name}", log_every=10)
             clean = float(np.mean(M.predict(model, d["val"][0], device) == yv))
             noisy = float(np.mean(M.predict(model, pp.apply(name, Xv_noisy, params), device) == yv))
             score = (clean + noisy) / 2

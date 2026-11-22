@@ -60,6 +60,10 @@ python run_all.py --quick    # ~10 min smoke test of every stage
 
 or open the Colab notebook (badge above), choose a GPU runtime and run all cells; it ends with one zip download.
 
+Output is streamed live: each line is prefixed with the task that printed it (`[grid_s0] ... epoch 10/30 val_acc=...`),
+`>> START` / `<< DONE` mark tasks with a progress count, and a heartbeat every minute lists what is running, its last
+output line and a rough ETA (`--quiet` keeps only task starts/finishes and heartbeats). Full logs: `results/logs/`.
+
 | Item | Command | Output (under `results/`) |
 |---|---|---|
 | Preprocessing tuning (validation subjects only) | `python -m experiments.tune_preprocess` | `tuned_params.json` |

@@ -61,7 +61,7 @@ def build_torch(name, channels, classes):
     return {"cnn": CNN1D, "cnn_lstm": CNNLSTM}[name](channels, classes)
 
 
-def fit_torch(model, data, device, seed, epochs=None, batch_size=None, lr=None):
+def fit_torch(model, data, device, seed, epochs=None, batch_size=None, lr=None, tag="", log_every=5):
     """Train with Adam; keep the epoch with best validation-subject accuracy."""
     epochs = epochs or cfg.TRAIN["epochs"]
     batch_size = batch_size or cfg.TRAIN["batch_size"]
@@ -85,9 +85,12 @@ def fit_torch(model, data, device, seed, epochs=None, batch_size=None, lr=None):
             loss_fn(model(xb), yb).backward()
             opt.step()
         acc = float(np.mean(predict(model, Xv, device) == yv))
-        if acc > best_acc:
+        improved = acc > best_acc
+        if improved:
             best_acc, best_epoch = acc, epoch + 1
             best = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+        if tag and ((epoch + 1) % log_every == 0 or epoch + 1 == epochs):
+            print(f"      {tag:30s} epoch {epoch+1:2d}/{epochs} val_acc={acc:.4f} best={best_acc:.4f}@{best_epoch}", flush=True)
     model.load_state_dict(best)
     model.eval()
     model.best_epoch = best_epoch

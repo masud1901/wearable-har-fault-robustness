@@ -97,7 +97,7 @@ def run_seed(seed, args, device):
             mark = ""
             if score > best[0]:
                 best, mark = (score, p), " *best"
-            print(f"      tune {variant:14s} param={p:<5} val_score={score:.4f}{mark}", flush=True)
+            print(f"      smoothing-strength search {variant:14s} param={p:<5} val_score={score:.4f}{mark}", flush=True)
         chosen[variant] = best[1]
     print(f"  [seed {seed}] chosen {chosen} ({time.time()-t0:.0f}s)", flush=True)
     rows = []

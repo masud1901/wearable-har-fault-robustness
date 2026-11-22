@@ -35,8 +35,11 @@ def run_seed(seed, args, device):
         noisy[(kind, sev)] = D.corrupt(Xte, kind, sev, seed, cond_index=i)
     subj_rows, class_rows, snr_rows = [], [], []
     C, K = Xte.shape[-1], len(names)
+    print(f"[grid seed {seed}] {len(args.preps)} preprocessing x {len(args.models)} models: train each model on P(clean train), "
+          f"test on P(corrupted test) for {len(conditions)} conditions", flush=True)
     for prep in args.preps:
         t0 = time.time()
+        print(f"  [grid seed {seed}] preprocessing = {prep}: preparing train/val/test sets ...", flush=True)
         Xtr_p = pp.apply(prep, data["train"][0])
         Xva_p = pp.apply(prep, data["val"][0])
         processed = {c: pp.apply(prep, x) for c, x in noisy.items()}
@@ -50,7 +53,7 @@ def run_seed(seed, args, device):
             else:
                 torch.manual_seed(seed)
                 model, _ = M.fit_torch(M.build_torch(model_name, C, K), d, device, seed,
-                                       epochs=args.epochs)
+                                       epochs=args.epochs, tag=f"grid s{seed} {prep}/{model_name}")
             for (kind, sev), xp in processed.items():
                 pred = M.predict_any(model, xp, device)
                 base = {"seed": seed, "model": model_name, "prep": prep,
