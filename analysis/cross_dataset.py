@@ -38,6 +38,9 @@ def main(root):
     out = os.path.join(root, "cross_dataset")
     os.makedirs(out, exist_ok=True)
     present = [d for d in DATASETS if os.path.isdir(os.path.join(root, d))]
+    if not present:
+        print(f"no dataset directories under {root}; nothing to summarise")
+        return
     tab, hyp, best_rows, ranks = [], [], [], []
     for d in present:
         base = os.path.join(root, d)
