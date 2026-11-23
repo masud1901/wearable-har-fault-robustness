@@ -135,23 +135,32 @@ def run_stream(cmd, env=None, label="", relay=None, heartbeat=60.0):
     t0 = time.time()
     proc = subprocess.Popen(cmd, cwd=ROOT, env={**os.environ, **(env or {})},
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
-    state = {"last_post": time.time(), "last_line": ""}
+    state = {"last_line": ""}
 
     def pump():
         for line in proc.stdout:
             print(line, end="", flush=True)
             if line.strip():
                 state["last_line"] = line.strip()[:300]
-            if relay and time.time() - state["last_post"] >= heartbeat:
-                state["last_post"] = time.time()
-                post_webhook(relay, {"event": "heartbeat", "label": label,
-                                     "elapsed": round(time.time() - t0),
-                                     "last": state["last_line"]})
+
+    stop = threading.Event()
+
+    def beat():
+        while not stop.wait(heartbeat):
+            post_webhook(relay, {"event": "heartbeat", "label": label,
+                                 "elapsed": round(time.time() - t0),
+                                 "last": state["last_line"]})
 
     reader = threading.Thread(target=pump, daemon=True)
+    beater = threading.Thread(target=beat, daemon=True) if relay else None
     reader.start()
+    if beater:
+        beater.start()
     reader.join()
     rc = proc.wait()
+    stop.set()
+    if beater:
+        beater.join(timeout=2)
     say(f"  [{label}] exit={rc} in {fmt(time.time() - t0)}")
     if relay:
         post_webhook(relay, {"event": "process_end", "label": label, "returncode": rc,

@@ -86,11 +86,12 @@ def run(cmd, name, desc, log_path, env=None):
     return rc
 
 
-def run_tasks(tasks, jobs, log_fn, env_fn, reserve=0.0, label="task"):
+def run_tasks(tasks, jobs, log_fn, env_fn, reserve=0.0, label="task", continue_on_error=False):
     """Run (name, desc, cmd, dataset) tasks with at most `jobs` in flight.
 
-    Stops starting new tasks when fewer than `reserve` seconds remain in the time budget, and
-    after the first failure (remaining tasks are logged as skipped). Returns the failed names.
+    Stops starting new tasks when fewer than `reserve` seconds remain in the time budget. On failure
+    it either stops the remaining tasks or (with continue_on_error) carries on with the rest.
+    Returns the failed names.
     """
     pending = list(tasks)
     running = {}
@@ -119,7 +120,8 @@ def run_tasks(tasks, jobs, log_fn, env_fn, reserve=0.0, label="task"):
                 except Exception as exc:                       # noqa: BLE001 - report and continue
                     failed.append(name)
                     say(f"{stamp()} !! task [{name}] failed: {exc}")
-                    stop_new = True
+                    if not continue_on_error:
+                        stop_new = True
             if stop_new and pending:
                 for n, _, _, _ in pending:
                     say(f"{stamp()} -- SKIP   [{n}] (stopped after an earlier failure)")
@@ -272,7 +274,8 @@ def main():
         banner("STAGE 1/4: tuning (per dataset, validation subjects only)",
                "Choose Butterworth cutoff, Kalman Q/R/gate, wavelet level with a small CNN per candidate.")
         DONE["total"] += len(tune_tasks)
-        failures += run_tasks(tune_tasks, args.jobs, log, denv, reserve=900, label="tuning task")
+        failures += run_tasks(tune_tasks, args.jobs, log, denv, reserve=900, label="tuning task",
+                              continue_on_error=args.continue_on_error)
 
     # ---- stage 2
     tasks = []                                     # (name, description, command, dataset)
@@ -307,7 +310,8 @@ def main():
                "best          : search for the best pipeline (backbones x Kalman/HMM/EMA stages x clean/aug training)\n"
                "Per-epoch progress lines show: epoch, validation accuracy, best so far @ epoch.")
         DONE["total"] += len(tasks)
-        failures += run_tasks(tasks, args.jobs, log, denv, reserve=900, label="experiment")
+        failures += run_tasks(tasks, args.jobs, log, denv, reserve=900, label="experiment",
+                              continue_on_error=args.continue_on_error)
 
     # ---- stage 3
     def has(results_dir, pattern):

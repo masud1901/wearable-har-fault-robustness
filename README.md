@@ -86,6 +86,10 @@ python run_all.py --size full           # the original larger networks (slower)
 
 or open the Colab notebook (badge above), choose a GPU runtime and run all cells; it ends with one zip download.
 
+On a **Kaggle** GPU kernel, use [`kaggle/README.md`](kaggle/README.md) and
+[`notebooks/kaggle_run.ipynb`](notebooks/kaggle_run.ipynb): the driver takes a wall-clock budget and
+runs one dataset group per session, which keeps each phase inside Kaggle's 12 h cap.
+
 Output is streamed live: each line is prefixed with the task that printed it (`[wisdm_grid_s0] ... epoch 10/15 val_acc=...`),
 `>> START` / `<< DONE` mark tasks with a progress count, and a heartbeat every minute lists what is running, its last
 output line and a rough ETA (`--quiet` keeps only task starts/finishes and heartbeats). Full logs: `results/logs/`.
