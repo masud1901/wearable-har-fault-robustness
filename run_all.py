@@ -332,7 +332,7 @@ def main():
             for mod in mods:
                 steps.append((f"{d}_{mod}", [py, "-m", f"analysis.{mod}", "--results-dir", rd], d))
             steps.append((f"{d}_summary", [py, "-m", "analysis.summary", "--results-dir", rd], d))
-        if not args.skip_cross and all(os.path.exists(os.path.join(dout(d), "analysis", "aggregate.csv")) for d in args.datasets):
+        if not args.skip_cross:
             steps.append(("cross_dataset", [py, "-m", "analysis.cross_dataset", "--results-root", out], None))
         DONE["total"] += len(steps)
         for name, cmd, d in steps:

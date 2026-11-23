@@ -68,3 +68,13 @@ curl -s "https://webhook.site/token/<token>/requests?sorting=newest&per_page=20"
 
 The notebook has `RELAY_WEBHOOK` and `UPLOAD_RESULTS` at the top. Set the webhook to `None` to
 disable it; the bundle is still written to `/kaggle/working`.
+
+## Reading a finished session without the relay
+
+When the MCP client can call `list_notebook_session_output`, it returns the session `log` (a JSON
+list of stream chunks) and a signed `kaggleusercontent.com` URL for every file under
+`/kaggle/working`, including `results_bundle.zip`. Those URLs need no Kaggle token, so a run can be
+monitored and its bundle downloaded even when `download_notebook_output` is denied.
+
+`COMMIT` must be the **full 40-character** hash: `git fetch --depth 1 origin <hash>` does not accept
+a short hash.
