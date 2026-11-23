@@ -61,12 +61,11 @@ def main():
         if n:
             print(f"  {d}: {n} grid seed file(s)")
     if args.analyse:
-        for d in DATASETS:
-            if os.path.isdir(os.path.join(dest, d)):
-                subprocess.run([sys.executable, "-m", "analysis.summary", "--results-dir", os.path.join(dest, d)],
-                               cwd=ROOT, check=False)
-        subprocess.run([sys.executable, "-m", "analysis.cross_dataset", "--results-root", dest],
-                       cwd=ROOT, check=False)
+        found = [d for d in DATASETS if os.path.isdir(os.path.join(dest, d))]
+        if found:
+            subprocess.run([sys.executable, "run_all.py", "--datasets", *found, "--stage", "analysis",
+                            "--out-dir", dest, "--data-dir", os.path.join(ROOT, "data"), "--no-bundle"],
+                           cwd=ROOT, check=False)
 
 
 if __name__ == "__main__":
