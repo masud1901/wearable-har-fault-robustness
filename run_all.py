@@ -15,9 +15,15 @@ Stages (each resumable: finished per-seed outputs are skipped unless --force):
 
 Everything is streamed live: each output line is prefixed with the task name, a heartbeat every
 minute shows what is running, and progress/ETA are printed as tasks finish. Full logs: <out-dir>/logs/.
+
+Cloud/CI use (e.g. Kaggle): ``--data-dir`` keeps datasets outside the repo, ``--stage`` runs a
+single part of the pipeline, and ``--time-budget-min`` stops starting new tasks when the budget is
+nearly spent. Analysis and the bundle still run on whatever finished, so a time-limited kernel
+always commits usable output.
 """
 import argparse
 import concurrent.futures as cf
+import glob
 import os
 import platform
 import subprocess
@@ -32,6 +38,7 @@ RUNNING = {}          # name -> {"start": t, "last": str}
 DONE = {"n": 0, "total": 0, "secs": []}
 T0 = time.time()
 QUIET = False
+DEADLINE = None       # absolute time after which no new task is started (None = no limit)
 NOISE = ("Warning", "warnings.warn", "UserWarning", "FutureWarning")
 
 
@@ -79,6 +86,47 @@ def run(cmd, name, desc, log_path, env=None):
     return rc
 
 
+def run_tasks(tasks, jobs, log_fn, env_fn, reserve=0.0, label="task"):
+    """Run (name, desc, cmd, dataset) tasks with at most `jobs` in flight.
+
+    Stops starting new tasks when fewer than `reserve` seconds remain in the time budget, and
+    after the first failure (remaining tasks are logged as skipped). Returns the failed names.
+    """
+    pending = list(tasks)
+    running = {}
+    failed = []
+    stop_new = False
+    with cf.ThreadPoolExecutor(max_workers=max(1, jobs)) as ex:
+        while pending or running:
+            while pending and len(running) < max(1, jobs) and not stop_new:
+                if DEADLINE is not None and DEADLINE - time.time() <= reserve:
+                    say(f"{stamp()} -- TIME BUDGET reached: not starting {len(pending)} remaining {label}(s); "
+                        f"keeping {fmt(max(0.0, DEADLINE - time.time()))} for analysis and the bundle")
+                    for n, _, _, _ in pending:
+                        say(f"{stamp()} -- SKIP   [{n}]")
+                    pending.clear()
+                    stop_new = True
+                    break
+                name, desc, cmd, d = pending.pop(0)
+                running[ex.submit(run, cmd, name, desc, log_fn(name), env_fn(d))] = name
+            if not running:
+                break
+            done, _ = cf.wait(list(running), return_when=cf.FIRST_COMPLETED)
+            for fut in done:
+                name = running.pop(fut)
+                try:
+                    fut.result()
+                except Exception as exc:                       # noqa: BLE001 - report and continue
+                    failed.append(name)
+                    say(f"{stamp()} !! task [{name}] failed: {exc}")
+                    stop_new = True
+            if stop_new and pending:
+                for n, _, _, _ in pending:
+                    say(f"{stamp()} -- SKIP   [{n}] (stopped after an earlier failure)")
+                pending.clear()
+    return failed
+
+
 def heartbeat(stop, every=60):
     while not stop.wait(every):
         if not RUNNING:
@@ -90,6 +138,8 @@ def heartbeat(stop, every=60):
         if DONE["secs"] and DONE["total"] > DONE["n"]:
             avg = sum(DONE["secs"]) / len(DONE["secs"])
             lines.append(f"       rough ETA for remaining tasks: ~{fmt(avg * (DONE['total'] - DONE['n']) / max(1, len(RUNNING)))}")
+        if DEADLINE is not None:
+            lines.append(f"       time budget: {fmt(max(0.0, DEADLINE - time.time()))} left")
         say("\n".join(lines))
 
 
@@ -134,7 +184,7 @@ def banner(title, text=""):
 
 
 def main():
-    global QUIET
+    global QUIET, DEADLINE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out-dir", default="results")
     ap.add_argument("--datasets", nargs="+", default=["uci_har", "motionsense", "wisdm", "pamap2"])
@@ -147,9 +197,22 @@ def main():
     ap.add_argument("--skip-extras", action="store_true", help="skip noise-aware training")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--quiet", action="store_true", help="only task start/finish lines and heartbeats")
-    ap.add_argument("--zip", default="results_bundle.zip")
+    ap.add_argument("--zip", default="results_bundle.zip", help="bundle path (absolute or relative to the repo)")
+    ap.add_argument("--no-bundle", action="store_true", help="do not write the results zip")
+    ap.add_argument("--data-dir", default=None, help="dataset root (default: <repo>/data); also sets KALMANHAR_DATA_DIR")
+    ap.add_argument("--stage", choices=["all", "download", "tune", "experiments", "analysis", "bundle"],
+                    default="all", help="run one part of the pipeline (default: all)")
+    ap.add_argument("--time-budget-min", type=float, default=0.0,
+                    help="stop starting new tasks after this many minutes; analysis and the bundle still run "
+                         "on whatever finished (0 = no limit, for cloud kernels with a wall-clock cap)")
+    ap.add_argument("--skip-cross", action="store_true",
+                    help="skip the cross-dataset summary (useful when several processes share one output root)")
+    ap.add_argument("--continue-on-error", action="store_true",
+                    help="keep going when a task fails (default: finish and exit non-zero)")
     args = ap.parse_args()
     QUIET = args.quiet
+    DEADLINE = T0 + args.time_budget_min * 60.0 if args.time_budget_min and args.time_budget_min > 0 else None
+
     out = os.path.join(ROOT, args.out_dir)
     os.makedirs(os.path.join(out, "logs"), exist_ok=True)
     py = sys.executable
@@ -158,94 +221,143 @@ def main():
     seeds_of = lambda d: [0] if args.quick else (args.seeds if d == "uci_har" else args.seeds_other)
     q = ["--quick", "--epochs", "2"] if args.quick else []
     dout = lambda d: os.path.join(out, d)
-    denv = lambda d: {"KALMANHAR_DATASET": d, "KALMANHAR_SIZE": args.size}
+    data_dir = args.data_dir or os.path.join(ROOT, "data")
+    if not os.path.isabs(data_dir):
+        data_dir = os.path.join(ROOT, data_dir)
+    os.makedirs(data_dir, exist_ok=True)
+    denv = lambda d: {"KALMANHAR_DATASET": d, "KALMANHAR_SIZE": args.size,
+                      "KALMANHAR_DATA_DIR": data_dir,
+                      "KALMANHAR_DATA": os.path.join(data_dir, "UCI HAR Dataset")}
     for d in args.datasets:
         os.makedirs(os.path.join(dout(d), "logs"), exist_ok=True)
+    zip_path = None if args.no_bundle else (args.zip if os.path.isabs(args.zip) else os.path.join(ROOT, args.zip))
+
+    do_download = args.stage in ("all", "download")
+    do_tune = args.stage in ("all", "tune") and not args.skip_tune
+    do_exp = args.stage in ("all", "experiments")
+    do_analysis = args.stage in ("all", "analysis")
 
     banner("STUDY: Kalman filtering for robust wearable activity recognition (4 datasets)",
            f"mode={'QUICK smoke test' if args.quick else 'FULL'}  datasets={args.datasets}  networks={args.size}  "
-           f"parallel workers={args.jobs}  results dir={out}")
+           f"stage={args.stage}  parallel workers={args.jobs}  results dir={out}  data dir={data_dir}"
+           + (f"  time budget={args.time_budget_min:.0f} min" if DEADLINE else ""))
     for line in environment(out):
         say("  " + line)
     say("  (output lines below are prefixed with the task that printed them; a heartbeat appears every minute)")
 
     stop = threading.Event()
     threading.Thread(target=heartbeat, args=(stop,), daemon=True).start()
+    failures = []
 
     # ---- stage 0
-    banner("STAGE 0/4: datasets", "Download UCI-HAR, MotionSense, WISDM, PAMAP2 and verify them (PAMAP2 is ~700 MB).")
-    DONE["total"] += 1
-    run([py, "scripts/download_data.py", "--dest", os.path.join(ROOT, "data"), "--datasets", *args.datasets],
-        "download", "download + verify datasets", log("download"))
+    if do_download:
+        banner("STAGE 0/4: datasets", "Download UCI-HAR, MotionSense, WISDM, PAMAP2 and verify them (PAMAP2 is ~700 MB).")
+        DONE["total"] += 1
+        try:
+            run([py, "scripts/download_data.py", "--dest", data_dir, "--datasets", *args.datasets],
+                "download", "download + verify datasets", log("download"))
+        except Exception as exc:                            # noqa: BLE001 - a retry may fix the download
+            failures.append("download")
+            say(f"{stamp()} !! download failed: {exc}")
+            if not args.continue_on_error:
+                stop.set()
+                raise
 
     # ---- stage 1
-    banner("STAGE 1/4: tuning (per dataset, validation subjects only)",
-           "Choose Butterworth cutoff, Kalman Q/R/gate, wavelet level with a small CNN per candidate.")
     tune_tasks = []
-    for d in args.datasets:
-        if args.skip_tune:
-            continue
+    for d in args.datasets if do_tune else []:
         cmd = [py, "-m", "experiments.tune_preprocess", "--out-dir", dout(d)] + (["--epochs", "2", "--only", "butterworth"] if args.quick else [])
         tune_tasks.append((f"{d}_tune", f"{d}: preprocessing hyper-parameter tuning", cmd, d))
-    DONE["total"] += len(tune_tasks)
-    with cf.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as ex:
-        for fu in [ex.submit(run, c, n, desc, log(n), denv(d)) for n, desc, c, d in tune_tasks]:
-            fu.result()
+    if tune_tasks:
+        banner("STAGE 1/4: tuning (per dataset, validation subjects only)",
+               "Choose Butterworth cutoff, Kalman Q/R/gate, wavelet level with a small CNN per candidate.")
+        DONE["total"] += len(tune_tasks)
+        failures += run_tasks(tune_tasks, args.jobs, log, denv, reserve=900, label="tuning task")
 
     # ---- stage 2
     tasks = []                                     # (name, description, command, dataset)
-    for d in args.datasets:
-        sd = [str(s) for s in seeds_of(d)]
-        for s in sd:
-            base = ["--out-dir", dout(d), "--seeds", s]
-            tasks.append((f"{d}_best_s{s}", f"{d} seed {s}: best-pipeline search (3 backbones x Kalman/non-Kalman x clean/aug)",
-                          [py, "-m", "experiments.run_best"] + base + q + f, d))
-            tasks.append((f"{d}_feature_kalman_s{s}", f"{d} seed {s}: Kalman on CNN features, 11 variants x 13 conditions",
-                          [py, "-m", "experiments.run_feature_kalman"] + base + q + f, d))
-            if not args.skip_extras:
-                tasks.append((f"{d}_noiseaware_s{s}", f"{d} seed {s}: corruption-aware training of 6 variants",
-                              [py, "-m", "experiments.run_noiseaware"] + base + q + f, d))
-            tasks.append((f"{d}_control_s{s}", f"{d} seed {s}: training-free smoothing controls",
-                          [py, "-m", "experiments.run_control"] + base + q + f, d))
-            tasks.append((f"{d}_grid_s{s}", f"{d} seed {s}: main grid, 5 preprocessing x 3 models x 13 conditions",
-                          [py, "-m", "experiments.run_grid"] + base + q + f, d))
-            if d == "uci_har":
-                tasks.append((f"{d}_literature_s{s}", f"{d} seed {s}: final fit on all 21 training subjects + SVM (literature comparison)",
-                              [py, "-m", "experiments.run_literature"] + base + f + (["--skip-svm"] if args.quick else []), d))
-    banner(f"STAGE 2/4: main experiments ({len(tasks)} per-seed tasks over {args.jobs} workers)",
-           "grid          : 5 preprocessing x 3 models x 13 conditions\n"
-           "feature_kalman: Kalman filtering of CNN features before/after pooling (plug-in and end-to-end)\n"
-           "control       : training-free smoothing of the same network (EMA / moving average)\n"
-           "noiseaware    : the same variants trained on corrupted data, with a matched baseline\n"
-           "best          : search for the best pipeline (backbones x Kalman/HMM/EMA stages x clean/aug training)\n"
-           "Per-epoch progress lines show: epoch, validation accuracy, best so far @ epoch.")
-    DONE["total"] += len(tasks)
-    with cf.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as ex:
-        for fu in [ex.submit(run, cmd, name, desc, log(name), denv(d)) for name, desc, cmd, d in tasks]:
-            fu.result()
+    if do_exp:
+        for d in args.datasets:
+            sd = [str(s) for s in seeds_of(d)]
+            for s in sd:
+                base = ["--out-dir", dout(d), "--seeds", s]
+                tasks.append((f"{d}_best_s{s}", f"{d} seed {s}: best-pipeline search (3 backbones x Kalman/non-Kalman x clean/aug)",
+                              [py, "-m", "experiments.run_best"] + base + q + f, d))
+                tasks.append((f"{d}_feature_kalman_s{s}", f"{d} seed {s}: Kalman on CNN features, 11 variants x 13 conditions",
+                              [py, "-m", "experiments.run_feature_kalman"] + base + q + f, d))
+                if not args.skip_extras:
+                    tasks.append((f"{d}_noiseaware_s{s}", f"{d} seed {s}: corruption-aware training of 6 variants",
+                                  [py, "-m", "experiments.run_noiseaware"] + base + q + f, d))
+                tasks.append((f"{d}_control_s{s}", f"{d} seed {s}: training-free smoothing controls",
+                              [py, "-m", "experiments.run_control"] + base + q + f, d))
+                tasks.append((f"{d}_grid_s{s}", f"{d} seed {s}: main grid, 5 preprocessing x 3 models x 13 conditions",
+                              [py, "-m", "experiments.run_grid"] + base + q + f, d))
+                if d == "uci_har":
+                    tasks.append((f"{d}_literature_s{s}", f"{d} seed {s}: final fit on all 21 training subjects + SVM (literature comparison)",
+                                  [py, "-m", "experiments.run_literature"] + base + f + (["--skip-svm"] if args.quick else []), d))
+    if tasks:
+        banner(f"STAGE 2/4: main experiments ({len(tasks)} per-seed tasks over {args.jobs} workers)",
+               "grid          : 5 preprocessing x 3 models x 13 conditions\n"
+               "feature_kalman: Kalman filtering of CNN features before/after pooling (plug-in and end-to-end)\n"
+               "control       : training-free smoothing of the same network (EMA / moving average)\n"
+               "noiseaware    : the same variants trained on corrupted data, with a matched baseline\n"
+               "best          : search for the best pipeline (backbones x Kalman/HMM/EMA stages x clean/aug training)\n"
+               "Per-epoch progress lines show: epoch, validation accuracy, best so far @ epoch.")
+        DONE["total"] += len(tasks)
+        failures += run_tasks(tasks, args.jobs, log, denv, reserve=900, label="experiment")
 
     # ---- stage 3
-    banner("STAGE 3/4: analysis", "Per dataset: aggregate seeds, bootstrap CIs over subjects, paired tests, figures, tables; then a cross-dataset summary.")
-    steps = []
-    for d in args.datasets:
-        mods = ["analyze_grid", "analyze_feature_kalman", "analyze_control", "analyze_best"]
-        if d == "uci_har":
-            mods.append("analyze_literature")
-        if not args.skip_extras:
-            mods.append("analyze_noiseaware")
-        for mod in mods:
-            steps.append((f"{d}_{mod}", [py, "-m", f"analysis.{mod}", "--results-dir", dout(d)], d))
-        steps.append((f"{d}_summary", [py, "-m", "analysis.summary", "--results-dir", dout(d)], d))
-    steps.append(("cross_dataset", [py, "-m", "analysis.cross_dataset", "--results-root", out], None))
-    DONE["total"] += len(steps)
-    for name, cmd, d in steps:
-        run(cmd, name, f"analysis step {name}", log(f"analysis_{name}"), denv(d) if d else None)
+    def has(results_dir, pattern):
+        return bool(glob.glob(os.path.join(results_dir, pattern)))
+
+    if do_analysis:
+        banner("STAGE 3/4: analysis", "Per dataset: aggregate seeds, bootstrap CIs over subjects, paired tests, figures, tables; then a cross-dataset summary.")
+        steps = []
+        for d in args.datasets:
+            rd = dout(d)
+            fk_ok = has(rd, "fk_seed*_subject.csv")
+            mods = []
+            if has(rd, "grid_seed*_subject.csv"):
+                mods.append("analyze_grid")
+            if fk_ok:
+                mods.append("analyze_feature_kalman")
+            if fk_ok and has(rd, "ctrl_seed*_subject.csv"):
+                mods.append("analyze_control")
+            if has(rd, "best_seed*_subject.csv"):
+                mods.append("analyze_best")
+            if d == "uci_har" and (has(rd, "lit_seed*_models.csv") or has(rd, "lit_svm561.json")):
+                mods.append("analyze_literature")
+            if fk_ok and not args.skip_extras and has(rd, "na_seed*_subject.csv"):
+                mods.append("analyze_noiseaware")
+            for mod in mods:
+                steps.append((f"{d}_{mod}", [py, "-m", f"analysis.{mod}", "--results-dir", rd], d))
+            steps.append((f"{d}_summary", [py, "-m", "analysis.summary", "--results-dir", rd], d))
+        if not args.skip_cross and all(os.path.exists(os.path.join(dout(d), "analysis", "aggregate.csv")) for d in args.datasets):
+            steps.append(("cross_dataset", [py, "-m", "analysis.cross_dataset", "--results-root", out], None))
+        DONE["total"] += len(steps)
+        for name, cmd, d in steps:
+            try:
+                run(cmd, name, f"analysis step {name}", log(f"analysis_{name}"), denv(d) if d else None)
+            except Exception as exc:                        # noqa: BLE001 - keep the other analyses going
+                failures.append(name)
+                say(f"{stamp()} !! analysis [{name}] failed: {exc}")
 
     # ---- stage 4
-    banner("STAGE 4/4: bundle", "Zip CSVs, figures, tables, logs and environment info (no models, no data).")
-    bundle(out, os.path.join(ROOT, args.zip))
+    if zip_path:
+        banner("STAGE 4/4: bundle", "Zip CSVs, figures, tables, logs and environment info (no models, no data).")
+        try:
+            bundle(out, zip_path)
+        except Exception as exc:                            # noqa: BLE001
+            failures.append("bundle")
+            say(f"{stamp()} !! bundle failed: {exc}")
     stop.set()
-    banner(f"ALL DONE in {fmt(time.time() - T0)}", f"Download: {os.path.join(ROOT, args.zip)}")
+    if failures:
+        say(f"{stamp()} FINISHED WITH {len(failures)} FAILURE(S): {', '.join(failures)}")
+    banner(f"ALL DONE in {fmt(time.time() - T0)}",
+           (f"Download: {zip_path}" if zip_path else "No bundle requested")
+           + (f"   failures: {len(failures)}" if failures else ""))
+    if failures and not args.continue_on_error:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
