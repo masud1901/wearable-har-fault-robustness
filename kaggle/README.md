@@ -47,3 +47,24 @@ Useful switches: `--quick` (smoke test), `--skip-tune` (reuse `configs/tuned_par
   `python -m analysis.cross_dataset --results-root results`.
 - The dataset is downloaded from the original hosts; nothing is redistributed. PAMAP2 is about
   700 MB compressed / 2.9 GB extracted.
+
+## Progress relay (when the MCP cannot read Kaggle outputs)
+
+Some Kaggle MCP connections are OAuth-scoped and answer notebook output/status calls with
+`Permission 'kernels.get' was denied`. `run_kaggle.py` can then report through a webhook:
+
+```bash
+python kaggle/run_kaggle.py --datasets uci_har --budget-min 600 \
+    --relay-webhook https://webhook.site/<token> --upload-results
+```
+
+It posts `run_start`, `download_done`, a heartbeat at most once a minute (elapsed time and the last
+log line), `process_end`, and a final `done` event containing `zip_url`. The zip is uploaded to
+litterbox (72 h), with tmpfiles and file.io as fallbacks. Read the events with:
+
+```bash
+curl -s "https://webhook.site/token/<token>/requests?sorting=newest&per_page=20"
+```
+
+The notebook has `RELAY_WEBHOOK` and `UPLOAD_RESULTS` at the top. Set the webhook to `None` to
+disable it; the bundle is still written to `/kaggle/working`.

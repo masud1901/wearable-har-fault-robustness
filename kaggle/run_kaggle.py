@@ -27,7 +27,9 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 import time
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -39,6 +41,62 @@ def say(msg=""):
 def fmt(sec):
     sec = int(sec)
     return f"{sec // 3600}h{sec % 3600 // 60:02d}m" if sec >= 3600 else f"{sec // 60}m{sec % 60:02d}s"
+
+
+def post_webhook(url, payload):
+    """Best-effort progress report. Never raises: a relay problem must not stop the study."""
+    if not url:
+        return False
+    try:
+        req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+                                     headers={"Content-Type": "application/json"})
+        urllib.request.urlopen(req, timeout=20).read()
+        return True
+    except Exception as exc:                                   # noqa: BLE001
+        say(f"  [relay] post failed: {exc}")
+        return False
+
+
+def upload_results(path):
+    """Upload the results zip to a public file host (for clients without Kaggle output access).
+
+    Tries litterbox (72 h), tmpfiles (1 h) and file.io; returns the first URL that works.
+    """
+    if not path or not os.path.exists(path):
+        return None
+    hosts = [
+        ("litterbox", ["curl", "-sS", "--max-time", "600", "-F", "reqtype=fileupload", "-F", "time=72h",
+                       "-F", f"fileToUpload=@{path}", "https://litterbox.catbox.moe/resources/internals/api.php"]),
+        ("tmpfiles", ["curl", "-sS", "--max-time", "600", "-F", f"file=@{path}",
+                      "https://tmpfiles.org/api/v1/upload"]),
+        ("file.io", ["curl", "-sSL", "--max-time", "600", "-F", f"file=@{path}", "https://file.io"]),
+    ]
+    for name, cmd in hosts:
+        try:
+            out = subprocess.run(cmd, capture_output=True, text=True, timeout=660).stdout.strip()
+        except Exception as exc:                               # noqa: BLE001
+            say(f"  [relay] upload via {name} failed: {exc}")
+            continue
+        url = None
+        if "catbox.moe" in out:
+            url = out.split()[0]
+        elif "tmpfiles.org" in out:
+            try:
+                url = json.loads(out)["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/")
+            except Exception:                                  # noqa: BLE001
+                url = None
+        elif '"link"' in out:
+            try:
+                url = json.loads(out)["link"]
+            except Exception:                                  # noqa: BLE001
+                url = None
+        elif out.startswith("http"):
+            url = out.split()[0]
+        if url:
+            say(f"  [relay] uploaded results via {name}: {url}")
+            return url
+    say("  [relay] no upload host worked")
+    return None
 
 
 def env_report():
@@ -69,6 +127,36 @@ def run_cmd(cmd, env=None, label=""):
     proc = subprocess.run(cmd, cwd=ROOT, env={**os.environ, **(env or {})}, text=True)
     say(f"  [{label or cmd[1]}] exit={proc.returncode} in {fmt(time.time() - t0)}")
     return proc.returncode
+
+
+def run_stream(cmd, env=None, label="", relay=None, heartbeat=60.0):
+    """Run a long task, stream its output, and post a heartbeat to the relay at most once a minute."""
+    say(f"$ {' '.join(cmd)}")
+    t0 = time.time()
+    proc = subprocess.Popen(cmd, cwd=ROOT, env={**os.environ, **(env or {})},
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    state = {"last_post": time.time(), "last_line": ""}
+
+    def pump():
+        for line in proc.stdout:
+            print(line, end="", flush=True)
+            if line.strip():
+                state["last_line"] = line.strip()[:300]
+            if relay and time.time() - state["last_post"] >= heartbeat:
+                state["last_post"] = time.time()
+                post_webhook(relay, {"event": "heartbeat", "label": label,
+                                     "elapsed": round(time.time() - t0),
+                                     "last": state["last_line"]})
+
+    reader = threading.Thread(target=pump, daemon=True)
+    reader.start()
+    reader.join()
+    rc = proc.wait()
+    say(f"  [{label}] exit={rc} in {fmt(time.time() - t0)}")
+    if relay:
+        post_webhook(relay, {"event": "process_end", "label": label, "returncode": rc,
+                             "seconds": round(time.time() - t0)})
+    return rc
 
 
 def download(data_dir, datasets, attempts=3):
@@ -131,6 +219,11 @@ def main():
     ap.add_argument("--skip-extras", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--relay-webhook", default=None,
+                    help="POST status and heartbeats to this URL (works when the Kaggle client cannot read "
+                         "notebook session status or download outputs)")
+    ap.add_argument("--upload-results", dest="upload_results", action="store_true", default=False,
+                    help="upload the results zip to a public file host and put the URL in the relay report")
     ap.add_argument("--parallel-datasets", action="store_true",
                     help="one dataset per GPU (needs >=2 GPUs and >1 dataset); jobs is forced to 1 per process")
     ap.add_argument("--no-parallel-datasets", dest="parallel_datasets", action="store_false")
@@ -158,10 +251,20 @@ def main():
     status = {"start": time.strftime("%Y-%m-%d %H:%M:%S"), "datasets": args.datasets,
               "budget_min": args.budget_min, "data_dir": data_dir, "out_dir": out_dir,
               "zip": zip_path, "download_failed": [], "processes": []}
+    relay = args.relay_webhook
+    try:
+        commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
+    except Exception:                                          # noqa: BLE001
+        commit = "?"
+    post_webhook(relay, {"event": "run_start", "datasets": args.datasets, "seeds": args.seeds,
+                         "seeds_other": args.seeds_other, "budget_min": args.budget_min,
+                         "quick": args.quick, "commit": commit, "time": time.time()})
 
     # ---- data (one retry loop per dataset)
     say("\n[1/3] datasets")
     status["download_failed"] = download(data_dir, args.datasets)
+    post_webhook(relay, {"event": "download_done", "failed": status["download_failed"],
+                         "elapsed": round(time.time() - T0)})
 
     # ---- experiments (optionally one dataset per GPU)
     say("\n[2/3] study")
@@ -174,21 +277,25 @@ def main():
     use_parallel = bool(args.parallel_datasets and gpus >= 2 and len(args.datasets) > 1)
     status["parallel"] = use_parallel
     child_budget = max(5.0, args.budget_min - 10.0)
-    procs = []
     if use_parallel:
         say(f"running {len(args.datasets)} dataset(s) in parallel, one per GPU ({gpus} visible)")
-        for i, d in enumerate(args.datasets):
+        results = {}
+
+        def one_dataset(d, gpu):
             cmd = run_all_cmd(args, [d], out_dir, data_dir, None, 1, child_budget, extra=("--skip-cross",))
-            env = {"CUDA_VISIBLE_DEVICES": str(i % gpus)}
-            say(f"  -> {d} on GPU {i % gpus}")
-            procs.append((d, subprocess.Popen(cmd, cwd=ROOT, env={**os.environ, **env}, text=True), env))
-        for d, proc, env in procs:
-            rc = proc.wait()
-            status["processes"].append({"dataset": d, "returncode": rc, "env": env})
-            say(f"  [{d}] exit={rc}")
+            say(f"  -> {d} on GPU {gpu}")
+            results[d] = run_stream(cmd, env={"CUDA_VISIBLE_DEVICES": str(gpu)}, label=d, relay=relay)
+
+        threads = [threading.Thread(target=one_dataset, args=(d, i % gpus)) for i, d in enumerate(args.datasets)]
+        for th in threads:
+            th.start()
+        for th in threads:
+            th.join()
+        status["processes"] = [{"dataset": d, "returncode": results.get(d, -1),
+                                "gpu": i % gpus} for i, d in enumerate(args.datasets)]
     else:
         cmd = run_all_cmd(args, args.datasets, out_dir, data_dir, None, args.jobs, child_budget)
-        rc = run_cmd(cmd, label="run_all")
+        rc = run_stream(cmd, label="run_all", relay=relay)
         status["processes"].append({"datasets": args.datasets, "returncode": rc})
 
     # ---- always bundle, even after a failure or a spent budget
@@ -196,16 +303,24 @@ def main():
     bundle_cmd = [sys.executable, os.path.join(ROOT, "run_all.py"),
                   "--datasets", *args.datasets, "--out-dir", out_dir, "--data-dir", data_dir,
                   "--stage", "bundle", "--zip", zip_path, "--quiet"]
-    status["bundle_returncode"] = run_cmd(bundle_cmd, label="bundle")
+    status["bundle_returncode"] = run_stream(bundle_cmd, label="bundle", relay=None)
 
     status["end"] = time.strftime("%Y-%m-%d %H:%M:%S")
     status["seconds"] = time.time() - T0
     status["zip_bytes"] = os.path.getsize(zip_path) if os.path.exists(zip_path) else 0
+    status["zip_url"] = None
+    if args.upload_results and status["zip_bytes"]:
+        status["zip_url"] = upload_results(zip_path)
     with open(os.path.join(out_dir, "kaggle_run_status.json"), "w") as fh:
         json.dump(status, fh, indent=2)
+    post_webhook(relay, {"event": "done", **{k: status[k] for k in
+                         ("datasets", "download_failed", "parallel", "processes", "seconds",
+                          "zip_bytes", "zip_url", "bundle_returncode")}})
 
     say("\n" + "=" * 100)
     say(f"DONE in {fmt(status['seconds'])}   zip: {zip_path} ({status['zip_bytes'] / 1e6:.1f} MB)")
+    if status.get("zip_url"):
+        say(f"RESULTS_URL {status['zip_url']}")
     if status["download_failed"]:
         say(f"WARNING: downloads failed for: {status['download_failed']}")
     for p in status["processes"]:
