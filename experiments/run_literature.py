@@ -83,9 +83,13 @@ def main():
     ap.add_argument("--out-dir", default=cfg.OUT_DIR)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--skip-svm", action="store_true")
+    ap.add_argument("--svm-only", action="store_true", help="run only the 561-feature SVM benchmark")
     args = ap.parse_args()
     device = "cuda" if torch.cuda.is_available() else "cpu"
     os.makedirs(args.out_dir, exist_ok=True)
+    if args.svm_only:
+        run_svm(args.out_dir)
+        return
     if not args.skip_svm and (args.force or not os.path.exists(os.path.join(args.out_dir, "lit_svm561.json"))):
         run_svm(args.out_dir)
     for seed in args.seeds:

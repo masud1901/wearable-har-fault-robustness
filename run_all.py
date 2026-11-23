@@ -279,6 +279,9 @@ def main():
     if do_exp:
         for d in args.datasets:
             sd = [str(s) for s in seeds_of(d)]
+            if d == "uci_har" and not args.quick:
+                tasks.append((f"{d}_lit_svm", f"{d}: RBF SVM benchmark on the 561 official features",
+                              [py, "-m", "experiments.run_literature", "--out-dir", dout(d), "--svm-only"] + f, d))
             for s in sd:
                 base = ["--out-dir", dout(d), "--seeds", s]
                 tasks.append((f"{d}_best_s{s}", f"{d} seed {s}: best-pipeline search (3 backbones x Kalman/non-Kalman x clean/aug)",
@@ -293,8 +296,8 @@ def main():
                 tasks.append((f"{d}_grid_s{s}", f"{d} seed {s}: main grid, 5 preprocessing x 3 models x 13 conditions",
                               [py, "-m", "experiments.run_grid"] + base + q + f, d))
                 if d == "uci_har":
-                    tasks.append((f"{d}_literature_s{s}", f"{d} seed {s}: final fit on all 21 training subjects + SVM (literature comparison)",
-                                  [py, "-m", "experiments.run_literature"] + base + f + (["--skip-svm"] if args.quick else []), d))
+                    tasks.append((f"{d}_literature_s{s}", f"{d} seed {s}: final fit on all 21 training subjects (SVM is a separate task)",
+                                  [py, "-m", "experiments.run_literature"] + base + f + ["--skip-svm"], d))
     if tasks:
         banner(f"STAGE 2/4: main experiments ({len(tasks)} per-seed tasks over {args.jobs} workers)",
                "grid          : 5 preprocessing x 3 models x 13 conditions\n"
