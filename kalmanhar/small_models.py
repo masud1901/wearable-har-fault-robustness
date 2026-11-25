@@ -1,4 +1,4 @@
-"""Small neural recognisers (about 15-50K parameters) with the same tap points as the full models.
+"""Small neural recognisers (about 15-25K parameters) with the same tap points as the full models.
 
 Every backbone exposes
     trunk(x)  : (B, C, T) -> (B, F, T')   feature map (Kalman "pre-pool" tap)

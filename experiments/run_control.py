@@ -4,9 +4,9 @@ A clean-trained v0 CNN is smoothed across consecutive windows of each subject st
 WITHOUT any Kalman filter or training:
   ctrl_prob_ema  : causal EMA of softmax probabilities
   ctrl_prob_ma   : causal moving average of probabilities over the last w windows
-  ctrl_feat_ema  : causal EMA of the pooled 128-d feature before the head
+  ctrl_feat_ema  : causal EMA of the pooled feature (`feat_dim`; 96 for the default small CNN, 128 for the full CNN) before the head
 Smoothing strength is tuned on validation subjects only (mean of clean and mixed-
-corruption accuracy). Same stream-corrupted test sets as run_kalman_features.
+corruption accuracy). Same stream-corrupted test sets as run_feature_kalman.
 If these match V3 (post-pool Kalman), the gain is generic temporal smoothing.
 """
 import argparse
@@ -57,7 +57,7 @@ def softmax(z):
 
 
 def predict_variant(variant, param, H, W, b, subject):
-    """H: pooled feats (N,128). Returns predicted labels."""
+    """H: pooled feats (N, feat_dim). Returns predicted labels."""
     pred = np.empty(len(H), dtype=np.int64)
     for s in np.unique(subject):
         idx = np.flatnonzero(subject == s)

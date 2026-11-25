@@ -1,6 +1,6 @@
 # Literature review
 
-Scope: sensor-based human activity recognition (HAR) with inertial data, robustness to sensor corruption, preprocessing and Kalman filtering, temporal smoothing, small models, and the evaluation protocols that make numbers comparable. Every claim below was checked against the paper's own page (abstract, results table or full text); the table at the end lists each one with its source and the setting it applies to. Where a source is a preprint or software release, that is stated. Bibliographic entries are in `literature.bib`.
+Scope: sensor-based human activity recognition (HAR) with inertial data, robustness to sensor corruption, preprocessing and Kalman filtering, temporal smoothing, small models, and the evaluation protocols that make numbers comparable. Most claims below were checked against the paper's own page (abstract, results table or full text); the one item whose split could not be confirmed from the available text is noted in the table. The table at the end lists the quantitative claims used for positioning, with their source and the setting each applies to. Where a source is a preprint or software release, that is stated. Bibliographic entries are in `literature.bib`.
 
 ## 1. HAR from smartphone and wearable inertial sensors
 
@@ -14,7 +14,7 @@ Samples from one wearer are not independent, and overlapping windows make neighb
 
 ## 3. Small models for wearables
 
-A line of work designs HAR networks for edge devices. TinyHAR (ISWC 2022, best paper) uses per-channel convolutions, a cross-channel transformer encoder, one LSTM layer and temporal attention, and reports that it is several times smaller than DeepConvLSTM while often matching or exceeding it [zhou2022tinyhar]. TinierHAR combines residual depthwise-separable convolutions, GRUs and temporal aggregation, evaluated on 14 datasets, with 2.7x fewer parameters than TinyHAR and 43.3x fewer than DeepConvLSTM at the same average F1 [bian2025tinierhar]. Two 2026 preprints push further: mu-Bi-ConvLSTM reaches 11.4K parameters on average (about 93.4% macro-F1 on UCI-HAR) [mandal2026microbi], and BabyMamba-HAR uses selective state-space models with about 27K parameters and an 86.5% average macro-F1 over eight benchmarks, comparable to TinyHAR [mandal2026babymamba]. The consistent message is that 10-60K-parameter models stay competitive, with accuracy varying a lot by dataset (macro-F1 around 93-97 on UCI-HAR, about 92 on MotionSense, 73-83 on WISDM and 66-74 on PAMAP2 in the preprint that re-runs three of these models on all datasets [mandal2026microbi]). This is the size regime we use (about 20-25K parameters), and it makes full multi-dataset, multi-seed experiments feasible on a single GPU.
+A line of work designs HAR networks for edge devices. TinyHAR (ISWC 2022, best paper) uses per-channel convolutions, a cross-channel transformer encoder, one LSTM layer and temporal attention, and reports that it is several times smaller than DeepConvLSTM while often matching or exceeding it [zhou2022tinyhar]. TinierHAR combines residual depthwise-separable convolutions, GRUs and temporal aggregation, evaluated on 14 datasets, with 2.7x fewer parameters than TinyHAR and 43.3x fewer than DeepConvLSTM at the same average F1 [bian2025tinierhar]. Two 2026 preprints push further: mu-Bi-ConvLSTM reaches 11.4K parameters on average (about 93.4% macro-F1 on UCI-HAR) [mandal2026microbi], and BabyMamba-HAR uses selective state-space models with about 27K parameters and an 86.5% average macro-F1 over eight benchmarks, comparable to TinyHAR [mandal2026babymamba]. The consistent message is that 10-60K-parameter models stay competitive, with accuracy varying a lot by dataset (macro-F1 around 93-97 on UCI-HAR, about 92 on MotionSense, 77-83 on WISDM and 66-74 on PAMAP2 in the preprint that re-runs three of these models on all datasets [mandal2026microbi]). This is the size regime we use (about 15-25K parameters), and it makes full multi-dataset, multi-seed experiments feasible on a single GPU.
 
 ## 4. Preprocessing and robustness to sensor corruption
 
@@ -31,16 +31,16 @@ Consecutive windows usually share an activity, and the simplest way to use that 
 ## 7. Gaps and positioning
 
 1. **No systematic map of filter versus corruption type across datasets.** Existing robust-HAR work proposes one architecture and tests it on a mix of corruptions [xaviar2024centaur, fan2026mcstn]. We cross three classical preprocessing steps with three recognizers, four corruption types and three severities, on four datasets, with subject-bootstrap intervals and paired comparisons, and without ever giving the model the severity.
-2. **Where should a Kalman filter act in a network?** Kalman-with-learning work mostly replaces the filter's model or gain [krishnan2015, revach2022] or makes the filter the classifier [pitombeira2026catkf]. We compare signal-space, pre-pool feature, post-pool feature and logit-space placement of a simple Kalman recursion, as plug-in and as trained layer, against EMA, moving-average and HMM controls and against corruption-aware training.
-3. **Small models.** Most robustness studies use models of 100K to several million parameters; we ask the same questions of 10-25K-parameter recognizers, which is the deployment regime of [zhou2022tinyhar, bian2025tinierhar, mandal2026microbi].
+2. **Where should a Kalman filter act in a network?** Kalman-with-learning work mostly replaces the filter's model or gain [krishnan2015, revach2022] or makes the filter the classifier [pitombeira2026catkf]. We compare signal-space, pre-pool feature, post-pool feature and logit-space placement of a simple Kalman recursion against EMA, moving-average and HMM controls and against corruption-aware training. Feature-space placements are tested as plug-in filters and as layers trained end to end; the logit-space Kalman is a training-free post-hoc stage.
+3. **Small models.** Most robustness studies use models of 100K to several million parameters; we ask the same questions of 15-25K-parameter recognizers, which is the deployment regime of [zhou2022tinyhar, bian2025tinierhar, mandal2026microbi].
 4. **Fair comparison.** Published accuracies depend on the split [dehghani2019, braganca2022]; every comparison with the literature in this project states the split and metric differences.
 
-## Claim table (source, setting, number)
+## Claim table (claim, source, setting)
 
 | Claim | Source | Setting |
 |---|---|---|
 | UCI-HAR: 30 subjects, 6 activities, 561 features, 21/9 split, SVM 96% | anguita2013 | features from median + 20 Hz Butterworth filtered signals; official split |
-| 94.79% (95.75% with FFT) with a 1D convnet | ronao2016 | raw signals; split details to confirm in full text |
+| 94.79% (95.75% with FFT) with a 1D convnet | ronao2016 | raw signals; split details not stated in the abstract |
 | 95.78% LSTM-CNN (95.80% in the results section) | xia2020 | 22 training subjects, not the official split |
 | k-fold CV overestimates by ~10% (16% with overlapping windows); overlap no gain under subject CV | dehghani2019 | their own HAR experiments with KNN/DT/NB/NCC |
 | TinyHAR several times smaller than DeepConvLSTM, often matches or exceeds | zhou2022tinyhar | ISWC 2022 short paper, best paper award |

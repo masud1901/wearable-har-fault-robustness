@@ -59,7 +59,7 @@ def predict(model, X, device, batch_size=4096):
 
 
 def build_torch(name, channels, classes):
-    """Neural recogniser by name. cfg.SIZE selects the small (15-50K params) or the original models."""
+    """Neural recogniser by name. cfg.SIZE selects the small (15-25K params) or the original models."""
     if cfg.SIZE == "small":
         from . import small_models
         return small_models.build_small(name, channels, classes)

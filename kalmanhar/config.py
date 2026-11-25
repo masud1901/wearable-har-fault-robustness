@@ -9,7 +9,7 @@ DATASETS = ["uci_har", "motionsense", "wisdm", "pamap2"]
 FS_TABLE = {"uci_har": 50.0, "motionsense": 50.0, "wisdm": 20.0, "pamap2": 50.0}   # Hz
 DATASET = os.environ.get("KALMANHAR_DATASET", "uci_har")
 FS = FS_TABLE[DATASET]         # sampling rate (Hz) of the active dataset
-SIZE = os.environ.get("KALMANHAR_SIZE", "small")   # "small" (15-50K params) or "full" (original models)
+SIZE = os.environ.get("KALMANHAR_SIZE", "small")   # "small" (15-25K params) or "full" (original models)
 SEEDS = [0, 1, 2, 3, 4]
 
 # Corruption types and three severities each.

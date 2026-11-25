@@ -3,7 +3,7 @@
 Reads the per-dataset analysis outputs under <results-root>/<dataset>/ and writes to
 <results-root>/cross_dataset/:
   table_models_by_prep.csv   clean and mean-corrupted accuracy per dataset x model x preprocessing step
-  hypotheses.csv / .md       H1-H4 evidence per dataset (see README for the wording)
+  hypotheses.csv / .md       H1-H4 evidence per dataset (see README section Hypotheses (H1-H4))
   best_pipeline.csv          per dataset: validation-selected pipeline, best Kalman vs best non-Kalman
   best_rank.csv              average rank of each candidate across datasets
   published_reference.csv    published macro-F1 on the same datasets (settings differ; see notes column)

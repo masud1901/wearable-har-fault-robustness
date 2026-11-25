@@ -12,6 +12,7 @@ tuning + per-seed experiments + analyses under a time budget, and writes one bun
 
 Open [`notebooks/kaggle_run.ipynb`](../notebooks/kaggle_run.ipynb), edit the parameters cell, and run
 all cells. Phases below. Each phase is a separate notebook version because the GPU session is capped.
+A full phase takes roughly 3-4 h of wall clock, comfortably inside the 12 h kernel cap.
 
 | Phase | `DATASETS` | Seeds | `BUDGET_MIN` | Scope |
 |---|---|---|---|---|
@@ -19,20 +20,73 @@ all cells. Phases below. Each phase is a separate notebook version because the G
 | B | `["motionsense", "wisdm"]` | 3 | 600 | one dataset per GPU |
 | C | `["pamap2"]` | 3 | 480 | largest dataset |
 
+### Phase status
+
+- **Phase A (UCI-HAR):** complete.
+- **Phases B and C:** pending. Do **not** launch them at the same time on the same Kaggle account;
+  the earlier B/C runs exited after about 7 s without executing a single cell. Run them one after the other.
+
+`COMMIT` is set in the settings cell of `notebooks/kaggle_run.ipynb` and defaults to `None`. When set,
+it must be the **full 40-character** hash: `git fetch --depth 1 origin <hash>` does not accept a
+short hash.
+
 Output: `/kaggle/working/results_bundle.zip` (CSV, figures, tables, logs, environment). Download it
-from the notebook output panel, or through the Kaggle MCP.
+from the notebook output panel, or through the Kaggle MCP when the connection has the `kernels.get`
+scope (otherwise use the CLI output command or the progress relay; see below).
+
+## Kaggle CLI
+
+Install and authenticate:
+
+```bash
+pip install kaggle
+# or, when `six` is missing:
+uv tool install --with six kaggle
+
+kaggle auth login                                   # browser/OAuth flow
+# OR create a token and store it at ~/.kaggle/kaggle.json
+chmod 600 ~/.kaggle/kaggle.json                     # the token file must not be world-readable
+```
+
+Operational commands:
+
+```bash
+kaggle kernels list --mine
+kaggle kernels status <owner>/<slug>
+kaggle kernels output <owner>/<slug> -p out          # download outputs
+kaggle kernels pull <owner>/<slug> -p dir -m         # notebook + metadata
+kaggle kernels push -p <dir>                         # requires kernel-metadata.json
+```
+
+`kaggle kernels push` requires a `kernel-metadata.json` in the target directory. This repository
+does not currently contain one, so either create the notebook in the Kaggle UI first or add the
+metadata file before pushing.
 
 ## Command line (same thing outside a notebook)
 
 ```bash
 git clone https://github.com/masud1901/kalman-har-robustness.git && cd kalman-har-robustness
 python kaggle/run_kaggle.py --datasets uci_har --budget-min 600 \
-    --data-dir /kaggle/working/data --out-dir /kaggle/working/out \
-    --zip /kaggle/working/results_bundle.zip
+    --data-dir data --out-dir results --zip results_bundle.zip
 ```
 
-Useful switches: `--quick` (smoke test), `--skip-tune` (reuse `configs/tuned_params.json`),
-`--parallel-datasets/--no-parallel-datasets`, `--force`.
+The `/kaggle/working/...` paths used by the notebook and the runner defaults apply only inside
+Kaggle; on a local machine pass `--data-dir data --out-dir results` as above.
+
+Useful switches: `--quick` (smoke test), `--skip-tune`, `--skip-extras` (skip corruption-aware
+training), `--jobs N` (parallel training processes per GPU, default 2), `--force`, and
+`--parallel-datasets` / `--no-parallel-datasets` (one dataset per GPU; parallel is the default when
+at least 2 GPUs are visible and more than one dataset is requested).
+
+`--skip-tune` reuses `results/<dataset>/tuned_params.json` when present. Otherwise `cfg.load_tuned`
+falls back to the single UCI-tuned `configs/tuned_params.json`, which is unsafe for
+MotionSense/WISDM/PAMAP2. Tune per dataset, or merge the per-dataset results first.
+
+Merge the per-phase bundles locally and regenerate the cross-dataset tables:
+
+```bash
+python scripts/merge_results.py --zips results_bundle_*.zip --dest results --analyse
+```
 
 ## Guarantees and limits
 
@@ -46,12 +100,14 @@ Useful switches: `--quick` (smoke test), `--skip-tune` (reuse `configs/tuned_par
   phase bundles:
   `python -m analysis.cross_dataset --results-root results`.
 - The dataset is downloaded from the original hosts; nothing is redistributed. PAMAP2 is about
-  700 MB compressed / 2.9 GB extracted.
+  690-700 MB compressed / 2.9 GB extracted.
 
 ## Progress relay (when the MCP cannot read Kaggle outputs)
 
-Some Kaggle MCP connections are OAuth-scoped and answer notebook output/status calls with
-`Permission 'kernels.get' was denied`. `run_kaggle.py` can then report through a webhook:
+The Kaggle MCP is documented at <https://www.kaggle.com/docs/mcp>. Its OAuth tokens need the
+`kernels.get` scope; without it, notebook output/status calls answer
+`Permission 'kernels.get' was denied`. `run_kaggle.py` can then report through a webhook (or you can
+use the CLI `kaggle kernels output` command instead):
 
 ```bash
 python kaggle/run_kaggle.py --datasets uci_har --budget-min 600 \
@@ -66,15 +122,16 @@ litterbox (72 h), with tmpfiles and file.io as fallbacks. Read the events with:
 curl -s "https://webhook.site/token/<token>/requests?sorting=newest&per_page=20"
 ```
 
-The notebook has `RELAY_WEBHOOK` and `UPLOAD_RESULTS` at the top. Set the webhook to `None` to
-disable it; the bundle is still written to `/kaggle/working`.
+The notebook has `RELAY_WEBHOOK` and `UPLOAD_RESULTS` at the top. `RELAY_WEBHOOK` defaults to `None`;
+set it to your own webhook if you need progress events. Never commit a live webhook token. Note that
+`--upload-results` (and `UPLOAD_RESULTS = True`) uploads the bundle to a public host, so make sure it
+contains nothing confidential before enabling it. The bundle is still written to `/kaggle/working`
+either way.
 
 ## Reading a finished session without the relay
 
 When the MCP client can call `list_notebook_session_output`, it returns the session `log` (a JSON
 list of stream chunks) and a signed `kaggleusercontent.com` URL for every file under
 `/kaggle/working`, including `results_bundle.zip`. Those URLs need no Kaggle token, so a run can be
-monitored and its bundle downloaded even when `download_notebook_output` is denied.
-
-`COMMIT` must be the **full 40-character** hash: `git fetch --depth 1 origin <hash>` does not accept
-a short hash.
+monitored and its bundle downloaded even when `download_notebook_output` is denied. This still
+requires the `kernels.get` scope; if it is missing, use the relay or `kaggle kernels output`.

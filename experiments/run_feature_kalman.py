@@ -1,6 +1,7 @@
 """Feature-space Kalman variants vs signal-level Kalman, on stream-level corruption.
 
-Variants (all 1D-CNN, 128 ch trunk):
+Variants (all 1D-CNN; trunk width follows cfg.SIZE (96 for the default small CNN, 128 for the
+full CNN); 32 time steps for 128-sample windows, 16 for WISDM's 64-sample windows):
   v0_cnn                       no Kalman (clean-trained baseline)
   v1_signal_kalman_{fixed,adaptive}   Kalman on the raw signal -> CNN trained on that preprocessing
   v2_pre_{fixed,adaptive}_{plugin,e2e}   Kalman along time on the pre-pool feature map

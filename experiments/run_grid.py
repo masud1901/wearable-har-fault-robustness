@@ -1,4 +1,4 @@
-"""Run the preprocessing x model x corruption grid on UCI-HAR (matched protocol).
+"""Run the preprocessing x model x corruption grid on the active dataset (UCI-HAR, MotionSense, WISDM or PAMAP2).
 
 For each seed and preprocessing step P, every model is trained on P(clean train)
 and evaluated on P(corrupted test) for the clean set and 12 corruption conditions.

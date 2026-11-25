@@ -12,6 +12,9 @@ Every candidate gets a VALIDATION score (mean of clean and mixed-corruption accu
 subjects), used to pick the best pipeline without touching test subjects, plus test accuracy under
 clean + 12 corruption conditions (stream-level corruption), and cost: parameters, MACs, training
 time, CPU latency per window.
+
+Requires ``KALMANHAR_SIZE=small``: the Transformer backbone has no full-size implementation, and
+``main()`` exits otherwise.
 """
 import argparse
 import csv

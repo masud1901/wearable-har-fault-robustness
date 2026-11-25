@@ -1,6 +1,6 @@
 """Final-fit benchmark on the official UCI-HAR split, for comparison with published numbers.
 
-Our grid trains on 13 subjects (8 are held out for validation). Published results train on
+Our grid trains on 15 of the 21 official training subjects (6 are held out for validation). Published results train on
 all training subjects and report pooled window-level accuracy on the 2,947 official test
 windows. Here each model is refit on all 21 official training subjects (neural epoch count
 = best epoch of the matching validation run, clipped to [10, 30]) and scored on the 9 official

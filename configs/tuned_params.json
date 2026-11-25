@@ -1,20 +1,20 @@
 {
-  "_note": "Preprocessing hyper-parameters chosen on validation subjects only (seed 0), from the published Colab run. Re-created by experiments/tune_preprocess.py; near-tied candidates make this selection noisy, see README (sensitivity).",
+  "_note": "UCI-HAR seed-0 parameters from the Kaggle phase-A small-network run (commit e090241). Per-dataset tuning is written to results/<dataset>/tuned_params.json. The fallback to this file is safe only for UCI-HAR.",
   "best": {
     "butterworth": {
-      "cutoff": 12.0
+      "cutoff": 5.0
     },
     "kalman_fixed": {
       "q": 0.5,
-      "r": 0.1
+      "r": 2.0
     },
     "kalman_adaptive": {
-      "q": 2.0,
-      "alpha": 0.5
+      "q": 0.2,
+      "alpha": 1.0
     },
     "wavelet": {
-      "level": 1,
-      "thr_scale": 1.5
+      "level": 2,
+      "thr_scale": 0.5
     }
   }
 }

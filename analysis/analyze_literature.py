@@ -18,12 +18,12 @@ PUBLISHED = [
          split="official 21/9 subjects, 2,947 test windows",
          note="features computed from median + 3rd-order Butterworth (20 Hz) filtered signals"),
     dict(method="1D convnet (Ronao & Cho, 2016)", accuracy=94.79, input="raw inertial signals",
-         split="benchmark test set (details to confirm in full text)", note="95.75% with added temporal FFT information"),
+         split="benchmark test set; split details not stated in the abstract", note="95.75% with added temporal FFT information"),
     dict(method="LSTM-CNN (Xia et al., 2020)", accuracy=95.78, input="raw inertial signals, 128-sample windows, 50% overlap",
          split="22 training subjects, remaining subjects test (not the official 21/9)",
          note="95.80% in their results section; two-layer LSTM then convolutions"),
 ]
-NAMES = {"rf": "Random Forest (ours, ~160 features)", "cnn": "1D-CNN (ours)", "cnn_lstm": "CNN-LSTM (ours)"}
+NAMES = {"rf": "Random Forest (ours, ~156 features)", "cnn": "1D-CNN (ours)", "cnn_lstm": "CNN-LSTM (ours)"}
 
 
 def main(results):

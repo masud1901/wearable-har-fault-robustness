@@ -1,7 +1,9 @@
 """Kalman filtering of CNN features (the project's original variant).
 
-Pre-pool : filter the (128 ch x 32 steps) feature map along time inside a window.
-Post-pool: filter the pooled 128-d vector across consecutive windows of a subject
+Pre-pool : filter the (feat_dim channels x T/4 steps) feature map along time inside a window
+           (96 channels and 32 steps for the default small CNN on 128-sample windows; 128 channels
+           for the full CNN).
+Post-pool: filter the pooled feat_dim-d vector across consecutive windows of a subject
            stream (reset only at subject boundaries, never on labels).
 
 Scale-free formulation: measurement noise R is expressed relative to the feature

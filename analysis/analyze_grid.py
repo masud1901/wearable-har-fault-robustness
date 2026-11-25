@@ -87,7 +87,7 @@ def fig_accuracy(agg):
                 ax.plot(x, y, "-o", ms=3.5, lw=1.5, color=PALETTE[prep], label=LABEL[prep])
                 ax.fill_between(x, lo, hi, color=PALETTE[prep], alpha=0.10, lw=0)
             ax.set_xticks([0, 1, 2, 3])
-            ax.set_xticklabels(["clean", "mild", "mid", "severe"], fontsize=8)
+            ax.set_xticklabels(["clean", "mild", "moderate", "severe"], fontsize=8)
             ax.grid(alpha=0.25)
             if i == 0:
                 ax.set_title(LABEL[corr])

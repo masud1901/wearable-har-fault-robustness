@@ -10,7 +10,7 @@ Stages (each resumable: finished per-seed outputs are skipped unless --force):
   0  download the datasets
   1  tune preprocessing per dataset (validation subjects only)
   2  main grid, feature-space Kalman, controls, noise-aware training, best-pipeline search, literature final-fit (UCI-HAR)
-  3  per-dataset analyses + cross-dataset summary (criteria table, hypotheses H1-H4)
+  3  per-dataset analyses + cross-dataset summary (criteria table, hypotheses H1-H4; wording in README section Hypotheses)
   4  results_bundle.zip  (CSV / figures / tables / logs / environment; no models, no data)
 
 Everything is streamed live: each output line is prefixed with the task name, a heartbeat every
@@ -192,10 +192,10 @@ def main():
     ap.add_argument("--datasets", nargs="+", default=["uci_har", "motionsense", "wisdm", "pamap2"])
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4], help="seeds for UCI-HAR (primary dataset)")
     ap.add_argument("--seeds-other", type=int, nargs="+", default=[0, 1, 2], help="seeds for the other datasets")
-    ap.add_argument("--size", choices=["small", "full"], default="small", help="small (15-50K params) or the original models")
+    ap.add_argument("--size", choices=["small", "full"], default="small", help="small (15-25K params) or the original models")
     ap.add_argument("--jobs", type=int, default=2, help="parallel workers on the one GPU (Colab has 2 CPU cores)")
     ap.add_argument("--quick", action="store_true", help="smoke test: 1 seed, 1-3 epochs, reduced conditions")
-    ap.add_argument("--skip-tune", action="store_true", help="use configs/tuned_params.json instead of re-tuning")
+    ap.add_argument("--skip-tune", action="store_true", help="reuse results/<dataset>/tuned_params.json (or the UCI fallback) instead of re-tuning")
     ap.add_argument("--skip-extras", action="store_true", help="skip noise-aware training")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--quiet", action="store_true", help="only task start/finish lines and heartbeats")
