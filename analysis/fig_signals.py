@@ -77,7 +77,7 @@ def main(out, channel, seconds, seed):
                ps.plt.Line2D([], [], color="#444444", lw=1.2, label="Corrupted (rows 1-3) / filtered (row 4), coloured by fault")]
     fig.legend(handles=handles, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.03), frameon=False)
     fig.tight_layout(h_pad=0.4, w_pad=0.6)
-    path = os.path.join(out, "fig0_signals")
+    path = os.path.join(out, "fig1_signals")
     ps.savefig(fig, path)
     print(f"wrote {path}.pdf/.png  (channel {D.SIGNALS[channel]}, test subject {subj[idx][0]}, activities: {act})")
 

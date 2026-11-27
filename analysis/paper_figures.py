@@ -103,7 +103,7 @@ def fig_placements(out):
         arrow(a + 0.55, ty, b - 0.55, ty, c=KFE)
     ax.text(5.0, 0.0, "1 Signal KF   2 Feature KF   3 Embedding KF   4 Logit KF   (reset at subject boundaries)",
             ha="center", va="bottom", fontsize=5.6, color="#444444")
-    ps.savefig(fig, os.path.join(out, "fig1_placements"))
+    ps.savefig(fig, os.path.join(out, "fig5_placements"))
 
 
 # ---------------------------------------------------------------- Fig. 2: accuracy vs severity
@@ -188,7 +188,7 @@ def fig_heldout(dsets, out, level=3):
     h, l = axes[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=0.5, w_pad=0.6)
-    ps.savefig(fig, os.path.join(out, "fig5_heldout"))
+    ps.savefig(fig, os.path.join(out, "fig3_heldout"))
 
 
 def fig_invariance(dsets, out):
@@ -214,7 +214,7 @@ def fig_invariance(dsets, out):
     fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.02), markerscale=2.5, handletextpad=0.1,
                columnspacing=0.8)
     fig.tight_layout(rect=(0, 0, 1, 0.88), w_pad=0.3)
-    ps.savefig(fig, os.path.join(out, "fig6_invariance"))
+    ps.savefig(fig, os.path.join(out, "fig4_invariance"))
 
 
 # ---------------------------------------------------------------- Fig. 3: feature-space Kalman
@@ -249,7 +249,7 @@ def fig_feature_kalman(dsets, out, level=3):
                 Line2D([], [], color="#555555", marker="o", ms=3.2, lw=0, mfc="white", label="CI includes 0")]
     fig.legend(handles=handles, loc="upper center", ncol=len(handles), bbox_to_anchor=(0.55, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.9), w_pad=0.8)
-    ps.savefig(fig, os.path.join(out, "fig3_feature_kalman"))
+    ps.savefig(fig, os.path.join(out, "figS1_feature_kalman"))
 
 
 # ---------------------------------------------------------------- Fig. 4: best Kalman vs best non-Kalman
@@ -283,7 +283,7 @@ def fig_best(dsets, out):
     ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(-0.02, 1.0), fontsize=6, ncol=1,
               title="selected pipeline (no Kalman stage)", title_fontsize=6, alignment="left")
     fig.tight_layout()
-    ps.savefig(fig, os.path.join(out, "fig4_best_pipeline"))
+    ps.savefig(fig, os.path.join(out, "figS2_best_pipeline"))
 
 
 def main():
