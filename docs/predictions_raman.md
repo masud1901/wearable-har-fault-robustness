@@ -1,8 +1,8 @@
 # Pre-registered predictions: from wearable sensors to raw Raman spectra of Mars-analogue minerals
 
-**Status: DRAFT (v2), 2026-11-27.** Written before any model has been trained on the Raman data. Only the
-file formats and a few raw spectra were inspected (to confirm that the data are raw). Once approved, this
-file is frozen in a git commit tagged `predictions-frozen`; after that it is never edited, and every
+**Status: FROZEN (v2), 2026-11-27.** Written before any model has been trained on the Raman data. Only the
+file formats and a few raw spectra were inspected (to confirm that the data are raw). Approved by the author and
+frozen in the git commit tagged `predictions-frozen`; it is never edited after that, and every
 prediction is reported as supported, not supported, or not testable, with the numbers.
 
 v1 of this file proposed simulated faults on preprocessed bacteria spectra. It was dropped: the theory is
@@ -111,7 +111,11 @@ The *dust drop* of a model is Delta = accuracy(0% dust) - accuracy(50% dust), on
     without background.
 - **R10 (field methods).** The direction of R1-R3 (which defence reduces the dust drop and which does not)
   holds for at least 4 of the 5 published Raman models.
-- **R11 (combination).** To be added from the wearable combination run, before freezing.
+- **R11 (combination).** Augmentation without background, trained and tested behind ALS baseline
+  removal, has a dust drop no larger than the better of its two parts:
+  Delta(aug. without background + ALS) <= min(Delta(ALS), Delta(aug. without background)) + 1 pt.
+  Written from the theory alone, before the wearable combination run finished. Neither that run nor any
+  Raman result informed it.
 
 ## 6. What would count against the theory
 
