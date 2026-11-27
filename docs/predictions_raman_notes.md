@@ -42,7 +42,7 @@ After the pre-registered exclusion of labels that are not training classes, the 
 - Alongside it, labelled as a supplementary analysis that was not pre-registered but is fixed here before
   any results: the **composition-matched dust drop**, Delta_m. It is computed over the classes present in
   both test sets with at least 50 spectra in each (quartz, albite, biotite, forsterite, augite, microcline,
-  calcite, quartz+albite), as the difference in macro-averaged per-class accuracy, each class weighted by
+  calcite; quartz+albite has only 44 clean spectra and is left out), as the difference in macro-averaged per-class accuracy, each class weighted by
   its number of clean spectra.
 - Verdicts are also stated under Delta_m. Wherever the two disagree, both are reported and the
   disagreement is discussed.
