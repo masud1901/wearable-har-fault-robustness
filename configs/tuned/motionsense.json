@@ -1,0 +1,20 @@
+{
+  "source": "validation tuning, Kaggle run commit e090241",
+  "best": {
+    "butterworth": {
+      "cutoff": 16.0
+    },
+    "kalman_fixed": {
+      "q": 0.5,
+      "r": 0.1
+    },
+    "kalman_adaptive": {
+      "q": 0.2,
+      "alpha": 1.0
+    },
+    "wavelet": {
+      "level": 1,
+      "thr_scale": 1.0
+    }
+  }
+}

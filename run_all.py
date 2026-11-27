@@ -25,6 +25,7 @@ import argparse
 import concurrent.futures as cf
 import glob
 import os
+import re
 import platform
 import subprocess
 import sys
@@ -209,6 +210,11 @@ def main():
                          "on whatever finished (0 = no limit, for cloud kernels with a wall-clock cap)")
     ap.add_argument("--skip-cross", action="store_true",
                     help="skip the cross-dataset summary (useful when several processes share one output root)")
+    ap.add_argument("--only", nargs="+", default=None,
+                    choices=["grid", "feature_kalman", "control", "noiseaware", "best", "literature", "heldout"],
+                    help="run only these experiment families (default: all; heldout runs only when listed here "
+                         "or when --with-heldout is given)")
+    ap.add_argument("--with-heldout", action="store_true", help="add the held-out corruption experiment to a full run")
     ap.add_argument("--continue-on-error", action="store_true",
                     help="keep going when a task fails (default: finish and exit non-zero)")
     args = ap.parse_args()
@@ -298,15 +304,25 @@ def main():
                               [py, "-m", "experiments.run_control"] + base + q + f, d))
                 tasks.append((f"{d}_grid_s{s}", f"{d} seed {s}: main grid, 5 preprocessing x 3 models x 13 conditions",
                               [py, "-m", "experiments.run_grid"] + base + q + f, d))
+                tasks.append((f"{d}_heldout_s{s}", f"{d} seed {s}: held-out corruption (train on 3 types, test on the 4th)",
+                              [py, "-m", "experiments.run_heldout"] + base + q + f, d))
                 if d == "uci_har":
                     tasks.append((f"{d}_literature_s{s}", f"{d} seed {s}: final fit on all 21 training subjects (SVM is a separate task)",
                                   [py, "-m", "experiments.run_literature"] + base + f + ["--skip-svm"], d))
+    def family(name, d):
+        fam = re.sub(r"_s\d+$", "", name[len(d) + 1:])
+        return "literature" if fam == "lit_svm" else fam
+
+    wanted = set(args.only) if args.only else {"grid", "feature_kalman", "control", "noiseaware", "best", "literature"} | (
+        {"heldout"} if args.with_heldout else set())
+    tasks = [t for t in tasks if family(t[0], t[3]) in wanted]
     if tasks:
         banner(f"STAGE 2/4: main experiments ({len(tasks)} per-seed tasks over {args.jobs} workers)",
                "grid          : 5 preprocessing x 3 models x 13 conditions\n"
                "feature_kalman: Kalman filtering of CNN features before/after pooling (plug-in and end-to-end)\n"
                "control       : training-free smoothing of the same network (EMA / moving average)\n"
                "noiseaware    : the same variants trained on corrupted data, with a matched baseline\n"
+               "heldout       : augmentation with 3 corruption types, tested on the unseen 4th\n"
                "best          : search for the best pipeline (backbones x Kalman/HMM/EMA stages x clean/aug training)\n"
                "Per-epoch progress lines show: epoch, validation accuracy, best so far @ epoch.")
         DONE["total"] += len(tasks)
@@ -336,10 +352,13 @@ def main():
                 mods.append("analyze_literature")
             if fk_ok and not args.skip_extras and has(rd, "na_seed*_subject.csv"):
                 mods.append("analyze_noiseaware")
+            if has(rd, "ho_seed*_subject.csv"):
+                mods.append("analyze_heldout")
             for mod in mods:
                 steps.append((f"{d}_{mod}", [py, "-m", f"analysis.{mod}", "--results-dir", rd], d))
-            steps.append((f"{d}_summary", [py, "-m", "analysis.summary", "--results-dir", rd], d))
-        if not args.skip_cross:
+            if has(rd, "grid_seed*_subject.csv"):
+                steps.append((f"{d}_summary", [py, "-m", "analysis.summary", "--results-dir", rd], d))
+        if not args.skip_cross and not args.only:
             steps.append(("cross_dataset", [py, "-m", "analysis.cross_dataset", "--results-root", out], None))
         DONE["total"] += len(steps)
         for name, cmd, d in steps:

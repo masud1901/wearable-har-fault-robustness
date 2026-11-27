@@ -204,6 +204,8 @@ def run_all_cmd(args, datasets, out_dir, data_dir, zip_path, jobs, budget, extra
         cmd.append("--skip-tune")
     if args.skip_extras:
         cmd.append("--skip-extras")
+    if args.only:
+        cmd += ["--only", *args.only]
     if args.force:
         cmd.append("--force")
     if args.quiet:
@@ -226,6 +228,7 @@ def main():
     ap.add_argument("--quick", action="store_true", help="smoke test: one seed, two epochs, reduced conditions")
     ap.add_argument("--skip-tune", action="store_true")
     ap.add_argument("--skip-extras", action="store_true")
+    ap.add_argument("--only", nargs="+", default=None, help="experiment families to run (see run_all.py --only)")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--relay-webhook", default=None,
