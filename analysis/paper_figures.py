@@ -196,9 +196,12 @@ def fig_invariance(dsets, out):
     names = [d for d in dsets if os.path.exists(os.path.join(dsets[d], "analysis_heldout", "invariance.csv"))]
     if not names:
         return
-    fig, axes = plt.subplots(1, len(names), figsize=(ps.COL, 1.45), sharey=True)
-    axes = np.atleast_1d(axes)
-    for ax, d in zip(axes, names):
+    ncol = 2 if len(names) > 3 else len(names)
+    nrow = int(np.ceil(len(names) / ncol))
+    fig, axes = plt.subplots(nrow, ncol, figsize=(ps.COL, 1.25 * nrow + 0.45), sharey=True, squeeze=False)
+    for ax in axes.flat[len(names):]:
+        ax.axis("off")
+    for k, (ax, d) in enumerate(zip(axes.flat, names)):
         inv = pd.read_csv(os.path.join(dsets[d], "analysis_heldout", "invariance.csv"))
         inv = inv[inv.corruption != "clean"]
         for h in ps.CORRUPTIONS:
@@ -207,13 +210,14 @@ def fig_invariance(dsets, out):
                        label=ps.LABEL[h])
         rho = spearmanr(inv.cos_sim, inv.accuracy)[0]
         ax.set_title(f"{ps.LABEL[d]}, $\\rho$ = {rho:.2f}", fontsize=7)
-        ax.set_xlabel("cosine similarity")
         ax.grid(axis="x", visible=True)
-    axes[0].set_ylabel("accuracy (%)")
-    h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.02), markerscale=2.5, handletextpad=0.1,
+        if k % ncol == 0:
+            ax.set_ylabel("accuracy (%)")
+    fig.supxlabel("cosine similarity between clean and corrupted embedding", fontsize=7, y=0.005)
+    h, l = axes.flat[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.0), markerscale=2.5, handletextpad=0.1,
                columnspacing=0.8)
-    fig.tight_layout(rect=(0, 0, 1, 0.88), w_pad=0.3)
+    fig.tight_layout(rect=(0, 0.035, 1, 0.95), w_pad=0.4, h_pad=0.6)
     ps.savefig(fig, os.path.join(out, "fig4_invariance"))
 
 
