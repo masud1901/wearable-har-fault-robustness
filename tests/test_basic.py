@@ -186,3 +186,11 @@ def test_kalman_cv_tracks_ramp():
     ramp = np.tile(np.linspace(0, 5, T, dtype=np.float32)[None, :, None], (4, 1, 3))
     noisy = ramp + 0.2 * rng.normal(size=ramp.shape).astype(np.float32)
     assert np.mean((pp.kalman_cv(noisy, q=0.01) - ramp)[:, 20:] ** 2) < np.mean((noisy - ramp)[:, 20:] ** 2)
+
+
+def test_kalman_rts_smooths_beyond_forward_filter():
+    clean = _sig(4, 3)
+    noisy = clean + 0.3 * rng.normal(size=clean.shape).astype(np.float32)
+    fwd, rts = pp.kalman_gap(noisy), pp.kalman_rts(noisy)
+    assert not np.allclose(fwd, rts)
+    assert np.mean((rts - clean) ** 2) < np.mean((fwd - clean) ** 2)

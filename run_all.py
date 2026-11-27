@@ -214,6 +214,8 @@ def main():
                     choices=["grid", "feature_kalman", "control", "noiseaware", "best", "literature", "heldout"],
                     help="run only these experiment families (default: all; heldout runs only when listed here "
                          "or when --with-heldout is given)")
+    ap.add_argument("--preps", nargs="+", default=None,
+                    help="run the grid on these preprocessing steps only, and re-tune just those (e.g. after a filter fix)")
     ap.add_argument("--with-heldout", action="store_true", help="add the held-out corruption experiment to a full run")
     ap.add_argument("--continue-on-error", action="store_true",
                     help="keep going when a task fails (default: finish and exit non-zero)")
@@ -275,6 +277,11 @@ def main():
     tune_tasks = []
     for d in args.datasets if do_tune else []:
         cmd = [py, "-m", "experiments.tune_preprocess", "--out-dir", dout(d)] + (["--epochs", "2", "--only", "butterworth"] if args.quick else [])
+        if args.preps and not args.quick:
+            tunable = [p for p in args.preps if p != "none"]
+            if not tunable:
+                continue
+            cmd += ["--only", *tunable, "--retune"]
         tune_tasks.append((f"{d}_tune", f"{d}: preprocessing hyper-parameter tuning", cmd, d))
     if tune_tasks:
         banner("STAGE 1/4: tuning (per dataset, validation subjects only)",
@@ -303,7 +310,7 @@ def main():
                 tasks.append((f"{d}_control_s{s}", f"{d} seed {s}: training-free smoothing controls",
                               [py, "-m", "experiments.run_control"] + base + q + f, d))
                 tasks.append((f"{d}_grid_s{s}", f"{d} seed {s}: main grid, 5 preprocessing x 3 models x 13 conditions",
-                              [py, "-m", "experiments.run_grid"] + base + q + f, d))
+                              [py, "-m", "experiments.run_grid"] + base + q + f + (["--preps", *args.preps] if args.preps else []), d))
                 tasks.append((f"{d}_heldout_s{s}", f"{d} seed {s}: held-out corruption (train on 3 types, test on the 4th)",
                               [py, "-m", "experiments.run_heldout"] + base + q + f, d))
                 if d == "uci_har":

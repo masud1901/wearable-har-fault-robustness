@@ -206,6 +206,8 @@ def run_all_cmd(args, datasets, out_dir, data_dir, zip_path, jobs, budget, extra
         cmd.append("--skip-extras")
     if args.only:
         cmd += ["--only", *args.only]
+    if args.preps:
+        cmd += ["--preps", *args.preps]
     if args.force:
         cmd.append("--force")
     if args.quiet:
@@ -229,6 +231,7 @@ def main():
     ap.add_argument("--skip-tune", action="store_true")
     ap.add_argument("--skip-extras", action="store_true")
     ap.add_argument("--only", nargs="+", default=None, help="experiment families to run (see run_all.py --only)")
+    ap.add_argument("--preps", nargs="+", default=None, help="grid preprocessing subset (see run_all.py --preps)")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--relay-webhook", default=None,

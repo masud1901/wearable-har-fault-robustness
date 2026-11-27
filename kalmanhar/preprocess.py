@@ -248,7 +248,7 @@ def kalman_rts(X, q=0.2, alpha=1.0, gate=4.0, **_):
     xs = x.copy()
     for t in range(X.shape[1] - 2, -1, -1):
         G = Pf[:, t] / (Pp[:, t + 1] + 1e-8)
-        xs[:, t] = x[:, t] + G * (xs[:, t + 1] - x[:, t + 1])
+        xs[:, t] = x[:, t] + G * (xs[:, t + 1] - x[:, t])
     return xs.astype(np.float32)
 
 
