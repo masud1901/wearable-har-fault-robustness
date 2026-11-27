@@ -1,92 +1,128 @@
-# Pre-registered predictions: from wearable sensors to Raman spectroscopy
+# Pre-registered predictions: from wearable sensors to raw Raman spectra of Mars-analogue minerals
 
-Status: DRAFT, written 2026-11-27, before any Raman experiment was run. Each prediction is derived
-only from the wearable activity recognition results (UCI-HAR, MotionSense, WISDM; `results_kaggle/v2`).
-The final version is committed to git before the first Raman training run, so the commit history
-shows that predictions came first. Predictions are never edited after that; misses are reported.
+**Status: DRAFT (v2), 2026-11-27.** Written before any model has been trained on the Raman data. Only the
+file formats and a few raw spectra were inspected (to confirm that the data are raw). Once approved, this
+file is frozen in a git commit tagged `predictions-frozen`; after that it is never edited, and every
+prediction is reported as supported, not supported, or not testable, with the numbers.
 
-## 1. What the controlled study found (the source of the predictions)
+v1 of this file proposed simulated faults on preprocessed bacteria spectra. It was dropped: the theory is
+tested here only on faults that occurred physically during measurement.
 
-| Finding (wearables, 1D-CNN, severe level) | Evidence |
+## 1. Source of the predictions (wearable study, `results_kaggle/v2`)
+
+| | Finding (1D-CNN, severe level, 3 datasets) |
 |---|---|
-| F1. Augmentation that never saw a fault gives little or no protection against slow additive faults | held-out drift: -1.2 to +1.1 pts vs undefended CNN, all intervals include 0 (3 datasets) |
-| F2. It partly transfers to broadband noise | held-out noise: +6.4 to +11.4 pts vs undefended, but 21-29 pts below augmentation that saw noise |
-| F3. It transfers to sparse impulsive faults | held-out spikes: within 0.7 pts of augmentation that saw spikes (UCI), +3.1 (MotionSense) |
-| F4. A filter matched to the fault covers it without training examples | adaptive Kalman beats held-out augmentation under unseen noise (+11.8, +18.7 pts; n.s. on WISDM); baseline removal beats it under unseen drift on all 3 datasets |
-| F5. The right match matters more than sophistication | median baseline removal fixes drift (+16.5 to +25.6 pts) where every Kalman model fails (at most +8.3) |
-| F6. A filter that removes informative low-frequency content costs clean accuracy | highpass: -4.4 to -9.0 pts clean (CNN), up to -24.8 (CNN-LSTM) |
-| F7. Accuracy tracks embedding stability, least for sparse faults | Spearman rho 0.64-0.74 overall; 0.89-0.95 noise; 0.05-0.20 spikes |
-| F8. Augmentation that saw the fault is the strongest single defence on that fault | all datasets, noise and drift |
+| F1 | Augmentation that never saw a slow additive fault (drift) gives no protection against it (-1.2 to +1.1 pts vs an undefended model). |
+| F2 | Against broadband noise it transfers partly (+6.4 to +11.4 pts vs undefended, 21-29 pts below augmentation that saw noise). |
+| F3 | Sparse impulsive faults (spikes) are covered by augmentation trained on other faults. |
+| F4 | A filter whose model matches the fault covers it without training examples; baseline removal beats held-out augmentation under unseen drift on all 3 datasets. |
+| F5 | Match beats sophistication: median baseline removal repairs drift (+16.5 to +25.6 pts) where every Kalman model fails (at most +8.3). |
+| F6 | A filter that removes informative low-frequency content costs clean accuracy (highpass: -4.4 to -9.0 pts). |
+| F7 | Accuracy tracks representation stability (Spearman rho 0.64-0.74), least for sparse faults. |
+| F8 | Augmentation that saw the fault is the strongest single defence on it. |
 
-## 2. Mapping to Raman spectra
+## 2. Data and the real faults
 
-The axis is wavenumber instead of time; the faults have direct physical counterparts.
+MLROD (Berlanga, Williams & Temiquel 2022, Earth and Space Science; Open Data Repository, CC BY-NC).
+Raw counts, no cosmic ray removal, no baseline correction. 41 files, checksums in `data/mlrod/SHA256SUMS`.
 
-| Wearable fault | Raman fault | Simulation (per spectrum) | Matched filter (field standard) |
-|---|---|---|---|
-| Gaussian noise | shot and detector noise | additive Gaussian, SNR levels | Savitzky-Golay smoothing; RTS smoother |
-| baseline drift | fluorescence background | smooth positive background: low-order polynomial or broad Gaussian/exponential, amplitude levels | asymmetric least squares (ALS) baseline; rolling median baseline |
-| spikes | cosmic rays | narrow (1-3 bin) positive spikes, rate and magnitude levels | Hampel / median despiking |
-| missing samples | dead or saturated detector pixels | zeroed (or clipped) bin runs | interpolation |
+- **Training:** about 88,700 spectra of 12 minerals and 3 binary mixtures (15 classes), exposures 0.03-120 s.
+- **Clean test:** about 20,000 spectra of a granite and a gabbro slab, 0% dust.
+- **Dusty test:** about 19,700 spectra of the same slabs under about 50% basaltic dust cover.
 
-Severity is swept on a finer grid than in the wearables study (6 levels per fault) so that a
-failure point can be located.
+All spectra are interpolated onto one grid (the common range of all files, at most 141-1100 cm-1,
+1024 points). Test spectra whose label is not one of the training classes are excluded and counted.
 
-**Failure point.** For a model and fault, S10 is the lowest severity at which accuracy falls more
-than 10 points below the same model's clean accuracy (linear interpolation between levels).
+**Real faults, none simulated in any test data:**
+- **Dust** (the held-out fault): never present in training; raises the background and lowers peak contrast.
+- **Background** (fluorescence, detector offset): varies naturally between spectra.
+- **Noise:** set by exposure time and signal strength.
+- **Cosmic rays:** present throughout, more frequent at long exposures.
 
-## 3. Predictions
+**Severity is measured, never injected.** For every test spectrum, with these fixed definitions:
+- *Background index* B: mean of an asymmetric least squares (ALS) baseline (lambda = 1e5, p = 0.01),
+  divided by the spectrum's range (max - min), after subtracting the spectrum's minimum.
+- *SNR*: (max - min of the Savitzky-Golay smoothed spectrum, window 11, order 3) divided by the standard
+  deviation of the residual (spectrum minus smoothed spectrum).
+- *Cosmic-ray count* K: pixels more than 10 robust standard deviations above a 7-point running median whose
+  two neighbours are both below half its excess (width of 1-2 pixels, narrower than Raman bands).
 
-All comparisons: 1D-CNN, test set, mean over seeds, 95% bootstrap intervals, Benjamini-Hochberg at 5%.
-"Held-out augmentation" = trained on the other three faults; "full augmentation" = trained on all four.
+Strata are quintiles of each index over the pooled clean and dusty test sets.
 
-- **P1 (F1, background).** On unseen fluorescence background, held-out augmentation is within 5 pts of
-  the clean-trained model at the two highest severities, while full augmentation exceeds it by 10 pts or more.
-- **P2 (F2, noise).** On unseen noise at the highest severity, held-out augmentation beats the clean
-  model, but trails full augmentation by 10 pts or more.
-- **P3 (F3, cosmic rays).** On unseen cosmic-ray spikes, held-out augmentation is within 3 pts of full
-  augmentation at every severity.
-- **P4 (F4, matched filter vs held-out augmentation).** At the highest severity, the clean model behind
-  the matched filter beats held-out augmentation on unseen background (ALS) and on unseen noise
-  (Savitzky-Golay or RTS), significantly in both cases.
-- **P5 (F5, match over sophistication).** On background, ALS baseline removal beats every Kalman model in
-  our set by 5 pts or more at the highest severity.
-- **P6 (F6, removing informative content).** A highpass filter strong enough to remove the background
-  costs 3 pts or more of clean accuracy, more than ALS does.
-- **P7 (F7, mechanism).** Across all models and severities of the held-out experiment, Spearman rho
-  between embedding cosine similarity and accuracy is at least 0.5; it is lowest for cosmic rays.
-- **P8 (F8).** Full augmentation is the most accurate single defence on each fault at the highest severity.
-- **P9 (failure points).** For background: S10(full augmentation) > S10(clean + ALS) > S10(held-out
-  augmentation), and S10(held-out augmentation) is within one severity level of S10(clean model).
-- **P10 (combination).** To be written from the wearable combination run (in progress) before the
-  Raman runs start.
+## 3. Defences compared
 
-## 4. Comparison with the field's methods
+- **Undefended:** model trained on raw spectra (each spectrum min-max scaled).
+- **Filters** (applied to training and test spectra alike), tuned on validation spectra held out from the
+  training files, never on test data:
+  - despiking (median-based);
+  - Savitzky-Golay smoothing;
+  - ALS baseline removal;
+  - our Kalman models (fixed, adaptive, RTS smoother);
+  - the field's standard chain: despike, then Savitzky-Golay, then ALS.
+- **Augmentation** (synthetic at training time only; this is the defence being tested), four families:
+  - noise;
+  - smooth background;
+  - spikes;
+  - gain and contrast change.
 
-Besides our 1D-CNN, the published Raman classifiers benchmarked by Sineesh & Kamsali (arXiv:2601.16107;
-code: github.com/asineesh/Benchmark_Raman_DeepLearning) are evaluated under the same faults:
-Deep CNN (Liu et al. 2017), SANet (Deng et al. 2021), RamanNet (Ibtehaz et al. 2023), a Transformer
-(Liu et al. 2023), and the ResNet of Ho et al. (2019). The field's standard preprocessing chain
-(despiking, Savitzky-Golay, ALS baseline, normalisation) is the classical baseline. The question is
-whether the conclusions above hold for these stronger, Raman-specific architectures, not only for ours.
+  *Full augmentation* uses all four; *augmentation without background* uses the other three.
+- **Models:** our 1D-CNN, plus the published Raman classifiers re-implemented by Sineesh & Kamsali
+  (arXiv:2601.16107): Deep CNN, SANet, RamanNet, Transformer and RamanFormer. License to be confirmed
+  before use.
 
-## 5. Datasets
+Three seeds per configuration. Intervals are 95% bootstrap intervals over test spectra (stated limitation:
+neighbouring spots on a slab are correlated). Significance uses Benjamini-Hochberg correction at a false
+discovery rate of 5% within each prediction.
 
-- **Bacteria-ID** (Ho et al. 2019, Nature Communications; MIT license): 30 bacterial and yeast isolates;
-  reference training set 2000 spectra per isolate; separately measured fine-tuning and test sets,
-  100 spectra per isolate; two clinical sets. Released spectra are already background corrected
-  (5th-order polynomial), so background faults are added synthetically, as in the wearables study.
-  Checked on 2026-11-27 (inspection only, no training): reference 60000 x 1000, fine-tuning and test
-  3000 x 1000 each, 30 balanced classes; 382-1792 cm-1 in 1000 bins; every spectrum min-max scaled to
-  [0, 1]. Single spectra are noisy (1 s exposures; sd of first differences 0.14 in normalised units),
-  and 4.4% of test spectra still contain at least one spike-like outlier. Simulated faults are therefore
-  defined relative to this intrinsic noise, and each faulty spectrum is min-max rescaled again, as a
-  real acquisition pipeline would do.
-- **MLROD** (Berlanga et al. 2022, Earth and Space Science): mineral spectra under low-signal, dusty Mars
-  conditions. Candidate second domain (planetary science); access and license to be checked.
+The *dust drop* of a model is Delta = accuracy(0% dust) - accuracy(50% dust), on the same slabs.
 
-## 6. Known limitations of the design
+## 4. Precondition
 
-- Bacteria-ID has no subject/patient grouping in the reference sets; intervals are over spectra and
-  seeds, which understates between-sample variance compared with the wearables study.
-- Synthetic faults on preprocessed spectra; real raw spectra with natural faults would be a stronger test.
+- **R0.** For the undefended 1D-CNN, Delta is at least 5 pts. If not, dust is too mild a fault, and R1-R4
+  are reported as not testable.
+
+## 5. Predictions
+
+- **R1 (F1, unseen slow fault).** Augmentation without background keeps most of the dust drop:
+  Delta(aug. without background) >= 0.7 x Delta(undefended).
+- **R2 (F8).** Full augmentation, whose background family resembles dust, roughly halves it:
+  Delta(full aug.) <= 0.5 x Delta(undefended).
+- **R3 (F4, matched filter).** The undefended model behind ALS baseline removal:
+  - halves the dust drop: Delta(ALS) <= 0.5 x Delta(undefended);
+  - and is more accurate on dusty spectra than augmentation without background (significant).
+- **R4 (F5, match over sophistication).** On dusty spectra, ALS beats every Kalman model (fixed, adaptive,
+  RTS) by at least 3 pts. Kalman smoothers track the background instead of removing it.
+- **R5 (F3, a fault already present in training).** Real cosmic rays are present in the raw training data,
+  so for every defence, accuracy differs by less than 3 pts between the lowest and highest
+  cosmic-ray-count quintile of the clean test set.
+- **R6 (F2, noise).** On the clean test set:
+  - the undefended model's accuracy falls from the highest to the lowest SNR quintile;
+  - Savitzky-Golay or RTS smoothing reduces that fall by at least 30%.
+- **R7 (F6).** ALS baseline removal costs at most 2 pts of clean accuracy. Broad backgrounds carry little
+  mineral information, unlike gravity in the wearable data.
+- **R8 (F7, mechanism).** Representation stability is measured without paired clean copies: the cosine
+  similarity between a test spectrum's embedding and the mean training embedding of its true class.
+  Across models, dust levels and severity quintiles, Spearman rho between mean similarity and accuracy is
+  at least 0.5.
+- **R9 (failure point).** On the dusty test set, sorted by background index B:
+  - the failure point is the first quintile where accuracy falls more than 10 pts below that model's
+    clean-test accuracy;
+  - it comes later for ALS and full augmentation than for the undefended model and for augmentation
+    without background.
+- **R10 (field methods).** The direction of R1-R3 (which defence reduces the dust drop and which does not)
+  holds for at least 4 of the 5 published Raman models.
+- **R11 (combination).** To be added from the wearable combination run, before freezing.
+
+## 6. What would count against the theory
+
+- R1 failing means augmentation transferred to a real unseen fault. That contradicts F1.
+- R3 failing means the physically matched filter did not cover it. That contradicts F4.
+
+Either outcome is reported prominently, not explained away.
+
+## 7. Known limitations
+
+- Dust is one real held-out fault; there is no second independent one yet. A candidate is the RRUFF
+  external test set (different instrument and lasers).
+- Test spectra come from two slabs only, so between-sample variance is limited.
+- Augmentation is synthetic by design. Only the test faults are required to be real.
