@@ -27,6 +27,13 @@ KF_VARIANTS = [  # (key in paired_vs_v0.csv, label)
 ]
 
 
+GRID_PREPS = ["none", "butterworth", "kalman_rts", "baseline", "hampel", "interpolate"]
+HO_BARS = [("clean", "Clean training", "#4D4D4D"), ("filter", "Filter, no training on $h$", "#E69F00"),
+           ("without", "Aug. without $h$", "#56B4E9"), ("with", "Aug. with $h$", "#0072B2")]
+HO_FILTER = {"awgn": "clean_sigkf", "drift": "clean_chain", "spikes": "clean_sigkf", "dropout": "clean_sigkf"}
+FAULT_COLOR = {"awgn": "#0072B2", "drift": "#D55E00", "spikes": "#009E73", "dropout": "#CC79A7"}
+
+
 def find_datasets(roots):
     found = {}
     for root in roots:
@@ -110,7 +117,7 @@ def fig_grid(dsets, out, model="cnn"):
         lo_row = 100.0
         for j, corr in enumerate(ps.CORRUPTIONS):
             ax = axes[i, j]
-            for prep in ps.PREPS:
+            for prep in GRID_PREPS:
                 g = agg[agg.prep == prep]
                 cl = g[g.corruption == "clean"]
                 sub = g[g.corruption == corr].sort_values("level")
@@ -121,8 +128,8 @@ def fig_grid(dsets, out, model="cnn"):
                 lw, z = (1.3, 3) if prep == "none" else (1.0, 2)
                 ax.plot(x, yv, marker="o", color=ps.PREP_COLOR[prep], lw=lw, ms=2.4, zorder=z,
                         ls="--" if prep == "none" else "-", label=ps.LABEL[prep])
-                k = ps.PREPS.index(prep)
-                ax.errorbar(3 + (k - 2) * 0.07, yv[-1], yerr=[[yv[-1] - lo[-1]], [hi[-1] - yv[-1]]], fmt="none",
+                k = GRID_PREPS.index(prep)
+                ax.errorbar(3 + (k - 2.5) * 0.06, yv[-1], yerr=[[yv[-1] - lo[-1]], [hi[-1] - yv[-1]]], fmt="none",
                             ecolor=ps.PREP_COLOR[prep], elinewidth=0.6, capsize=0, alpha=0.8, zorder=1)
                 lo_row = min(lo_row, float(np.nanmin(yv)))
             ax.set_xticks([0, 1, 2, 3])
@@ -141,9 +148,73 @@ def fig_grid(dsets, out, model="cnn"):
     for ax in axes[-1]:
         ax.set_xlabel("severity level")
     h, l = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.0))
+    fig.legend(h, l, loc="upper center", ncol=6, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.95), h_pad=0.6, w_pad=0.5)
     ps.savefig(fig, os.path.join(out, "fig2_grid"))
+
+
+# ---------------------------------------------------------------- held-out corruption
+def _boot(v, draws=2000, seed=0):
+    rng = np.random.default_rng(seed)
+    m = rng.choice(v, (draws, len(v))).mean(1)
+    return v.mean(), np.percentile(m, 2.5), np.percentile(m, 97.5)
+
+
+def fig_heldout(dsets, out, level=3):
+    import glob
+    from analysis.analyze_heldout import _level
+    names = [d for d in dsets if glob.glob(os.path.join(dsets[d], "ho_seed*_subject.csv"))]
+    if not names:
+        return
+    fig, axes = plt.subplots(len(names), 4, figsize=(ps.TEXT, 1.0 * len(names) + 0.45), sharey=True)
+    axes = np.atleast_2d(axes)
+    for i, d in enumerate(names):
+        df = _level(pd.concat([pd.read_csv(f) for f in glob.glob(os.path.join(dsets[d], "ho_seed*_subject.csv"))]))
+        ps_ = df.groupby(["variant", "corruption", "level", "subject"]).accuracy.mean().reset_index()
+        for j, h in enumerate(ps.CORRUPTIONS):
+            ax = axes[i, j]
+            var = {"clean": "clean", "filter": HO_FILTER[h], "without": f"aug_wo_{h}", "with": "aug_all"}
+            for k, (key, lab, col) in enumerate(HO_BARS):
+                v = ps_[(ps_.variant == var[key]) & (ps_.corruption == h) & (ps_.level == level)].accuracy.values * 100
+                m, lo, hi = _boot(v)
+                ax.bar(k, m, width=0.72, color=col, label=lab)
+                ax.errorbar(k, m, yerr=[[m - lo], [hi - m]], fmt="none", ecolor="#222222", elinewidth=0.6)
+            ax.set_xticks([])
+            ax.set_ylim(0, 100)
+            if i == 0:
+                ax.set_title("held out: " + (ps.LABEL[h] if h == "awgn" else ps.LABEL[h].lower()))
+            if j == 0:
+                ax.set_ylabel(f"{ps.LABEL[d]}\naccuracy (%)")
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.93), h_pad=0.5, w_pad=0.6)
+    ps.savefig(fig, os.path.join(out, "fig5_heldout"))
+
+
+def fig_invariance(dsets, out):
+    from scipy.stats import spearmanr
+    names = [d for d in dsets if os.path.exists(os.path.join(dsets[d], "analysis_heldout", "invariance.csv"))]
+    if not names:
+        return
+    fig, axes = plt.subplots(1, len(names), figsize=(ps.COL, 1.45), sharey=True)
+    axes = np.atleast_1d(axes)
+    for ax, d in zip(axes, names):
+        inv = pd.read_csv(os.path.join(dsets[d], "analysis_heldout", "invariance.csv"))
+        inv = inv[inv.corruption != "clean"]
+        for h in ps.CORRUPTIONS:
+            g = inv[inv.corruption == h]
+            ax.scatter(g.cos_sim, g.accuracy * 100, s=3.5, color=FAULT_COLOR[h], alpha=0.75, lw=0,
+                       label=ps.LABEL[h])
+        rho = spearmanr(inv.cos_sim, inv.accuracy)[0]
+        ax.set_title(f"{ps.LABEL[d]}, $\\rho$ = {rho:.2f}", fontsize=7)
+        ax.set_xlabel("cosine similarity")
+        ax.grid(axis="x", visible=True)
+    axes[0].set_ylabel("accuracy (%)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.02), markerscale=2.5, handletextpad=0.1,
+               columnspacing=0.8)
+    fig.tight_layout(rect=(0, 0, 1, 0.88), w_pad=0.3)
+    ps.savefig(fig, os.path.join(out, "fig6_invariance"))
 
 
 # ---------------------------------------------------------------- Fig. 3: feature-space Kalman
@@ -230,6 +301,8 @@ def main():
     fig_grid(dsets, a.out, a.model)
     fig_feature_kalman(dsets, a.out)
     fig_best(dsets, a.out)
+    fig_heldout(dsets, a.out)
+    fig_invariance(dsets, a.out)
     print("wrote figures to", a.out)
 
 
