@@ -16,12 +16,21 @@ TEXT = 7.16   # IEEE text width (in)
 
 # Colour-blind-safe (Okabe-Ito based). Kalman family = warm, non-Kalman = cool / neutral.
 PREP_COLOR = {"none": "#4D4D4D", "butterworth": "#0072B2", "wavelet": "#009E73",
-              "kalman_fixed": "#E69F00", "kalman_adaptive": "#D55E00"}
+              "kalman_fixed": "#E69F00", "kalman_adaptive": "#D55E00",
+              # matched filters (cool / green family)
+              "highpass": "#56B4E9", "bandpass": "#1F3A93", "detrend": "#4DAF4A", "baseline": "#8DD3C7",
+              "hampel": "#7570B3", "interpolate": "#A6761D", "dsp_chain": "#111111",
+              # stronger Kalman models (warm family)
+              "kalman_bias": "#CC79A7", "kalman_cv": "#B8860B", "kalman_gap": "#A0522D", "kalman_rts": "#FF7F50"}
 DATASET_COLOR = {"uci_har": "#0072B2", "motionsense": "#D55E00", "wisdm": "#009E73", "pamap2": "#CC79A7"}
 FAMILY_COLOR = {"Kalman": "#D55E00", "non-Kalman": "#0072B2"}
 
 LABEL = {"none": "None", "butterworth": "Butterworth", "kalman_fixed": "Kalman (fixed)",
          "kalman_adaptive": "Kalman (adaptive)", "wavelet": "Wavelet",
+         "highpass": "Highpass", "bandpass": "Bandpass", "detrend": "Detrend", "baseline": "Median baseline",
+         "hampel": "Hampel", "interpolate": "Gap interpolation", "dsp_chain": "DSP chain",
+         "kalman_bias": "Kalman (bias state)", "kalman_cv": "Kalman (const. velocity)",
+         "kalman_gap": "Kalman (gap-aware)", "kalman_rts": "Kalman (RTS smoother)",
          "rf": "Random Forest", "cnn": "1D-CNN", "cnn_lstm": "CNN-LSTM", "transformer": "Transformer",
          "awgn": "Gaussian noise", "drift": "Baseline drift", "spikes": "Spikes",
          "dropout": "Missing samples", "clean": "Clean", "all_corrupted": "All corrupted",

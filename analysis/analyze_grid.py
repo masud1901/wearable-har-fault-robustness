@@ -14,11 +14,12 @@ import pandas as pd
 
 from analysis import plot_style as ps
 from kalmanhar import config as cfg
-from kalmanhar.metrics import bootstrap_ci
+from kalmanhar.metrics import bh_fdr, bootstrap_ci, bootstrap_test
 
 RESULTS = cfg.OUT_DIR
 OUT = os.path.join(RESULTS, "analysis")
 PALETTE = ps.PREP_COLOR
+PREPS_USED = list(cfg.PREPS)          # set in main() to the preprocessing steps present in the results
 LABEL = ps.LABEL
 
 
@@ -60,9 +61,15 @@ def paired(per_subject):
         for metric in ("accuracy", "macro_f1"):
             d = g[metric].values - b[metric].values
             m, lo, hi = bootstrap_ci(d, 900 + len(d))
+            p = bootstrap_test(d, 900 + len(d))["p"]
             rows.append(dict(model=model, prep=prep, corruption=corr, level=level, metric=metric,
-                             mean_delta=m, ci_lo=lo, ci_hi=hi, significant=bool(lo > 0 or hi < 0)))
-    return pd.DataFrame(rows)
+                             mean_delta=m, ci_lo=lo, ci_hi=hi, significant=bool(lo > 0 or hi < 0), p_value=p))
+    out = pd.DataFrame(rows)
+    out["q_value"], out["significant_fdr"] = np.nan, False
+    for _, idx in out.groupby("metric").groups.items():          # Benjamini-Hochberg within each metric
+        qv, rej = bh_fdr(out.loc[idx, "p_value"].values)
+        out.loc[idx, "q_value"], out.loc[idx, "significant_fdr"] = qv, rej
+    return out
 
 
 def fig_accuracy(agg):
@@ -73,7 +80,7 @@ def fig_accuracy(agg):
     for i, model in enumerate(models):
         for j, corr in enumerate(corrs):
             ax = axes[i, j]
-            for prep in cfg.PREPS:
+            for prep in PREPS_USED:
                 g = agg[(agg.model == model) & (agg.prep == prep)]
                 clean = g[g.corruption == "clean"]
                 sub = g[g.corruption == corr].sort_values("level")
@@ -83,8 +90,8 @@ def fig_accuracy(agg):
                 hi = np.r_[clean.acc_hi, sub.acc_hi] * 100
                 ax.plot(x, y, marker="o", ms=2.4, lw=1.3 if prep == "none" else 1.0, color=PALETTE[prep],
                         ls="--" if prep == "none" else "-", label=LABEL[prep])
-                k = cfg.PREPS.index(prep)
-                ax.errorbar(3 + (k - 2) * 0.07, y[-1], yerr=[[y[-1] - lo[-1]], [hi[-1] - y[-1]]], fmt="none",
+                k = PREPS_USED.index(prep)
+                ax.errorbar(3 + (k - (len(PREPS_USED) - 1) / 2) * 0.03, y[-1], yerr=[[y[-1] - lo[-1]], [hi[-1] - y[-1]]], fmt="none",
                             ecolor=PALETTE[prep], elinewidth=0.6, alpha=0.8)
             ax.set_xticks([0, 1, 2, 3])
             ax.set_xticklabels(["clean", "1", "2", "3"])
@@ -96,8 +103,8 @@ def fig_accuracy(agg):
             if i == 2:
                 ax.set_xlabel("severity level")
     h, l = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.0))
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.legend(h, l, loc="upper center", ncol=min(6, len(h)), bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.025 * (1 + len(h) // 6)))
     ps.savefig(fig, os.path.join(OUT, "fig_accuracy_vs_severity"))
 
 
@@ -106,9 +113,9 @@ def fig_delta_heatmap(pdelta):
     short = {"awgn": "Noise", "drift": "Drift", "spikes": "Spike", "dropout": "Miss", "clean": "Clean"}
     d["cond"] = d.corruption.map(short) + " L" + d.level.astype(str)
     order = [f"{short[c]} L{l}" for c in ("awgn", "drift", "spikes", "dropout") for l in (1, 2, 3)] + ["Clean L0"]
-    preps = [p for p in cfg.PREPS if p != "none"]
+    preps = [p for p in PREPS_USED if p != "none"]
     ps.use()
-    fig, axes = plt.subplots(3, 1, figsize=(ps.TEXT, 4.0), sharex=True)
+    fig, axes = plt.subplots(3, 1, figsize=(ps.TEXT, 1.0 + 0.75 * len(preps)), sharex=True)
     vmax = max(0.05, float(np.abs(d.mean_delta).max()))
     for ax, model in zip(axes, ["rf", "cnn", "cnn_lstm"]):
         g = d[d.model == model].pivot(index="prep", columns="cond", values="mean_delta")
@@ -136,14 +143,14 @@ def fig_snr_vs_acc(agg):
     fig, axes = plt.subplots(1, 3, figsize=(ps.TEXT, 2.1), sharey=True)
     d = agg[agg.corruption != "clean"]
     for ax, model in zip(axes, ["rf", "cnn", "cnn_lstm"]):
-        for prep in cfg.PREPS:
+        for prep in PREPS_USED:
             g = d[(d.model == model) & (d.prep == prep)]
             ax.scatter(g.signal_snr_db, g.accuracy * 100, s=6, lw=0, color=PALETTE[prep], label=LABEL[prep], alpha=0.85)
         ax.set_xlabel("signal SNR after preprocessing (dB)")
         ax.set_title(LABEL[model])
         ax.grid(axis="x", visible=True)
     axes[0].set_ylabel("accuracy (%)")
-    axes[0].legend(markerscale=1.5)
+    axes[0].legend(markerscale=1.5, fontsize=5, ncol=2)
     fig.tight_layout()
     ps.savefig(fig, os.path.join(OUT, "fig_snr_vs_accuracy"))
 
@@ -155,7 +162,7 @@ def tables(agg):
     sel["col"] = [c if c == "clean" else f"{c}_L3" for c in sel.corruption]
     wide = sel.pivot_table(index=["model", "prep"], columns="col", values="accuracy", aggfunc="first") * 100
     cols = [c for c in ("clean", "awgn_L3", "drift_L3", "spikes_L3", "dropout_L3") if c in wide.columns]
-    wide = wide[cols].reindex(pd.MultiIndex.from_product([["rf", "cnn", "cnn_lstm"], cfg.PREPS]))
+    wide = wide[cols].reindex(pd.MultiIndex.from_product([["rf", "cnn", "cnn_lstm"], PREPS_USED]))
     wide.round(1).to_csv(os.path.join(OUT, "table_severe_accuracy.csv"))
     with open(os.path.join(OUT, "table_severe_accuracy.tex"), "w") as f:
         f.write("\\begin{tabular}{ll" + "r" * len(cols) + "}\n\\toprule\nModel & Preprocessing & "
@@ -171,12 +178,13 @@ def tables(agg):
 
 
 def main(results_dir=None):
-    global RESULTS, OUT
+    global RESULTS, OUT, PREPS_USED
     if results_dir:
         RESULTS, OUT = results_dir, os.path.join(results_dir, "analysis")
     os.makedirs(OUT, exist_ok=True)
     subj, snr, cls = load()
-    print(f"loaded seeds={sorted(subj.seed.unique())} rows={len(subj)}")
+    PREPS_USED = [p for p in cfg.PREPS if p in set(subj.prep)]
+    print(f"loaded seeds={sorted(subj.seed.unique())} rows={len(subj)} preps={PREPS_USED}")
     agg, per_subject = aggregate(subj, snr)
     agg.to_csv(os.path.join(OUT, "aggregate.csv"), index=False)
     pdelta = paired(per_subject)
@@ -191,6 +199,9 @@ def main(results_dir=None):
     sig = pdelta[(pdelta.metric == "accuracy") & pdelta.significant]
     print(f"\nsignificant paired changes (95% bootstrap CI excludes 0): {len(sig)} of "
           f"{(pdelta.metric == 'accuracy').sum()}; helps={int((sig.mean_delta > 0).sum())} hurts={int((sig.mean_delta < 0).sum())}")
+    fdr = pdelta[(pdelta.metric == "accuracy") & pdelta.significant_fdr]
+    print(f"after Benjamini-Hochberg (FDR 5%): {len(fdr)} significant; helps={int((fdr.mean_delta > 0).sum())} "
+          f"hurts={int((fdr.mean_delta < 0).sum())}")
 
 
 if __name__ == "__main__":

@@ -154,3 +154,35 @@ def test_load_official_split_sizes():
     full, names = data.load_official_split()
     assert len(full["train"][0]) == 7352 and len(full["test"][0]) == 2947
     assert len(np.unique(full["train"][2])) == 21 and len(np.unique(full["test"][2])) == 9
+
+
+def test_drift_filters_remove_slow_offset():
+    clean = _sig(30)
+    drift = clean + 1.5 * np.linspace(-1, 1, T)[None, :, None].astype(np.float32)
+    err = lambda x: float(np.mean((x - x.mean(1, keepdims=True) - (clean - clean.mean(1, keepdims=True))) ** 2))
+    base = err(drift)
+    for name in ("detrend", "highpass", "kalman_bias"):
+        assert err(pp.apply(name, drift)) < base, name
+
+
+def test_gap_handling():
+    clean = _sig(10) + 2.0                       # strictly non-zero signal
+    holed = clean.copy()
+    holed[:, 40:60] = 0.0
+    for name in ("interpolate", "kalman_gap", "kalman_rts"):
+        out = pp.apply(name, holed)
+        assert np.abs(out[:, 40:60] - clean[:, 40:60]).mean() < np.abs(holed[:, 40:60] - clean[:, 40:60]).mean(), name
+
+
+def test_hampel_removes_spikes():
+    clean = _sig(10)
+    spiky = clean.copy()
+    spiky[:, ::17] += 8.0
+    out = pp.apply("hampel", spiky)
+    assert np.abs(out - clean).max() < np.abs(spiky - clean).max()
+
+
+def test_kalman_cv_tracks_ramp():
+    ramp = np.tile(np.linspace(0, 5, T, dtype=np.float32)[None, :, None], (4, 1, 3))
+    noisy = ramp + 0.2 * rng.normal(size=ramp.shape).astype(np.float32)
+    assert np.mean((pp.kalman_cv(noisy, q=0.01) - ramp)[:, 20:] ** 2) < np.mean((noisy - ramp)[:, 20:] ** 2)

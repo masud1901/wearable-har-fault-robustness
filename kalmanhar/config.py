@@ -23,7 +23,11 @@ SEVERITIES = {
 CONDITIONS = [("clean", 0)] + [(k, s) for k, ss in SEVERITIES.items() for s in ss]
 
 # Exactly three preprocessing steps (Kalman has two sub-variants) + no-filter baseline.
-PREPS = ["none", "butterworth", "kalman_fixed", "kalman_adaptive", "wavelet"]
+PREPS_CORE = ["none", "butterworth", "kalman_fixed", "kalman_adaptive", "wavelet"]
+# Filters matched to drift / spikes / gaps, a classical cleaning chain, and stronger Kalman models.
+PREPS_EXTRA = ["highpass", "bandpass", "detrend", "baseline", "hampel", "interpolate", "dsp_chain",
+               "kalman_bias", "kalman_cv", "kalman_gap", "kalman_rts"]
+PREPS = PREPS_CORE + PREPS_EXTRA
 MODELS = ["rf", "cnn", "cnn_lstm"]
 
 # Defaults; load_tuned() overrides them with values chosen on validation subjects.
@@ -32,6 +36,17 @@ PREP_PARAMS = {
     "kalman_fixed": {"q": 0.05, "r": 0.5},
     "kalman_adaptive": {"q": 0.05, "alpha": 1.0, "gate": 4.0},
     "wavelet": {"wavelet": "db4", "level": 2, "thr_scale": 1.0},
+    "highpass": {"cutoff": 0.3, "order": 2},
+    "bandpass": {"low": 0.3, "order": 2},
+    "detrend": {"order": 1, "keep_mean": True},
+    "baseline": {"size": 65, "keep_mean": True},
+    "hampel": {"k": 3, "n_sigmas": 3.0},
+    "interpolate": {},
+    "dsp_chain": {},
+    "kalman_bias": {"q_d": 1e-3, "rho": 0.95, "alpha": 1.0, "gate": 4.0, "keep_mean": True},
+    "kalman_cv": {"q": 0.1, "alpha": 1.0, "gate": 4.0},
+    "kalman_gap": {"q": 0.2, "alpha": 1.0, "gate": 4.0},
+    "kalman_rts": {"q": 0.2, "alpha": 1.0, "gate": 4.0},
 }
 
 # Reduced set (clean + the severe level of each corruption) for smoke tests (`run_all.py --quick`).

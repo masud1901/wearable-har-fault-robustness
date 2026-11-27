@@ -1,5 +1,8 @@
 """Run the preprocessing x model x corruption grid on the active dataset (UCI-HAR, MotionSense, WISDM or PAMAP2).
 
+Test corruption is applied to the stitched continuous recordings (as in every other experiment), so
+overlapping windows share the same corruption; --window-corruption restores the earlier per-window protocol.
+
 For each seed and preprocessing step P, every model is trained on P(clean train)
 and evaluated on P(corrupted test) for the clean set and 12 corruption conditions.
 Outputs per seed (resumable): subject-level, class-level and SNR CSVs.
@@ -12,7 +15,7 @@ import time
 import numpy as np
 import torch
 
-from kalmanhar import config as cfg, data as D, metrics, models as M, preprocess as pp
+from kalmanhar import config as cfg, data as D, metrics, models as M, preprocess as pp, stream as S
 
 SUBJ_FIELDS = ["seed", "model", "prep", "corruption", "severity", "subject", "accuracy", "macro_f1"]
 CLASS_FIELDS = ["seed", "model", "prep", "corruption", "severity", "class_id", "class_name", "accuracy"]
@@ -31,8 +34,12 @@ def run_seed(seed, args, device):
     Xte, yte, ste = data["test"]
     conditions = cfg.QUICK_CONDITIONS if args.quick else cfg.CONDITIONS
     noisy = {}
+    run_te = S.find_runs(Xte, ste)
     for i, (kind, sev) in enumerate(conditions):
-        noisy[(kind, sev)] = D.corrupt(Xte, kind, sev, seed, cond_index=i)
+        if args.window_corruption:                  # legacy protocol: each window corrupted independently
+            noisy[(kind, sev)] = D.corrupt(Xte, kind, sev, seed, cond_index=i)
+        else:                                       # each continuous recording corrupted once (shared by overlaps)
+            noisy[(kind, sev)] = S.corrupt_stream_cond(Xte, run_te, kind, sev, seed, i)
     subj_rows, class_rows, snr_rows = [], [], []
     C, K = Xte.shape[-1], len(names)
     print(f"[grid seed {seed}] {len(args.preps)} preprocessing x {len(args.models)} models: train each model on P(clean train), "
@@ -80,6 +87,8 @@ def main():
     ap.add_argument("--quick", action="store_true", help="smoke test: clean + severe level of each corruption")
     ap.add_argument("--out-dir", default=cfg.OUT_DIR)
     ap.add_argument("--force", action="store_true", help="recompute seeds that already have results")
+    ap.add_argument("--window-corruption", action="store_true",
+                    help="legacy protocol: corrupt each window independently (default: corrupt continuous recordings)")
     args = ap.parse_args()
     device = "cuda" if torch.cuda.is_available() else "cpu"
     os.makedirs(args.out_dir, exist_ok=True)

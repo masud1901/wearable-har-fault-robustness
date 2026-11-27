@@ -1,18 +1,20 @@
-"""Held-out corruption: does corruption augmentation still help on a corruption type it never saw?
+"""Held-out corruption: does robustness transfer to a corruption type the model never saw?
 
-The augmented models in run_noiseaware.py are trained on the same four corruption types they are
-tested on. Here each augmented CNN is trained on three types and tested on the fourth
-(leave one corruption out). The held-out type is also excluded from the validation set used to
-pick the best epoch, so nothing about it is seen before testing.
+Augmented models in run_noiseaware.py are trained on the same four corruption types they are tested on.
+Here every learned remedy is trained on three types and tested on the fourth (leave one corruption out);
+the held-out type is also excluded from the validation data used to pick the best epoch.
 
-Models per seed (all the same small CNN):
-  clean            trained on clean data
-  clean_sigkf      trained and tested on adaptive-Kalman-filtered input (the strongest signal filter)
-  aug_all          augmentation with all four corruption types (as in run_noiseaware.py)
-  aug_wo_<kind>    augmentation with every type except <kind>; four models
+Models per seed (all the same small CNN classifier):
+  clean              trained on clean data
+  clean_sigkf        trained and tested on adaptive-Kalman-filtered input
+  clean_chain        trained and tested on the classical DSP chain (interpolate -> Hampel -> band-pass)
+  dae_all / dae_wo_<k>      learned denoiser (all types / all but <k>) in front of the clean classifier
+  aug_all / aug_wo_<k>      corruption augmentation (all types / all but <k>)
+  aug_all_chain / aug_wo_<k>_chain   augmentation on DSP-chain-filtered input
 
-Every model is tested on clean data and all 12 corrupted conditions, with the same corrupted test
-streams as the other stream-level experiments.
+Outputs per seed: ho_seed<s>_subject.csv (accuracy per subject) and ho_seed<s>_inv.csv (embedding
+invariance: cosine similarity and relative distance between the clean and the corrupted embedding of
+each test window, averaged over windows).
 """
 import argparse
 import csv
@@ -23,9 +25,10 @@ import time
 import numpy as np
 import torch
 
-from kalmanhar import config as cfg, data as D, kalman_layers as kf, metrics, preprocess as pp, stream as S
+from kalmanhar import config as cfg, data as D, denoise as DN, kalman_layers as kf, metrics, preprocess as pp, stream as S
 
 FIELDS = ["seed", "variant", "corruption", "severity", "subject", "accuracy", "macro_f1"]
+INV_FIELDS = ["seed", "variant", "corruption", "severity", "cos_sim", "rel_dist"]
 KINDS = ("awgn", "drift", "spikes", "dropout")
 MIXED_SPECS = {"awgn": 5.0, "drift": 0.75, "spikes": (.01, 3.0), "dropout": 0.15}   # as stream.corrupt_stream_mixed
 
@@ -75,6 +78,21 @@ def load_tuned_strict(out_dir):
     raise SystemExit(f"no tuned parameters for {cfg.DATASET}: run experiments.tune_preprocess first")
 
 
+@torch.no_grad()
+def embed(model, X, device, batch=2048):
+    out = []
+    for s0 in range(0, len(X), batch):
+        z = model.cnn.trunk(torch.from_numpy(X[s0:s0 + batch].transpose(0, 2, 1).copy()).to(device))
+        out.append(model.cnn.pool(z).squeeze(-1).cpu().numpy())
+    return np.concatenate(out)
+
+
+def invariance(E0, E):
+    cos = np.sum(E0 * E, 1) / (np.linalg.norm(E0, axis=1) * np.linalg.norm(E, axis=1) + 1e-8)
+    rel = np.linalg.norm(E - E0, axis=1) / (np.linalg.norm(E0, axis=1) + 1e-8)
+    return float(cos.mean()), float(rel.mean())
+
+
 def run_seed(seed, args, device):
     data, names, _ = D.load(seed)
     Xtr = data["train"][0]
@@ -85,37 +103,56 @@ def run_seed(seed, args, device):
     C, K = Xte.shape[-1], len(names)
     conditions = cfg.QUICK_CONDITIONS if args.quick else cfg.CONDITIONS
     corrupted = {c: S.corrupt_stream_cond(Xte, run_te, c[0], c[1], seed, i) for i, c in enumerate(conditions)}
-    models, t0 = {}, time.time()
+    filters = {"sigkf": lambda X: pp.apply("kalman_adaptive", X), "chain": lambda X: pp.apply("dsp_chain", X)}
+    specs, t0 = {}, time.time()                    # name -> (classifier, transform key, transform fn)
+    fit = lambda tag, **kw: kf.fit_kf(kf.KFCNN(C, K, "none"), data, device, seed, epochs=args.epochs, tag=tag, **kw)
 
-    m, _ = kf.fit_kf(kf.KFCNN(C, K, "none"), data, device, seed, epochs=args.epochs, tag="clean cnn")
-    models["clean"] = lambda X, m=m: kf.predict(m, X, ste, device)
-    prep = "kalman_adaptive"
-    m, _ = kf.fit_kf(kf.KFCNN(C, K, "none"), data, device, seed, epochs=args.epochs, tag="clean cnn + signal kf",
-                     transform=lambda X: pp.apply(prep, X))
-    models["clean_sigkf"] = lambda X, m=m: kf.predict(m, pp.apply(prep, X), ste, device)
+    clean, _ = fit("clean")
+    specs["clean"] = (clean, None, None)
+    for key, fn in filters.items():
+        m, _ = fit(f"clean+{key}", transform=fn)
+        specs[f"clean_{key}"] = (m, key, fn)
     print(f"  [seed {seed}] clean models done ({time.time()-t0:.0f}s)", flush=True)
 
     for held in (None,) + KINDS:
         kinds = tuple(k for k in KINDS if k != held)
-        name = "aug_all" if held is None else f"aug_wo_{held}"
-        m, val = kf.fit_kf(kf.KFCNN(C, K, "none"), data, device, seed, epochs=args.epochs, tag=name,
-                           augment=make_augment(Xtr, run_tr, kinds),
-                           val_extra=mixed_validation(Xv, run_v, seed, kinds))
-        models[name] = lambda X, m=m: kf.predict(m, X, ste, device)
-        print(f"  [seed {seed}] {name} val={val:.4f} ({time.time()-t0:.0f}s)", flush=True)
+        sfx = "all" if held is None else f"wo_{held}"
+        aug, vmix = make_augment(Xtr, run_tr, kinds), mixed_validation(Xv, run_v, seed, kinds)
+        dae, mse = DN.fit_denoiser(Xtr, aug, Xv, make_augment(Xv, run_v, kinds), device, seed,
+                                   epochs=args.epochs, tag=f"dae_{sfx}")
+        specs[f"dae_{sfx}"] = (clean, f"dae_{sfx}", lambda X, d=dae: DN.apply(d, X, device))
+        m, val = fit(f"aug_{sfx}", augment=aug, val_extra=vmix)
+        specs[f"aug_{sfx}"] = (m, None, None)
+        m, val_c = fit(f"aug_{sfx}_chain", augment=aug, val_extra=vmix, transform=filters["chain"])
+        specs[f"aug_{sfx}_chain"] = (m, "chain", filters["chain"])
+        print(f"  [seed {seed}] {sfx}: dae mse={mse:.4f} aug val={val:.4f} aug+chain val={val_c:.4f} "
+              f"({time.time()-t0:.0f}s)", flush=True)
 
-    rows = []
-    for variant, fn in models.items():
-        severe = {}
-        for (kind, sev), Xc in corrupted.items():
-            pred = fn(Xc)
+    rows, inv_rows, E0, severe = [], [], {}, {v: {} for v in specs}
+    for (kind, sev), Xc in corrupted.items():        # clean first; transformed sets live for one condition only
+        transformed = {}
+        for variant, (m, key, fn) in specs.items():
+            if key is None:
+                Xin = Xc
+            else:
+                if key not in transformed:
+                    transformed[key] = fn(Xc)
+                Xin = transformed[key]
+            pred = kf.predict(m, Xin, ste, device)
             if kind == "clean" or sev == cfg.SEVERITIES[kind][-1]:
-                severe[kind] = float(np.mean(pred == yte))
+                severe[variant][kind] = float(np.mean(pred == yte))
             for sid, acc, f1 in metrics.subject_metrics(yte, pred, ste, K):
                 rows.append({"seed": seed, "variant": variant, "corruption": kind,
                              "severity": str(sev), "subject": sid, "accuracy": acc, "macro_f1": f1})
-        print(f"    {variant:16s} " + " ".join(f"{k}={x:.3f}" for k, x in severe.items()), flush=True)
-    return rows
+            E = embed(m, Xin, device)
+            if kind == "clean":
+                E0[variant] = E
+            cos, rel = invariance(E0[variant], E)
+            inv_rows.append({"seed": seed, "variant": variant, "corruption": kind, "severity": str(sev),
+                             "cos_sim": cos, "rel_dist": rel})
+    for variant, sv_ in severe.items():
+        print(f"    {variant:20s} " + " ".join(f"{k}={x:.3f}" for k, x in sv_.items()), flush=True)
+    return rows, inv_rows
 
 
 def main():
@@ -134,7 +171,11 @@ def main():
         if os.path.exists(path) and not args.force:
             print(f"seed {seed}: exists, skipping")
             continue
-        rows = run_seed(seed, args, device)
+        rows, inv_rows = run_seed(seed, args, device)
+        with open(os.path.join(args.out_dir, f"ho_seed{seed}_inv.csv"), "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=INV_FIELDS)
+            w.writeheader()
+            w.writerows(inv_rows)
         with open(path, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=FIELDS)
             w.writeheader()

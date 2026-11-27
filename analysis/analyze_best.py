@@ -25,7 +25,9 @@ import pandas as pd
 
 from analysis import plot_style as ps
 from kalmanhar import config as cfg
-from kalmanhar.metrics import bootstrap_ci
+from kalmanhar.metrics import bootstrap_ci, bootstrap_test
+
+EQUIV_MARGIN = 1.0            # points; TOST equivalence margin for best Kalman vs best non-Kalman
 
 KALMAN = ("sigkf", "kf_post", "kalman_logit")
 CORR = ["awgn", "drift", "spikes", "dropout"]
@@ -88,8 +90,10 @@ def main(results):
     for name, g in groups.items():
         per_subject = g.groupby("subject").accuracy.mean().values * 100
         m, lo, hi = bootstrap_ci(per_subject, 7)
+        t = bootstrap_test(per_subject, 7, margin=EQUIV_MARGIN)
         cmp.append(dict(kalman=best_k.candidate, non_kalman=best_n.candidate, condition=name, delta=m, lo=lo, hi=hi,
-                        significant=bool(lo > 0 or hi < 0)))
+                        significant=bool(lo > 0 or hi < 0), ci_width=hi - lo, lo90=t["lo90"], hi90=t["hi90"],
+                        equivalent_1pt=t["equivalent"], n_subjects=len(per_subject)))
     cmp = pd.DataFrame(cmp)
     cmp.to_csv(os.path.join(out, "best_vs_nonkalman.csv"), index=False)
     print("\nBest Kalman-family minus best non-Kalman (accuracy points, 95% CI over test subjects):")
