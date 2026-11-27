@@ -93,12 +93,13 @@ def minmax(X):
     return ((X - lo) / (hi - lo + 1e-9)).astype(np.float32)
 
 
-def load(cache, seed, val_frac=0.1):
+def load(cache, seed, val_frac=0.1, keep_unknown=False):
     """-> dict with train / val / test_clean / test_dusty, each (X raw counts, y, info dict of arrays).
 
     Validation: one contiguous block of `val_frac` of every training file (neighbouring spots of a map are
     correlated, so a random split would leak); the block position depends on the seed.
-    Test: spectra labelled Unknown (15) or with a class absent from training are excluded and counted.
+    Test: spectra labelled Unknown (15) or with a class absent from training are excluded and counted;
+    with keep_unknown, the excluded dusty spectra are returned as 'test_dusty_unknown' (never scored).
     """
     d = np.load(cache, allow_pickle=False)
     X, y, fid, row = d["X"], d["y"].astype(int), d["file_id"].astype(int), d["row"]
@@ -119,6 +120,9 @@ def load(cache, seed, val_frac=0.1):
         if name.startswith("test"):
             keep = np.isin(y, train_classes)
             excluded[name] = int((mask & ~keep).sum())
+            if keep_unknown and name == "test_dusty":
+                m_u = mask & ~keep
+                out["test_dusty_unknown"] = (X[m_u], y[m_u], {"slab": slab[m_u]})
             mask = mask & keep
         out[name] = (X[mask], y[mask], {"slab": slab[mask], "file_id": fid[mask], "row": row[mask]})
     out["grid"], out["excluded"], out["classes"] = d["grid"], excluded, train_classes
