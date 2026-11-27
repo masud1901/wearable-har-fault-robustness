@@ -120,8 +120,8 @@ def baseline(X, size=65, keep_mean=True, **_):
 
 def hampel(X, k=3, n_sigmas=3.0, **_):
     """Hampel filter: replace samples further than n_sigmas robust stds from the local median."""
-    med = median_filter(X, size=(1, 2 * int(k) + 1, 1), mode="nearest")
-    mad = 1.4826 * median_filter(np.abs(X - med), size=(1, 2 * int(k) + 1, 1), mode="nearest")
+    med = median_filter(X, size=(1, 2 * int(k) + 1, 1), mode="mirror")
+    mad = 1.4826 * median_filter(np.abs(X - med), size=(1, 2 * int(k) + 1, 1), mode="mirror")
     out = np.where(np.abs(X - med) > n_sigmas * mad + 1e-6, med, X)
     return out.astype(np.float32)
 
