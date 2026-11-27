@@ -1,5 +1,5 @@
 {
-  "source": "validation tuning, Kaggle run commit e090241",
+  "source": "validation tuning, Kaggle extended runs (commit 7f07738; kalman_rts re-tuned at 634538a)",
   "best": {
     "butterworth": {
       "cutoff": 16.0
@@ -15,6 +15,40 @@
     "wavelet": {
       "level": 1,
       "thr_scale": 1.0
+    },
+    "highpass": {
+      "cutoff": 0.3
+    },
+    "bandpass": {
+      "low": 0.5
+    },
+    "detrend": {
+      "order": 2,
+      "keep_mean": true
+    },
+    "baseline": {
+      "size": 33,
+      "keep_mean": true
+    },
+    "hampel": {
+      "k": 2,
+      "n_sigmas": 2.0
+    },
+    "kalman_bias": {
+      "q_d": 0.01,
+      "keep_mean": true
+    },
+    "kalman_cv": {
+      "q": 0.1,
+      "alpha": 1.0
+    },
+    "kalman_gap": {
+      "q": 0.2,
+      "alpha": 1.0
+    },
+    "kalman_rts": {
+      "q": 0.2,
+      "alpha": 1.0
     }
   }
 }

@@ -211,7 +211,7 @@ def main():
     ap.add_argument("--skip-cross", action="store_true",
                     help="skip the cross-dataset summary (useful when several processes share one output root)")
     ap.add_argument("--only", nargs="+", default=None,
-                    choices=["grid", "feature_kalman", "control", "noiseaware", "best", "literature", "heldout"],
+                    choices=["grid", "feature_kalman", "control", "noiseaware", "best", "literature", "heldout", "combo"],
                     help="run only these experiment families (default: all; heldout runs only when listed here "
                          "or when --with-heldout is given)")
     ap.add_argument("--preps", nargs="+", default=None,
@@ -313,6 +313,8 @@ def main():
                               [py, "-m", "experiments.run_grid"] + base + q + f + (["--preps", *args.preps] if args.preps else []), d))
                 tasks.append((f"{d}_heldout_s{s}", f"{d} seed {s}: held-out corruption (train on 3 types, test on the 4th)",
                               [py, "-m", "experiments.run_heldout"] + base + q + f, d))
+                tasks.append((f"{d}_combo_s{s}", f"{d} seed {s}: held-out corruption, augmentation + matched filter front end",
+                              [py, "-m", "experiments.run_heldout", "--combo"] + base + q + f, d))
                 if d == "uci_har":
                     tasks.append((f"{d}_literature_s{s}", f"{d} seed {s}: final fit on all 21 training subjects (SVM is a separate task)",
                                   [py, "-m", "experiments.run_literature"] + base + f + ["--skip-svm"], d))
@@ -361,6 +363,8 @@ def main():
                 mods.append("analyze_noiseaware")
             if has(rd, "ho_seed*_subject.csv"):
                 mods.append("analyze_heldout")
+            if has(rd, "hc_seed*_subject.csv"):
+                mods.append("analyze_combo")
             for mod in mods:
                 steps.append((f"{d}_{mod}", [py, "-m", f"analysis.{mod}", "--results-dir", rd], d))
             if has(rd, "grid_seed*_subject.csv"):

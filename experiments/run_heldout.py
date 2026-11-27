@@ -93,6 +93,34 @@ def invariance(E0, E):
     return float(cos.mean()), float(rel.mean())
 
 
+FRONTENDS = {"rts": lambda X: pp.apply("kalman_rts", X),
+             "base": lambda X: pp.apply("baseline", X),
+             "both": lambda X: pp.apply("kalman_rts", pp.apply("baseline", X))}
+
+
+def combo_specs(seed, args, data, run_tr, run_v, fit):
+    """--combo: augmentation (all types / all but <k>) with a matched filter front end, plus references
+    trained in the same run: clean, clean_<f>, aug_<sfx> (no filter), aug_<sfx>_<f>."""
+    Xtr, Xv = data["train"][0], data["val"][0]
+    specs, t0 = {}, time.time()
+    m, _ = fit("clean")
+    specs["clean"] = (m, None, None)
+    for f, fn in FRONTENDS.items():
+        m, _ = fit(f"clean+{f}", transform=fn)
+        specs[f"clean_{f}"] = (m, f, fn)
+    for held in (None,) + KINDS:
+        kinds = tuple(k for k in KINDS if k != held)
+        sfx = "all" if held is None else f"wo_{held}"
+        aug, vmix = make_augment(Xtr, run_tr, kinds), mixed_validation(Xv, run_v, seed, kinds)
+        m, _ = fit(f"aug_{sfx}", augment=aug, val_extra=vmix)
+        specs[f"aug_{sfx}"] = (m, None, None)
+        for f, fn in FRONTENDS.items():
+            m, _ = fit(f"aug_{sfx}_{f}", augment=aug, val_extra=vmix, transform=fn)
+            specs[f"aug_{sfx}_{f}"] = (m, f, fn)
+        print(f"  [seed {seed}] combo {sfx} done ({time.time()-t0:.0f}s)", flush=True)
+    return specs
+
+
 def run_seed(seed, args, device):
     data, names, _ = D.load(seed)
     Xtr = data["train"][0]
@@ -106,6 +134,10 @@ def run_seed(seed, args, device):
     filters = {"sigkf": lambda X: pp.apply("kalman_adaptive", X), "chain": lambda X: pp.apply("dsp_chain", X)}
     specs, t0 = {}, time.time()                    # name -> (classifier, transform key, transform fn)
     fit = lambda tag, **kw: kf.fit_kf(kf.KFCNN(C, K, "none"), data, device, seed, epochs=args.epochs, tag=tag, **kw)
+
+    if args.combo:
+        specs = combo_specs(seed, args, data, run_tr, run_v, fit)
+        return evaluate(specs, corrupted, yte, ste, K, seed, device)
 
     clean, _ = fit("clean")
     specs["clean"] = (clean, None, None)
@@ -127,7 +159,11 @@ def run_seed(seed, args, device):
         specs[f"aug_{sfx}_chain"] = (m, "chain", filters["chain"])
         print(f"  [seed {seed}] {sfx}: dae mse={mse:.4f} aug val={val:.4f} aug+chain val={val_c:.4f} "
               f"({time.time()-t0:.0f}s)", flush=True)
+    return evaluate(specs, corrupted, yte, ste, K, seed, device)
 
+
+def evaluate(specs, corrupted, yte, ste, K, seed, device):
+    """specs: name -> (classifier, transform key, transform fn). Accuracy per subject and embedding invariance."""
     rows, inv_rows, E0, severe = [], [], {}, {v: {} for v in specs}
     for (kind, sev), Xc in corrupted.items():        # clean first; transformed sets live for one condition only
         transformed = {}
@@ -162,17 +198,20 @@ def main():
     ap.add_argument("--quick", action="store_true", help="smoke test: clean + severe level of each corruption")
     ap.add_argument("--out-dir", default=cfg.OUT_DIR)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--combo", action="store_true",
+                    help="augmentation with a matched filter front end (RTS, median baseline, both); writes hc_seed*")
     args = ap.parse_args()
     device = "cuda" if torch.cuda.is_available() else "cpu"
     os.makedirs(args.out_dir, exist_ok=True)
     print("tuned parameters:", load_tuned_strict(args.out_dir), flush=True)
     for seed in args.seeds:
-        path = os.path.join(args.out_dir, f"ho_seed{seed}_subject.csv")
+        prefix = "hc" if args.combo else "ho"
+        path = os.path.join(args.out_dir, f"{prefix}_seed{seed}_subject.csv")
         if os.path.exists(path) and not args.force:
             print(f"seed {seed}: exists, skipping")
             continue
         rows, inv_rows = run_seed(seed, args, device)
-        with open(os.path.join(args.out_dir, f"ho_seed{seed}_inv.csv"), "w", newline="") as f:
+        with open(os.path.join(args.out_dir, f"{prefix}_seed{seed}_inv.csv"), "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=INV_FIELDS)
             w.writeheader()
             w.writerows(inv_rows)
