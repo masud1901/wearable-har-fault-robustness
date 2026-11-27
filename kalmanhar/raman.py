@@ -176,24 +176,14 @@ def snr(X):
 
 
 def cosmic_ray_mask(X, k=10.0, size=7):
-    """Cosmic-ray pixels (frozen definition): more than k robust sd above a 7-point running median, in an
-    event of width 1-2 pixels whose outer neighbours are both below half the event's smaller excess.
-    Raman bands are wider than this, so they are not flagged."""
+    """Cosmic-ray pixels, frozen definition taken literally: more than k robust sd above a 7-point running
+    median, with both neighbours below half its excess. This flags isolated 1-pixel events; Raman bands are
+    several pixels wide, so their neighbours stay above half and band tops are not flagged (note N2)."""
     r = X - median_filter(X, size=(1, size), mode="mirror")
     sd = 1.4826 * np.median(np.abs(r), axis=1, keepdims=True) + 1e-9
-    cand = r > k * sd
-    pad = np.pad(r, ((0, 0), (2, 2)), mode="edge")
-    l2, l1, r1, r2 = pad[:, :-4], pad[:, 1:-3], pad[:, 3:-1], pad[:, 4:]
-    single = cand & (l1 < 0.5 * r) & (r1 < 0.5 * r)
-    # 2-pixel event: this pixel and its right partner are candidates, and the pixels outside the pair
-    # (left of this one, right of the partner) are below half the smaller of the two excesses
-    partner = np.zeros_like(cand)
-    partner[:, :-1] = cand[:, 1:]
-    m = np.minimum(r, r1)
-    pair_left = cand & partner & (l1 < 0.5 * m) & (r2 < 0.5 * m)
-    pair = pair_left.copy()
-    pair[:, 1:] |= pair_left[:, :-1]                    # mark the partner pixel too
-    return single | pair
+    pad = np.pad(r, ((0, 0), (1, 1)), mode="edge")
+    left, right = pad[:, :-2], pad[:, 2:]
+    return (r > k * sd) & (left < 0.5 * r) & (right < 0.5 * r)
 
 
 def cosmic_ray_count(X):

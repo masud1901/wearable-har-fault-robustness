@@ -48,3 +48,13 @@ After the pre-registered exclusion of labels that are not training classes, the 
   disagreement is discussed.
 - The 4817 excluded spectra are reported as a count. Their predicted class distribution is shown
   descriptively; they have no ground truth, so they are not scored.
+
+## N2. Cosmic-ray definition implemented literally (2026-11-27, before any training)
+
+The first Kaggle run stopped in its preflight unit tests, before any model was trained: the implementation
+had added a rule for 2-pixel events, which also flagged the tops of sharp Raman bands. The frozen text
+defines a cosmic-ray pixel as one "more than 10 robust standard deviations above a 7-point running median
+whose two neighbours are both below half its excess". Taken literally, this flags only isolated 1-pixel
+events; the parenthetical "(width of 1-2 pixels)" in the frozen text is not consistent with the rule itself.
+The rule is now implemented literally, without the 2-pixel extension. This affects the cosmic-ray index
+(R5 strata) and the despiking filter. 2-pixel cosmic rays are not counted and not removed.

@@ -22,12 +22,13 @@ def test_als_removes_smooth_background():
 def test_cosmic_ray_detected_but_raman_band_is_not():
     x = _spectrum()
     clean_count = R.cosmic_ray_count(x[None])[0]
-    x[500] += 3000                                                # 1-pixel cosmic ray
-    x[700:702] += 2500                                            # 2-pixel cosmic ray
+    x[500] += 3000                                                # 1-pixel cosmic rays
+    x[700] += 2500
     m = R.cosmic_ray_mask(x[None])[0]
-    assert m[500] and m[700] and m[701]
-    assert not m[np.argmin(np.abs(G - 465))]                      # sharp Raman band is not flagged
-    assert R.cosmic_ray_count(x[None])[0] == clean_count + 3
+    assert m[500] and m[700]
+    band = np.abs(G - 465) < 15                                   # sharp Raman band: no pixel flagged
+    assert not m[band].any()
+    assert R.cosmic_ray_count(x[None])[0] == clean_count + 2
 
 
 def test_despike_restores_spectrum():
