@@ -12,18 +12,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from analysis import plot_style as ps
 from kalmanhar import config as cfg
 from kalmanhar.metrics import bootstrap_ci
 
 RESULTS = cfg.OUT_DIR
 OUT = os.path.join(RESULTS, "analysis")
-PALETTE = {"none": "#555555", "butterworth": "#0072B2", "kalman_fixed": "#E69F00",
-           "kalman_adaptive": "#D55E00", "wavelet": "#009E73"}
-LABEL = {"none": "None", "butterworth": "Butterworth", "kalman_fixed": "Kalman (fixed)",
-         "kalman_adaptive": "Kalman (adaptive)", "wavelet": "Wavelet",
-         "rf": "Random Forest", "cnn": "1D-CNN", "cnn_lstm": "CNN-LSTM",
-         "awgn": "Gaussian noise", "drift": "Baseline drift", "spikes": "Spikes",
-         "dropout": "Missing samples", "clean": "Clean"}
+PALETTE = ps.PREP_COLOR
+LABEL = ps.LABEL
 
 
 def load():
@@ -72,7 +68,8 @@ def paired(per_subject):
 def fig_accuracy(agg):
     corrs = ["awgn", "drift", "spikes", "dropout"]
     models = ["rf", "cnn", "cnn_lstm"]
-    fig, axes = plt.subplots(3, 4, figsize=(14, 8.5), sharey="row")
+    ps.use()
+    fig, axes = plt.subplots(3, 4, figsize=(ps.TEXT, 4.6), sharey="row")
     for i, model in enumerate(models):
         for j, corr in enumerate(corrs):
             ax = axes[i, j]
@@ -81,23 +78,27 @@ def fig_accuracy(agg):
                 clean = g[g.corruption == "clean"]
                 sub = g[g.corruption == corr].sort_values("level")
                 x = [0] + list(sub.level)
-                y = list(clean.accuracy) + list(sub.accuracy)
-                lo = list(clean.acc_lo) + list(sub.acc_lo)
-                hi = list(clean.acc_hi) + list(sub.acc_hi)
-                ax.plot(x, y, "-o", ms=3.5, lw=1.5, color=PALETTE[prep], label=LABEL[prep])
-                ax.fill_between(x, lo, hi, color=PALETTE[prep], alpha=0.10, lw=0)
+                y = np.r_[clean.accuracy, sub.accuracy] * 100
+                lo = np.r_[clean.acc_lo, sub.acc_lo] * 100
+                hi = np.r_[clean.acc_hi, sub.acc_hi] * 100
+                ax.plot(x, y, marker="o", ms=2.4, lw=1.3 if prep == "none" else 1.0, color=PALETTE[prep],
+                        ls="--" if prep == "none" else "-", label=LABEL[prep])
+                k = cfg.PREPS.index(prep)
+                ax.errorbar(3 + (k - 2) * 0.07, y[-1], yerr=[[y[-1] - lo[-1]], [hi[-1] - y[-1]]], fmt="none",
+                            ecolor=PALETTE[prep], elinewidth=0.6, alpha=0.8)
             ax.set_xticks([0, 1, 2, 3])
-            ax.set_xticklabels(["clean", "mild", "moderate", "severe"], fontsize=8)
-            ax.grid(alpha=0.25)
+            ax.set_xticklabels(["clean", "1", "2", "3"])
+            ax.set_xlim(-0.15, 3.25)
             if i == 0:
                 ax.set_title(LABEL[corr])
             if j == 0:
-                ax.set_ylabel(f"{LABEL[model]}\nsubject-avg accuracy")
-    axes[0, 0].legend(fontsize=8, loc="lower left")
-    fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "fig_accuracy_vs_severity.png"), dpi=200)
-    fig.savefig(os.path.join(OUT, "fig_accuracy_vs_severity.pdf"))
-    plt.close(fig)
+                ax.set_ylabel(f"{LABEL[model]}\naccuracy (%)")
+            if i == 2:
+                ax.set_xlabel("severity level")
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    ps.savefig(fig, os.path.join(OUT, "fig_accuracy_vs_severity"))
 
 
 def fig_delta_heatmap(pdelta):
@@ -106,46 +107,45 @@ def fig_delta_heatmap(pdelta):
     d["cond"] = d.corruption.map(short) + " L" + d.level.astype(str)
     order = [f"{short[c]} L{l}" for c in ("awgn", "drift", "spikes", "dropout") for l in (1, 2, 3)] + ["Clean L0"]
     preps = [p for p in cfg.PREPS if p != "none"]
-    fig, axes = plt.subplots(1, 3, figsize=(21, 4.2), sharey=True)
+    ps.use()
+    fig, axes = plt.subplots(3, 1, figsize=(ps.TEXT, 4.0), sharex=True)
     vmax = max(0.05, float(np.abs(d.mean_delta).max()))
     for ax, model in zip(axes, ["rf", "cnn", "cnn_lstm"]):
         g = d[d.model == model].pivot(index="prep", columns="cond", values="mean_delta")
         sig = d[d.model == model].pivot(index="prep", columns="cond", values="significant")
         g, sig = g.reindex(index=preps, columns=order), sig.reindex(index=preps, columns=order)
-        im = ax.imshow(g.values * 100, cmap="RdBu", vmin=-vmax * 100, vmax=vmax * 100, aspect="auto")
+        ax.grid(False)
+        im = ax.imshow(g.values * 100, cmap=ps.DIVERGING, norm=ps.delta_norm(vmax * 100), aspect="auto")
         ax.set_xticks(range(len(order)))
-        ax.set_xticklabels(order, rotation=45, ha="right", fontsize=9)
+        ax.set_xticklabels(order, rotation=45, ha="right")
         ax.set_yticks(range(len(preps)))
         ax.set_yticklabels([LABEL[p] for p in preps])
-        ax.set_title(LABEL[model])
+        ax.set_title(LABEL[model], loc="left")
         for r in range(len(preps)):
             for c in range(len(order)):
                 v = g.values[r, c]
                 if np.isfinite(v):
                     ax.text(c, r, f"{v*100:+.1f}" + ("*" if sig.values[r, c] else ""), ha="center",
-                            va="center", fontsize=7.5)
-    fig.colorbar(im, ax=axes, shrink=0.85, label="Accuracy change vs no preprocessing (points)")
-    fig.savefig(os.path.join(OUT, "fig_delta_heatmap.png"), dpi=200, bbox_inches="tight")
-    fig.savefig(os.path.join(OUT, "fig_delta_heatmap.pdf"), bbox_inches="tight")
-    plt.close(fig)
+                            va="center", fontsize=6, color="white" if abs(v) > 0.6 * vmax else "#222222")
+    fig.colorbar(im, ax=axes, shrink=0.6, pad=0.01, label="$\\Delta$ vs none (pts); * CI excl. 0")
+    ps.savefig(fig, os.path.join(OUT, "fig_delta_heatmap"))
 
 
 def fig_snr_vs_acc(agg):
-    fig, axes = plt.subplots(1, 3, figsize=(13, 3.8), sharey=True)
+    ps.use()
+    fig, axes = plt.subplots(1, 3, figsize=(ps.TEXT, 2.1), sharey=True)
     d = agg[agg.corruption != "clean"]
     for ax, model in zip(axes, ["rf", "cnn", "cnn_lstm"]):
         for prep in cfg.PREPS:
             g = d[(d.model == model) & (d.prep == prep)]
-            ax.scatter(g.signal_snr_db, g.accuracy, s=22, color=PALETTE[prep], label=LABEL[prep], alpha=0.85)
-        ax.set_xlabel("Signal SNR after preprocessing (dB)")
+            ax.scatter(g.signal_snr_db, g.accuracy * 100, s=6, lw=0, color=PALETTE[prep], label=LABEL[prep], alpha=0.85)
+        ax.set_xlabel("signal SNR after preprocessing (dB)")
         ax.set_title(LABEL[model])
-        ax.grid(alpha=0.25)
-    axes[0].set_ylabel("Subject-avg accuracy")
-    axes[0].legend(fontsize=7)
+        ax.grid(axis="x", visible=True)
+    axes[0].set_ylabel("accuracy (%)")
+    axes[0].legend(markerscale=1.5)
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "fig_snr_vs_accuracy.png"), dpi=200)
-    fig.savefig(os.path.join(OUT, "fig_snr_vs_accuracy.pdf"))
-    plt.close(fig)
+    ps.savefig(fig, os.path.join(OUT, "fig_snr_vs_accuracy"))
 
 
 def tables(agg):

@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from analysis import plot_style as pstyle
 from kalmanhar import config as cfg
 from kalmanhar.metrics import bootstrap_ci
 
@@ -100,23 +101,25 @@ def main(results_dir=None):
             r = res[(res.variant == v) & (res.corruption == k) & (res.level == l)]
             if len(r):
                 M[i, j], SG[i, j] = r.delta.iloc[0] * 100, r.sig.iloc[0]
-    fig, ax = plt.subplots(figsize=(15, 5.2))
+    pstyle.use()
+    fig, ax = plt.subplots(figsize=(pstyle.TEXT, 2.6))
+    ax.grid(False)
     vmax = np.nanmax(np.abs(M))
-    im = ax.imshow(M, cmap="RdBu", vmin=-vmax, vmax=vmax, aspect="auto")
+    im = ax.imshow(M, cmap=pstyle.DIVERGING, norm=pstyle.delta_norm(vmax), aspect="auto")
     ax.set_xticks(range(len(cols)))
-    ax.set_xticklabels([f"{short[k]} L{l}" for k, l in cols], rotation=45, ha="right", fontsize=9)
+    ax.set_xticklabels([f"{short[k]} L{l}" for k, l in cols], rotation=45, ha="right")
     ax.set_yticks(range(len(ORDER)))
-    ax.set_yticklabels([NICE[v] for v in ORDER], fontsize=9)
+    ax.set_yticklabels([NICE[v] for v in ORDER])
     for i in range(M.shape[0]):
         for j in range(M.shape[1]):
             if np.isfinite(M[i, j]):
-                ax.text(j, i, f"{M[i, j]:+.1f}" + ("*" if SG[i, j] else ""), ha="center", va="center", fontsize=7.5)
+                ax.text(j, i, f"{M[i, j]:+.1f}" + ("*" if SG[i, j] else ""), ha="center", va="center", fontsize=5.5,
+                        color="white" if abs(M[i, j]) > 0.6 * vmax else "#222222")
     for y in (1.5, 5.5):
-        ax.axhline(y, color="k", lw=0.8)
-    fig.colorbar(im, ax=ax, label="Accuracy change vs V0 CNN (points); * = 95% CI excludes 0")
+        ax.axhline(y, color="#333333", lw=0.6)
+    fig.colorbar(im, ax=ax, pad=0.01, label="$\\Delta$ vs plain CNN (pts); * CI excl. 0")
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "fig_kf_delta_heatmap.png"), dpi=200)
-    fig.savefig(os.path.join(OUT, "fig_kf_delta_heatmap.pdf"))
+    pstyle.savefig(fig, os.path.join(OUT, "fig_kf_delta_heatmap"))
 
 
 if __name__ == "__main__":

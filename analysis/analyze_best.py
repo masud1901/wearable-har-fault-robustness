@@ -23,6 +23,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from analysis import plot_style as ps
 from kalmanhar import config as cfg
 from kalmanhar.metrics import bootstrap_ci
 
@@ -94,20 +95,26 @@ def main(results):
     print("\nBest Kalman-family minus best non-Kalman (accuracy points, 95% CI over test subjects):")
     print(cmp.round(2).to_string(index=False))
 
-    fig, ax = plt.subplots(figsize=(9, max(4, 0.22 * len(tab))))
+    ps.use()
+    fig, ax = plt.subplots(figsize=(ps.COL, max(2.5, 0.11 * len(tab))))
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", visible=True)
     t = tab.iloc[::-1]
     y = np.arange(len(t))
-    colors = np.where(t.family == "Kalman", "#d95f02", "#1b9e77")
-    ax.barh(y, t.mean_corrupted_acc, color=colors, alpha=0.85, label="mean over 12 corruption conditions")
-    ax.scatter(t.clean_acc, y, color="k", s=14, zorder=3, label="clean")
+    colors = [ps.FAMILY_COLOR["Kalman"] if f == "Kalman" else ps.FAMILY_COLOR["non-Kalman"] for f in t.family]
+    ax.barh(y, t.mean_corrupted_acc, color=colors, height=0.7, lw=0, label="mean over 12 corrupted conditions")
+    ax.scatter(t.clean_acc, y, color="#222222", s=4, zorder=3, lw=0, label="clean")
     ax.set_yticks(y)
-    ax.set_yticklabels(t.candidate, fontsize=6)
+    ax.set_yticklabels(t.candidate, fontsize=4.5)
     ax.set_xlim(max(0, t.mean_corrupted_acc.min() - 5), 100)
-    ax.set_xlabel("subject-averaged accuracy (%)")
-    ax.set_title("Candidates (orange = Kalman family); sorted by validation score, best at top", fontsize=9)
-    ax.legend(fontsize=7, loc="lower right")
+    ax.set_xlabel("accuracy (%); sorted by validation score, best at top")
+    from matplotlib.patches import Patch
+    h = [Patch(color=ps.FAMILY_COLOR["Kalman"], label="Kalman family"),
+         Patch(color=ps.FAMILY_COLOR["non-Kalman"], label="non-Kalman"),
+         plt.Line2D([], [], color="#222222", marker="o", ms=2, lw=0, label="clean accuracy")]
+    ax.legend(handles=h, loc="lower right", fontsize=5.5, frameon=True, framealpha=0.9, edgecolor="none")
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "fig_best_candidates.png"), dpi=200)
+    ps.savefig(fig, os.path.join(out, "fig_best_candidates"))
 
 
 if __name__ == "__main__":

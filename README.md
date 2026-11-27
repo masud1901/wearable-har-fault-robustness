@@ -178,7 +178,7 @@ subject); validation subjects are drawn per seed; normalisation uses training su
 over test subjects, with 95% bootstrap intervals over subjects and paired comparisons against no preprocessing. Five seeds on UCI-HAR, three on the others.
 
 <p align="center"><img src="assets/fig_kalman_placements.png" width="88%"><br>
-<em>The four Kalman placements (drawn for the full-size CNN; the small models scale the channel count).</em></p>
+<em>The four Kalman placements: 1 signal (S-KF), 2 pre-pool feature map (Pre-KF), 3 pooled embedding across windows (Post-KF), 4 logits across windows (Logit-KF).</em></p>
 
 **Corruptions** (synthetic stress tests; severity is never given to any model): Gaussian noise (15/5/0 dB), baseline
 drift (0.25/0.75/1.5), spikes (rate/magnitude), and missing samples (5/15/30% of a window, zero-filled, no mask). The
