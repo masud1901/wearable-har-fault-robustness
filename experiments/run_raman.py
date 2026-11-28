@@ -129,12 +129,60 @@ class SpecCNN(nn.Module):
         return self.head(self.embed(x))
 
 
-def train(pools, y, Xv, yv, n_classes, device, seed, epochs, batch=256, lr=1e-3, tag=""):
-    """pools: list of training arrays (same order of spectra); one pool is drawn per epoch."""
+class Published(nn.Module):
+    """Wraps a published Raman classifier: (B, L) in, logits out. RamanNet also returns an embedding."""
+    def __init__(self, net):
+        super().__init__()
+        self.net = net
+
+    def outputs(self, x):
+        out = self.net(x[:, None, :])
+        return out if isinstance(out, tuple) else (out, None)
+
+    def forward(self, x):
+        return self.outputs(x)[0]
+
+
+def _published(name, n_classes):
+    from kalmanhar import raman_models as M
+    return Published({"deepcnn": lambda: M.DeepCNN(num_classes=n_classes),
+                      "sanet": lambda: M.ScaleAdaptiveNet(num_classes=n_classes),
+                      "ramannet": lambda: M.RamanNet(num_classes=n_classes),
+                      "vit": lambda: M.ViT(patch_size=128, p=0.1, num_classes=n_classes),
+                      "ramanformer": lambda: M.RamanFormer(num_classes=n_classes),
+                      "resnet": lambda: M.ResNet([100] * 6, [2] * 6, input_dim=1024, in_channels=64,
+                                                 n_classes=n_classes)}[name]())
+
+
+# Training recipes: ours as before; the published models as in their sources (Sineesh & Kamsali's MLROD
+# scripts: Adam, 40 epochs, early stopping after 10 epochs without improvement; Ho et al.: Adam with
+# betas (0.5, 0.999), patience 5, 30 epochs). Batch 128 except RamanFormer (32, as in its script).
+MODELS = {
+    "spec_cnn": dict(lr=1e-3, batch=256, epochs=None, patience=None, amp=False),
+    "deepcnn": dict(lr=1e-3, batch=128, epochs=40, patience=10, amp=True),
+    "sanet": dict(lr=1e-3, batch=128, epochs=40, patience=10, amp=True),
+    "ramannet": dict(lr=1e-3, batch=128, epochs=40, patience=10, amp=True, triplet=True),
+    "vit": dict(lr=1e-5, batch=128, epochs=40, patience=10, amp=True),
+    "ramanformer": dict(lr=1e-4, batch=32, epochs=40, patience=10, amp=True),
+    "resnet": dict(lr=1e-3, batch=128, epochs=30, patience=5, amp=True, betas=(0.5, 0.999)),
+}
+
+
+def train(pools, y, Xv, yv, n_classes, device, seed, epochs, batch=256, lr=1e-3, tag="", arch="spec_cnn",
+          patience=None, amp=False, triplet=False, betas=(0.9, 0.999)):
+    """pools: list of training arrays (same order of spectra); one pool is drawn per epoch.
+    The epoch with the best clean validation accuracy is kept; optional early stopping (patience)."""
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed + 11)
-    model = SpecCNN(n_classes).to(device)
-    opt = torch.optim.Adam(model.parameters(), lr=lr)
+    model = (SpecCNN(n_classes) if arch == "spec_cnn" else _published(arch, n_classes)).to(device)
+    opt = torch.optim.Adam(model.parameters(), lr=lr, betas=betas)
+    use_amp = amp and device == "cuda"
+    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+    tl = None
+    if triplet:
+        from kalmanhar.raman_models import TripletLoss
+        tl = TripletLoss(device)
+    best_ep = 0
     yt = torch.from_numpy(y.astype(np.int64)).to(device)
     Xvt = torch.from_numpy(Xv).to(device)
     best, best_state = -1.0, None
@@ -144,15 +192,27 @@ def train(pools, y, Xv, yv, n_classes, device, seed, epochs, batch=256, lr=1e-3,
         order = torch.from_numpy(rng.permutation(len(y))).to(device)
         for b in range(0, len(y), batch):
             idx = order[b:b + batch]
+            if len(idx) < 2:                               # BatchNorm needs more than one sample
+                continue
             opt.zero_grad()
-            nn.functional.cross_entropy(model(Xt[idx]), yt[idx]).backward()
-            opt.step()
+            with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
+                if tl is not None:                         # RamanNet: 0.5 cross-entropy + 0.5 triplet, as published
+                    logits, emb = model.outputs(Xt[idx])
+                    loss = 0.5 * nn.functional.cross_entropy(logits, yt[idx]) + 0.5 * tl(emb.float(), yt[idx])
+                else:
+                    loss = nn.functional.cross_entropy(model(Xt[idx]), yt[idx])
+            scaler.scale(loss).backward()
+            scaler.step(opt)
+            scaler.update()
         acc = float((predict(model, Xvt)[0] == yv).mean())
         if acc > best:
-            best, best_state = acc, {k: v.detach().clone() for k, v in model.state_dict().items()}
+            best, best_ep, best_state = acc, ep, {k: v.detach().clone() for k, v in model.state_dict().items()}
         if ep == 0 or (ep + 1) % 5 == 0:
-            print(f"    {tag:16s} epoch {ep + 1:2d}/{epochs} val_acc={acc:.4f} best={best:.4f}", flush=True)
+            print(f"    {tag:22s} epoch {ep + 1:2d}/{epochs} val_acc={acc:.4f} best={best:.4f}", flush=True)
         del Xt
+        if patience is not None and ep - best_ep >= patience:
+            print(f"    {tag:22s} early stop at epoch {ep + 1} (best {best_ep + 1})", flush=True)
+            break
     model.load_state_dict(best_state)
     model.eval()
     return model, best
@@ -162,10 +222,16 @@ def train(pools, y, Xv, yv, n_classes, device, seed, epochs, batch=256, lr=1e-3,
 def predict(model, X, batch=4096):
     model.eval()
     preds, embs = [], []
+    batch = batch if isinstance(model, SpecCNN) else 512
     for b in range(0, len(X), batch):
         xb = X[b:b + batch] if torch.is_tensor(X) else torch.from_numpy(X[b:b + batch]).to(next(model.parameters()).device)
-        e = model.embed(xb)
-        preds.append(model.head(e).argmax(1).cpu().numpy())
+        if isinstance(model, SpecCNN):
+            e = model.embed(xb)
+            logits = model.head(e)
+        else:                                              # published models: logits stand in for the embedding
+            logits = model(xb).float()
+            e = logits
+        preds.append(logits.argmax(1).cpu().numpy())
         embs.append(e.cpu().numpy())
     return np.concatenate(preds), np.concatenate(embs)
 
@@ -186,6 +252,8 @@ def main():
     ap.add_argument("--tune-epochs", type=int, default=6)
     ap.add_argument("--variants", nargs="+", default=VARIANTS)
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
+    ap.add_argument("--models", nargs="+", default=["spec_cnn"], choices=list(MODELS))
+    ap.add_argument("--no-severity", action="store_true", help="skip the severity indices (not needed for R10)")
     ap.add_argument("--quick", action="store_true", help="smoke test: subsample, 2 epochs")
     a = ap.parse_args()
     os.makedirs(a.out_dir, exist_ok=True)
@@ -199,9 +267,10 @@ def main():
     if a.quick:
         Xc, yc, Xd, yd, Xu = Xc[::50], yc[::50], Xd[::50], yd[::50], Xu[::50]
     n_classes = int(base["classes"].max()) + 1
+    np.savez(os.path.join(a.out_dir, "labels.npz"), clean_y=yc, dusty_y=yd)
 
     sev_path = os.path.join(a.out_dir, "severity.npz")
-    if not os.path.exists(sev_path):
+    if not os.path.exists(sev_path) and not a.no_severity:
         print("severity indices of the test spectra (frozen definitions) ...", flush=True)
         sev = {}
         for name, X in (("clean", Xc), ("dusty", Xd)):
@@ -216,7 +285,9 @@ def main():
 
     # ---- tuning (seed 0, clean validation only)
     tuned_path = os.path.join(a.out_dir, "tuned.json")
-    tuned = json.load(open(tuned_path)) if os.path.exists(tuned_path) else {}
+    frozen_tuning = os.path.join(R.__file__.rsplit("kalmanhar", 1)[0], "configs", "tuned", "mlrod.json")
+    tuned = (json.load(open(tuned_path)) if os.path.exists(tuned_path)
+             else json.load(open(frozen_tuning)) if os.path.exists(frozen_tuning) else {})
     d0 = R.load(a.cache, seed=0)
     Xtr0, ytr0, _ = d0["train"]
     Xv0, yv0, _ = d0["val"]
@@ -242,11 +313,14 @@ def main():
     if all(k in tuned for k in ("despike", "savgol", "als")):
         params["chain"] = {"despike": tuned["despike"], "savgol": tuned["savgol"], "als": tuned["als"]}
 
-    # ---- per seed
+    # ---- per seed: training sets are built once per variant and shared by every model
+    def out_path(model, seed):
+        return os.path.join(a.out_dir, f"pred_seed{seed}.npz" if model == "spec_cnn" else f"pred_{model}_seed{seed}.npz")
+
     for seed in a.seeds:
-        path = os.path.join(a.out_dir, f"pred_seed{seed}.npz")
-        if os.path.exists(path):
-            print(f"seed {seed}: exists, skipping")
+        todo = [m for m in a.models if not os.path.exists(out_path(m, seed))]
+        if not todo:
+            print(f"seed {seed}: all models exist, skipping")
             continue
         d = R.load(a.cache, seed=seed)
         Xtr, ytr, _ = d["train"]
@@ -256,38 +330,44 @@ def main():
         Xtr, Xv = R.minmax(Xtr), R.minmax(Xv)
         rng = np.random.default_rng([9000, seed])
         aug_pools = {}
-        result = {}
+        results = {m: {} for m in todo}
         for v in a.variants:
             f, fam = FILTER_OF[v], AUG_OF.get(v)
             p = params.get(f, {}) if f else {}
             if fam:
-                key = fam
-                if key not in aug_pools:
-                    aug_pools[key] = [augment(Xtr, fam, rng) for _ in range(N_AUG_COPIES)]
-                pools = [apply_filter(f, P, p, a.workers) for P in [Xtr] + aug_pools[key]]
+                if fam not in aug_pools:
+                    aug_pools[fam] = [augment(Xtr, fam, rng) for _ in range(N_AUG_COPIES)]
+                pools = [apply_filter(f, P, p, a.workers) for P in [Xtr] + aug_pools[fam]]
             else:
                 pools = [apply_filter(f, Xtr, p, a.workers)]
             Xv_f = apply_filter(f, Xv, p, a.workers)
-            model, vacc = train(pools, ytr, Xv_f, yv, n_classes, device, seed, 2 if a.quick else a.epochs,
-                                tag=f"s{seed} {v}")
-            _, Etr = predict(model, pools[0])
-            protos = np.stack([Etr[ytr == c].mean(0) if (ytr == c).any() else np.zeros(Etr.shape[1])
-                               for c in range(n_classes)])
-            for split, X, y in (("clean", Xc, yc), ("dusty", Xd, yd)):
-                pr, E = predict(model, apply_filter(f, R.minmax(X), p, a.workers))
-                result[f"{v}__{split}_pred"] = pr.astype(np.int16)
-                result[f"{v}__{split}_sim"] = prototype_similarity(E, y, protos).astype(np.float32)
-            result[f"{v}__unknown_pred"] = predict(model, apply_filter(f, R.minmax(Xu), p, a.workers))[0].astype(np.int16)
-            result[f"{v}__val_acc"] = np.float32(vacc)
-            acc_c = (result[f"{v}__clean_pred"] == yc).mean()
-            acc_d = (result[f"{v}__dusty_pred"] == yd).mean()
-            print(f"  seed {seed} {v:14s} val={vacc:.4f} clean={acc_c:.4f} dusty={acc_d:.4f} "
-                  f"({time.time() - t0:.0f}s)", flush=True)
-            del pools, model
-            if device == "cuda":
-                torch.cuda.empty_cache()
-        np.savez_compressed(path, **result)
-        print(f"seed {seed}: wrote {path}", flush=True)
+            tests = {split: apply_filter(f, R.minmax(X), p, a.workers) for split, X in (("clean", Xc), ("dusty", Xd), ("unknown", Xu))}
+            for m in todo:
+                cfg_m = MODELS[m]
+                epochs = 2 if a.quick else (cfg_m["epochs"] or a.epochs)
+                model, vacc = train(pools, ytr, Xv_f, yv, n_classes, device, seed, epochs, batch=cfg_m["batch"],
+                                    lr=cfg_m["lr"], tag=f"s{seed} {m} {v}", arch=m, patience=cfg_m["patience"],
+                                    amp=cfg_m["amp"], triplet=cfg_m.get("triplet", False),
+                                    betas=cfg_m.get("betas", (0.9, 0.999)))
+                _, Etr = predict(model, pools[0])
+                protos = np.stack([Etr[ytr == c].mean(0) if (ytr == c).any() else np.zeros(Etr.shape[1])
+                                   for c in range(n_classes)])
+                res = results[m]
+                for split, y in (("clean", yc), ("dusty", yd)):
+                    pr, E = predict(model, tests[split])
+                    res[f"{v}__{split}_pred"] = pr.astype(np.int16)
+                    res[f"{v}__{split}_sim"] = prototype_similarity(E, y, protos).astype(np.float32)
+                res[f"{v}__unknown_pred"] = predict(model, tests["unknown"])[0].astype(np.int16)
+                res[f"{v}__val_acc"] = np.float32(vacc)
+                print(f"  seed {seed} {m:11s} {v:14s} val={vacc:.4f} clean={(res[f'{v}__clean_pred'] == yc).mean():.4f} "
+                      f"dusty={(res[f'{v}__dusty_pred'] == yd).mean():.4f} ({time.time() - t0:.0f}s)", flush=True)
+                del model
+                if device == "cuda":
+                    torch.cuda.empty_cache()
+            del pools, tests
+        for m in todo:
+            np.savez_compressed(out_path(m, seed), **results[m])
+            print(f"seed {seed}: wrote {out_path(m, seed)}", flush=True)
 
 
 if __name__ == "__main__":

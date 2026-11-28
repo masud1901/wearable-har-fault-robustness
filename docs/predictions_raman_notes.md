@@ -58,3 +58,24 @@ whose two neighbours are both below half its excess". Taken literally, this flag
 events; the parenthetical "(width of 1-2 pixels)" in the frozen text is not consistent with the rule itself.
 The rule is now implemented literally, without the 2-pixel extension. This affects the cosmic-ray index
 (R5 strata) and the despiking filter. 2-pixel cosmic rays are not counted and not removed.
+
+## N3. How R10 is evaluated (2026-11-27, before the R10 run)
+
+R10 says the direction of R1-R3 holds for at least 4 of the 5 published Raman models. It is evaluated as
+follows, fixed before any of these models was trained on MLROD:
+
+- R1, R2 and R3 are evaluated per model with exactly the frozen thresholds; R10 is supported if each of
+  R1, R2 and R3 holds for at least 4 of the 5 models (DeepCNN, SANet, RamanNet, the Transformer (ViT) and
+  RamanFormer). This is reported under both Delta and Delta_m.
+- The models are the unchanged code of Sineesh & Kamsali (MIT License), trained with the settings of
+  their MLROD scripts: Adam, learning rate 1e-3 (DeepCNN, SANet, RamanNet), 1e-5 (ViT, patch 128) and 1e-4
+  (RamanFormer), batch 128 (32 for RamanFormer), up to 40 epochs with early stopping after 10 epochs without
+  improvement; RamanNet keeps its 0.5 cross-entropy + 0.5 triplet loss. Differences from their scripts: the
+  epoch is chosen on our clean validation blocks (as for every model in this study), mixed precision is
+  used on the GPU, and the inputs, augmentation and ALS filter are exactly those of the main Raman run.
+- ResNet (Ho et al. 2019; 6 stages x 2 residual blocks, width 100, Adam lr 1e-3 with betas (0.5, 0.999),
+  patience 5, up to 30 epochs, batch 128 instead of their demo's 10) is added as an extra model and is not
+  counted for R10.
+- Only the four defences R1-R3 need are trained: none, ALS, full augmentation, augmentation without
+  background; three seeds each. The ALS parameters are those tuned in the main run
+  (configs/tuned/mlrod.json).
