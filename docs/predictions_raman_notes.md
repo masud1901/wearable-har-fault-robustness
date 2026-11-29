@@ -79,3 +79,12 @@ follows, fixed before any of these models was trained on MLROD:
 - Only the four defences R1-R3 need are trained: none, ALS, full augmentation, augmentation without
   background; three seeds each. The ALS parameters are those tuned in the main run
   (configs/tuned/mlrod.json).
+
+## N4. Incomplete R10 run (2026-11-29, written after the R10 results were seen)
+
+The R10 notebook hit Kaggle's session time limit before finishing. DeepCNN, SANet, RamanNet and ResNet have
+all three seeds; ViT and RamanFormer have seeds 0 and 1 only (seed 2 was cut off). The pre-registration
+asked for three seeds per configuration. R10 is reported on the available seeds, with this deviation
+stated; it was not rerun. With the per-model verdicts at 0 of 5 for R2 and R3, a third seed for two models
+cannot change R10 ("not supported"). This note is a disclosure of an execution problem, not an analysis
+choice, and it is dated after the results to make that clear.
