@@ -194,3 +194,16 @@ def test_kalman_rts_smooths_beyond_forward_filter():
     fwd, rts = pp.kalman_gap(noisy), pp.kalman_rts(noisy)
     assert not np.allclose(fwd, rts)
     assert np.mean((rts - clean) ** 2) < np.mean((fwd - clean) ** 2)
+
+
+def test_resnet1d_standard_backbone():
+    import torch
+    from kalmanhar import small_models as SM
+    for channels, window in ((9, 128), (3, 64), (18, 128)):
+        m = SM.build_small("resnet", channels, 6)
+        x = torch.randn(4, channels, window)
+        emb = m.pool(m.trunk(x)).squeeze(-1)
+        assert emb.shape == (4, 512) and m.feat_dim == 512
+        assert m(x).shape == (4, 6)
+    n = SM.count_params(SM.build_small("resnet", 9, 6))
+    assert 3.0e6 < n < 4.5e6, n

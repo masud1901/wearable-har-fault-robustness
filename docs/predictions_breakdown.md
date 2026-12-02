@@ -1,9 +1,11 @@
 # Predictions: where sensor classifiers break, and can they warn us without labels?
 
-**Status: DRAFT (2026-12-01).** Not frozen. Once approved it is frozen in a git commit tagged
-`predictions-breakdown` before any run of the experiments below. Literature context:
-`docs/literature_breakdown.md`. Predictions come from the earlier studies (`docs/predictions_raman.md`,
-the wearable results in `results_kaggle/v2`) and from the cited literature, not from the new experiment.
+**Status (2026-12-01): exploratory expectations, not a frozen contract.** This is a stress-test exploration, not a
+new proposal. These are the expectations written before the runs (so we can see where we were wrong), with the
+metrics and alarm rule fixed in advance; results are reported as exploratory. Main model: standard 1D ResNet
+(small CNN as a comparison). Plan: `/home/masud1901/.claude/plans/no-we-are-not-snazzy-journal-of-7abf37c4-d718-4b71-a37a-c5c4d772e8d0.md`;
+literature context: `docs/literature_breakdown.md`. Implementation: `experiments/run_breakdown.py`,
+`kalmanhar/warn.py`, `analysis/analyze_breakdown.py`. The earlier frozen predictions stay frozen.
 
 ## 1. Question
 

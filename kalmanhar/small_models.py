@@ -10,6 +10,7 @@ so ``kalman_layers.KFCNN`` works unchanged on all of them.
   cnn       depthwise-separable 1D-CNN with global average pooling
   cnn_lstm  the same conv stem followed by one LSTM layer (last state)
   transformer  the same conv stem followed by one self-attention block (mean over time)
+  resnet    standard ResNet-18 layout in 1D (about 3.7M parameters; not small, the standard comparison model)
 """
 import math
 
@@ -97,7 +98,43 @@ class TinyTransformer(_Base):
         self.head = nn.Linear(2 * w, classes)
 
 
-SMALL = {"cnn": SmallCNN, "cnn_lstm": SmallCNNLSTM, "transformer": TinyTransformer}
+class _BasicBlock(nn.Module):
+    """ResNet basic block in 1D: two 3-tap convolutions with a skip connection."""
+    def __init__(self, cin, cout, stride):
+        super().__init__()
+        self.c1 = nn.Conv1d(cin, cout, 3, stride, 1, bias=False)
+        self.b1 = nn.BatchNorm1d(cout)
+        self.c2 = nn.Conv1d(cout, cout, 3, 1, 1, bias=False)
+        self.b2 = nn.BatchNorm1d(cout)
+        self.skip = None
+        if stride != 1 or cin != cout:
+            self.skip = nn.Sequential(nn.Conv1d(cin, cout, 1, stride, bias=False), nn.BatchNorm1d(cout))
+
+    def forward(self, x):
+        out = torch.relu(self.b1(self.c1(x)))
+        out = self.b2(self.c2(out))
+        return torch.relu(out + (x if self.skip is None else self.skip(x)))
+
+
+class ResNet1D(_Base):
+    """Standard ResNet-18 layout in 1D: a 7-tap stem, four stages of two basic blocks (widths 64, 128, 256, 512,
+    stride 2 from the second stage), global average pooling and a linear head; about 3.7M parameters.
+    No stem max-pool: the sensor windows are only 64-128 samples long."""
+    def __init__(self, channels, classes, widths=(64, 128, 256, 512), blocks=(2, 2, 2, 2)):
+        super().__init__()
+        self.feat_dim = widths[-1]
+        layers = [nn.Conv1d(channels, widths[0], 7, 1, 3, bias=False), nn.BatchNorm1d(widths[0]), nn.ReLU()]
+        cin = widths[0]
+        for i, (w, n) in enumerate(zip(widths, blocks)):
+            for j in range(n):
+                layers.append(_BasicBlock(cin, w, 2 if (j == 0 and i > 0) else 1))
+                cin = w
+        self.trunk = nn.Sequential(*layers)
+        self.pool = nn.AdaptiveAvgPool1d(1)
+        self.head = nn.Linear(widths[-1], classes)
+
+
+SMALL = {"cnn": SmallCNN, "cnn_lstm": SmallCNNLSTM, "transformer": TinyTransformer, "resnet": ResNet1D}
 
 
 def build_small(name, channels, classes):
