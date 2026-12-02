@@ -207,3 +207,21 @@ def test_resnet1d_standard_backbone():
         assert m(x).shape == (4, 6)
     n = SM.count_params(SM.build_small("resnet", 9, 6))
     assert 3.0e6 < n < 4.5e6, n
+
+
+def test_inception_and_deepconvlstm_backbones():
+    import torch
+    from kalmanhar import small_models as SM
+    for name in ("inception", "deepconvlstm"):
+        for channels, window in ((9, 128), (3, 64), (18, 128)):
+            m = SM.build_small(name, channels, 6).eval()
+            x = torch.randn(4, channels, window)
+            assert m.pool(m.trunk(x)).shape == (4, 128, 1) and m.feat_dim == 128
+            assert m(x).shape == (4, 6)
+            m.train()
+            m(x).sum().backward()
+            assert all(p.grad is not None for p in m.parameters())
+    # parameter count of one InceptionTime network for a univariate-style sanity range
+    assert 4.0e5 < SM.count_params(SM.build_small("inception", 9, 6)) < 5.5e5
+    trunk = SM.build_small("deepconvlstm", 9, 6).trunk
+    assert trunk(torch.randn(2, 9, 128)).shape == (2, 128, 112)          # four unpadded 5-tap convolutions

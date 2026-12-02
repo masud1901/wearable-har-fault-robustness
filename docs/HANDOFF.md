@@ -9,6 +9,9 @@ pip install -r requirements.txt                                        # plus: p
 ```
 
 ## Where the project stands
+**Current framing (2026-12-02): `docs/research_statement.md`** (which faults matter, where classifiers collapse,
+class bias, unfiltered signals). Not yet confirmed with the instructor.
+
 Direction since 2026-12-01 (exploratory): how much stress can a deep sensor classifier take, where does it
 break, and can a score warn without labels? Main model: standard 1D ResNet; the small CNN is the comparison.
 
@@ -19,15 +22,25 @@ Latest run, `kalman-har-breakdown` (code `experiments/run_breakdown.py`, `kalman
 - **alarm rates and lead times are not**: alarms fire on 34-100% of clean batches (target 5%), because thresholds
   come from random validation batches instead of per-subject ones.
 
-Next steps:
-1. Fix alarm calibration in `kalmanhar/warn.py` (per-subject validation batches; Frechet reference from separate
-   training embeddings) and save model checkpoints in `experiments/run_breakdown.py`.
-2. Rerun with one Kaggle notebook per dataset; finish PAMAP2.
-3. Raman dusty versus clean check; then optional focal and triplet loss comparison.
-4. ELEC872 report (due Dec 15): check with Dr. Azadeh how the rubric applies to the new focus. CCECE paper
-   (due 25 Jan 2027, 8 pages) is drafted: authors and affiliations still blank, never compiled here.
+Done in code on 2026-12-02, not yet run on real data: per-subject alarm calibration, training-embedding Frechet
+reference, model checkpoints (`docs/predictions_breakdown.md` Sec. 7). Still open: the disagreement threshold uses
+clean test windows (validation subjects differ between seeds).
 
-Documents: `docs/predictions_breakdown.md` (exploratory expectations), `docs/literature_breakdown.md`,
+**Second stress-test run (2026-12-02):** notebooks `kaggle/stress_gpu` and `kaggle/stress_rf`
+(`kalman-har-stress-gpu`, `kalman-har-stress-rf`); see `docs/predictions_breakdown.md` Sec. 8. Uses the same inputs as the
+first run (not unfiltered). To merge: copy the files of both outputs' `results_stress/<dataset>/` folders into one
+tree (names do not collide), then `python3 -m analysis.analyze_breakdown --results-dir <tree>`.
+
+Next steps:
+1. Collect and analyse the run; check which jobs finished and that clean-batch alarm rates are near 5%.
+2. Check with Dr. Azadeh that the research statement fits the ELEC872 rubric (report due Dec 15).
+3. Confirm what "raw" means; add unfiltered WISDM and PAMAP2 loaders and apply faults before normalisation.
+4. Add the class-bias analysis and the Section 7.4 tests to `analysis/` (checkpoints are saved by the run).
+5. Later: Raman dusty versus clean check; focal and triplet loss comparison; warning scores.
+6. CCECE paper (due 25 Jan 2027) is drafted: co-author, affiliations and emails still blank, never compiled here.
+   The page limit is unclear: this file said 8, `report/paper/README.md` says 6 (extra pages charged). Check it.
+
+Documents: `docs/research_statement.md`, `docs/predictions_breakdown.md` (exploratory expectations), `docs/literature_breakdown.md`,
 `docs/predictions_raman.md` and `_notes.md`, `docs/predictions_pamap2_handedness.md` (frozen; git tags
 `predictions-frozen`, `predictions-handedness`).
 

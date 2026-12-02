@@ -1,6 +1,7 @@
 # CCECE 2027 paper source (Overleaf)
 
-This folder is intentionally kept untracked by Git (`/report/` is in `.gitignore`). Upload its
+These files were added to Git on 2 December 2026. `/report/` is still in `.gitignore`, so **new** files here need
+`git add -f`. Upload the folder's
 contents to a new Overleaf project and compile `main.tex` with pdfLaTeX; IEEEtran is available in
 Overleaf by default.
 
@@ -23,7 +24,7 @@ python3 -m analysis.paper_figures --roots results_kaggle/v2 --out report/paper/f
 python3 -m analysis.fig_signals --out report/paper/figures --seconds 6   # Fig. 1 (needs data/)
 ```
 
-A dataset added to `results_kaggle/v2` (e.g. PAMAP2) appears as a new row automatically. The previous version of the paper is in `report/paper_v1_backup/`.
+A dataset added to `results_kaggle/v2` appears as a new row automatically. The previous version of the paper is in `report/paper_v1_backup/`.
 
 ## Before compiling
 
@@ -31,8 +32,8 @@ A dataset added to `results_kaggle/v2` (e.g. PAMAP2) appears as a new row automa
    `\author` block of `main.tex`.
 2. Compile with pdfLaTeX. If a bibliography is not produced, run BibTeX on `main` and recompile
    twice, or use Overleaf's "Recompile from scratch".
-3. Check that the PDF is at most 6 pages. Pages 7--8 incur extra charges. The manuscript was
-   written to fit 6 pages; minor author-detail changes should not affect length.
+3. Check that the PDF is at most 6 pages. Pages 7--8 incur extra charges. It has not been compiled since PAMAP2 and the real-fault tests were
+   described here, so check the length.
 
 ## Submission details
 
@@ -47,9 +48,8 @@ A dataset added to `results_kaggle/v2` (e.g. PAMAP2) appears as a new row automa
 
 ## Scope note
 
-The paper reports three completed datasets: UCI-HAR, MotionSense, and WISDM. PAMAP2 is explicitly
-listed as future work in the limitations. Do not reintroduce four-dataset claims into the text
-unless that experiment is actually completed and the numbers are updated from new result files.
+`main.tex` now includes PAMAP2 among four wearable datasets, plus the real-fault tests. The later stress-test work
+(`docs/research_statement.md`) is not part of this paper. Numbers must come from result files.
 
 ## Source-level checks already done
 

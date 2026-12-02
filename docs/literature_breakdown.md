@@ -58,3 +58,10 @@ Google Scholar, UbiComp and IMWUT proceedings) is needed before submission.
    be that existing estimators work for some faults (noise, drift) and fail for others (spikes, missing samples).
 4. Loss function (cross entropy, focal, cross entropy plus triplet) is a legitimate factor: it changes both
    calibration (confidence based scores) and embedding geometry (distance based scores).
+
+## Not yet searched (added 2026-12-02, for `research_statement.md`)
+
+- Which sensor faults harm activity classifiers most, compared at equal severity, and how often each severity occurs
+  in real hardware.
+- Per-class (activity) robustness under corruption: which classes absorb errors. From memory only, class-wise
+  robustness differences have been studied on images; no source has been read or verified.

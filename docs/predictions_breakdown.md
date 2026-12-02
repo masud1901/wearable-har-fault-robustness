@@ -101,3 +101,31 @@ Each failure is reported with its numbers.
 - Faults are applied one at a time. Combined faults are future work.
 - PAMAP2 has three test subjects, one of which carries the real fault of B9.
 - The score of a "broken" batch depends on the 10 point definition; a sensitivity analysis with 5 and 20 points is reported.
+
+## 7. Amendment (2026-12-02): alarm calibration changed after seeing results
+
+The first run (`results_kaggle/chain/breakdown/`) alarmed on far more clean batches than the 5% target, so its alarm
+rates and lead times are not used. Changed after seeing that run, for the rerun (the text above is unchanged):
+- each bootstrap calibration batch is drawn from **one** validation subject (equal numbers per subject), not from all
+  validation windows pooled; batch size is a median test subject, capped at that subject's window count;
+- the Frechet reference Gaussian comes from **training** embeddings, not validation embeddings. This changes the
+  Frechet score itself, so its AUROC is not comparable with the first run;
+- unchanged: the disagreement threshold is still taken from random batches of clean **test** windows, which departs
+  from the alarm rule above. Its alarm rates and lead times should not be reported.
+
+There are few validation subjects (2 on PAMAP2), so the 5% target is not guaranteed after this change either.
+
+Related: since 2026-12-02 the study is framed in `research_statement.md` (collapse points and class bias). That framing
+was written after the first run and does not replace or alter the expectations above.
+
+## 8. Second run: what changed (2026-12-02, recorded before it started)
+
+- Models: 1D ResNet, InceptionTime (one network per seed), DeepConvLSTM, and a Random Forest on hand-crafted features
+  as the non-deep reference. The small CNN is not run.
+- Each (dataset, seed, model) is one job with its own output files. GPU jobs: `kaggle/stress_gpu/` (priority order and
+  time budget in its first cell; jobs that do not fit are skipped). Forest: `kaggle/stress_rf/`, CPU only.
+- The Mahalanobis distance is computed with a whitening matrix instead of a triple `einsum`; a test checks the values
+  agree. Calibration changes are in Sec. 7.
+- Inputs are the **same partly processed data as the first run**, with faults added after normalisation. The
+  unfiltered-signal question of `research_statement.md` is **not** addressed by this run.
+- Unequal seed counts across datasets and models are possible, because of the weekly GPU quota.

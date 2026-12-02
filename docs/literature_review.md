@@ -1,5 +1,8 @@
 # Literature review
 
+> This review covers the **original filtering study**. It does not cover the later stress-test work; see
+> `literature_breakdown.md` and `research_statement.md`.
+
 Scope: sensor-based human activity recognition (HAR) with inertial data, robustness to sensor corruption, preprocessing and Kalman filtering, temporal smoothing, small models, and the evaluation protocols that make numbers comparable. Most claims below were checked against the paper's own page (abstract, results table or full text); the one item whose split could not be confirmed from the available text is noted in the table. The table at the end lists the quantitative claims used for positioning, with their source and the setting each applies to. Where a source is a preprint or software release, that is stated. Bibliographic entries are in `literature.bib`.
 
 ## 1. HAR from smartphone and wearable inertial sensors

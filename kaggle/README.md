@@ -1,5 +1,10 @@
 # Running the study on Kaggle
 
+> **Updated 2 December 2026.** The phases below describe the original study and are finished. Later experiments each
+> have a folder here (`kaggle/<name>/` with `kernel-metadata.json` and a notebook). The repository is private, so those
+> notebooks read the code from the private dataset `masud1901/kalman-har-code-bundle`: see
+> [`docs/HANDOFF.md`](../docs/HANDOFF.md) for the steps and the current token location.
+
 The full study needs a GPU and a few hours of wall clock. `run_kaggle.py` wraps `run_all.py` for a
 Kaggle notebook: it reports the environment, downloads the requested datasets with retries, runs
 tuning + per-seed experiments + analyses under a time budget, and writes one bundle.
@@ -22,9 +27,8 @@ A full phase takes roughly 3-4 h of wall clock, comfortably inside the 12 h kern
 
 ### Phase status
 
-- **Phase A (UCI-HAR):** complete.
-- **Phases B and C:** pending. Do **not** launch them at the same time on the same Kaggle account;
-  the earlier B/C runs exited after about 7 s without executing a single cell. Run them one after the other.
+All three phases have results in `results_kaggle/`. Do **not** launch two phases at the same time on one Kaggle
+account: early B/C runs exited after about 7 s without executing a cell.
 
 `COMMIT` is set in the settings cell of `notebooks/kaggle_run.ipynb` and defaults to `None`. When set,
 it must be the **full 40-character** hash: `git fetch --depth 1 origin <hash>` does not accept a
@@ -58,9 +62,7 @@ kaggle kernels pull <owner>/<slug> -p dir -m         # notebook + metadata
 kaggle kernels push -p <dir>                         # requires kernel-metadata.json
 ```
 
-`kaggle kernels push` requires a `kernel-metadata.json` in the target directory. This repository
-does not currently contain one, so either create the notebook in the Kaggle UI first or add the
-metadata file before pushing.
+`kaggle kernels push` requires a `kernel-metadata.json` in the target directory; each `kaggle/<name>/` folder has one.
 
 ## Command line (same thing outside a notebook)
 

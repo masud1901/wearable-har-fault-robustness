@@ -5,8 +5,9 @@ Definitions (fixed before looking at results):
   harmless   a batch whose accuracy drop is < 2 points
   breakdown  the severity position (0 = clean, 1..9 = mild to extreme) where the subject averaged accuracy first
   point      falls 10 points below clean, linearly interpolated between positions
-  alarm      score above the 95th percentile of the score on bootstrap batches of clean validation windows
-             (disagreement: of clean test windows); alarm point = first position where half of the batches alarm
+  alarm      score above the 95th percentile of the score on single-subject bootstrap batches of clean validation
+             windows (see kalmanhar/warn.py; disagreement: random batches of clean TEST windows, a known weakness);
+             alarm point = first position where half of the batches alarm
   lead       breakdown point - alarm point (positive: the alarm comes first)
 
 Writes <results>/analysis/{breakpoints,auroc,alarms,real_subjects}.csv and two figures.
@@ -15,6 +16,7 @@ import argparse
 import glob
 import json
 import os
+import re
 
 import numpy as np
 import pandas as pd
@@ -36,8 +38,9 @@ def load(results):
         for f in sorted(glob.glob(os.path.join(ds_dir, "bd_seed*.csv"))):
             frames.append(pd.read_csv(f))
         for f in glob.glob(os.path.join(ds_dir, "refs_seed*.json")):
-            seed = int(f.rsplit("seed", 1)[1].split(".")[0])
-            refs[(os.path.basename(ds_dir), seed)] = json.load(open(f))
+            seed = int(re.search(r"refs_seed(\d+)", os.path.basename(f)).group(1))
+            # one file per (seed, model) job, or one per seed in older runs
+            refs.setdefault((os.path.basename(ds_dir), seed), {}).update(json.load(open(f)))
     if not frames:
         raise SystemExit(f"no bd_seed*.csv under {results}")
     df = pd.concat(frames, ignore_index=True)
@@ -52,13 +55,17 @@ def add_disagreement(df, results):
     thr = {}
     for ds_dir in sorted(glob.glob(os.path.join(results, "*"))):
         ds = os.path.basename(ds_dir)
-        files = sorted(glob.glob(os.path.join(ds_dir, "preds_seed*.npz")))
-        if len(files) < 2:
-            continue
-        P = [np.load(f) for f in files]
-        seeds = [int(f.rsplit("seed", 1)[1].split(".")[0]) for f in files]
-        subj, conds = P[0]["subject"], [str(c) for c in P[0]["cond"]]
-        for key in [k for k in P[0].files if "__" in k]:
+        by_seed = {}                                      # seed -> {"model__regime": predictions}, plus meta
+        for f in sorted(glob.glob(os.path.join(ds_dir, "preds_seed*.npz"))):
+            z = np.load(f)
+            seed = int(re.search(r"preds_seed(\d+)", os.path.basename(f)).group(1))
+            by_seed.setdefault(seed, {}).update({k: z[k] for k in z.files})
+        for key in sorted({k for d_ in by_seed.values() for k in d_ if "__" in k}):
+            seeds = sorted(s for s in by_seed if key in by_seed[s])
+            if len(seeds) < 2:
+                continue
+            P = [by_seed[s] for s in seeds]
+            subj, conds = P[0]["subject"], [str(c) for c in P[0]["cond"]]
             model, regime = key.split("__")
             for i, sd in enumerate(seeds):
                 other = P[(i + 1) % len(P)][key]
@@ -152,6 +159,8 @@ def main(results):
         brk = bp[(bp.dataset == k[0]) & (bp.model == k[1]) & (bp.regime == k[2]) & (bp.seed == k[3]) &
                  (bp.fault == k[4])].breakdown.iloc[0]
         for d in DEPLOYABLE:
+            if g[f"alarm_{d}"].isna().all():            # no score or threshold: not the same as a missed alarm
+                continue
             share = g.groupby("sev_idx")[f"alarm_{d}"].apply(lambda s: s.astype(float).mean())
             first = share[share >= 0.5].index.min() if (share >= 0.5).any() else np.nan
             lrows.append(dict(zip(KEYS + ["fault"], k), detector=d, breakdown=brk, alarm_point=first,
@@ -180,7 +189,10 @@ def main(results):
     # ---- figures
     datasets = sorted(df.dataset.unique())
     fig, axes = ps.plt.subplots(len(datasets), 4, figsize=(ps.TEXT, 1.15 * len(datasets) + 0.5), sharey=True, squeeze=False)
-    colours = {("resnet", "clean"): "#0072B2", ("resnet", "aug"): "#56B4E9", ("cnn", "clean"): "#D55E00", ("cnn", "aug"): "#E69F00"}
+    colours = {("resnet", "clean"): "#0072B2", ("resnet", "aug"): "#56B4E9", ("cnn", "clean"): "#D55E00", ("cnn", "aug"): "#E69F00",
+               ("inception", "clean"): "#009E73", ("inception", "aug"): "#8FD3BD",
+               ("deepconvlstm", "clean"): "#7B3294", ("deepconvlstm", "aug"): "#CC79A7",
+               ("rf", "clean"): "#000000", ("rf", "aug"): "#999999"}
     for i, ds in enumerate(datasets):
         for j, f in enumerate(FAULTS):
             ax = axes[i, j]

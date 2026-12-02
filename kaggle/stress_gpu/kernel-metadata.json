@@ -1,0 +1,16 @@
+{
+  "id": "masud1901/kalman-har-stress-gpu",
+  "title": "kalman-har stress gpu",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "masud1901/kalman-har-code-bundle"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

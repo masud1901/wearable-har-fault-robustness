@@ -11,6 +11,8 @@ so ``kalman_layers.KFCNN`` works unchanged on all of them.
   cnn_lstm  the same conv stem followed by one LSTM layer (last state)
   transformer  the same conv stem followed by one self-attention block (mean over time)
   resnet    standard ResNet-18 layout in 1D (about 3.7M parameters; not small, the standard comparison model)
+  inception     one InceptionTime network (Ismail Fawaz et al. 2020); the paper's InceptionTime averages five
+  deepconvlstm  DeepConvLSTM (Ordonez & Roggen 2016)
 """
 import math
 
@@ -134,7 +136,87 @@ class ResNet1D(_Base):
         self.head = nn.Linear(widths[-1], classes)
 
 
-SMALL = {"cnn": SmallCNN, "cnn_lstm": SmallCNNLSTM, "transformer": TinyTransformer, "resnet": ResNet1D}
+class _InceptionModule(nn.Module):
+    """Bottleneck, three convolutions (40, 20, 10 taps) and a max-pool branch, concatenated; BN + ReLU."""
+    def __init__(self, cin, nf=32, bottleneck=32, kernels=(40, 20, 10)):
+        super().__init__()
+        self.bottleneck = nn.Conv1d(cin, bottleneck, 1, bias=False) if cin > 1 else nn.Identity()
+        mid = bottleneck if cin > 1 else cin
+        self.convs = nn.ModuleList([nn.Conv1d(mid, nf, k, padding="same", bias=False) for k in kernels])
+        self.pooled = nn.Sequential(nn.MaxPool1d(3, 1, 1), nn.Conv1d(cin, nf, 1, bias=False))
+        self.bn = nn.BatchNorm1d(nf * (len(kernels) + 1), eps=1e-3, momentum=0.01)       # Keras defaults
+
+    def forward(self, x):
+        h = self.bottleneck(x)
+        return torch.relu(self.bn(torch.cat([c(h) for c in self.convs] + [self.pooled(x)], dim=1)))
+
+
+class _InceptionTrunk(nn.Module):
+    """Six inception modules with a residual connection around every three."""
+    def __init__(self, channels, depth=6, nf=32):
+        super().__init__()
+        out = 4 * nf
+        self.blocks = nn.ModuleList([_InceptionModule(channels if d == 0 else out, nf) for d in range(depth)])
+        self.shortcuts = nn.ModuleList([
+            nn.Sequential(nn.Conv1d(channels if i == 0 else out, out, 1, bias=False),
+                          nn.BatchNorm1d(out, eps=1e-3, momentum=0.01))
+            for i in range(depth // 3)])
+
+    def forward(self, x):
+        res = x
+        for d, block in enumerate(self.blocks):
+            x = block(x)
+            if d % 3 == 2:
+                x = res = torch.relu(x + self.shortcuts[d // 3](res))
+        return x
+
+
+class Inception1D(_Base):
+    def __init__(self, channels, classes):
+        super().__init__()
+        self.feat_dim = 128
+        self.trunk = _InceptionTrunk(channels)
+        self.pool = nn.AdaptiveAvgPool1d(1)
+        self.head = nn.Linear(128, classes)
+
+
+class _DeepConvLSTMTrunk(nn.Module):
+    """Four unpadded 5-tap temporal convolutions (64 maps), each applied to every sensor channel with shared
+    weights, then two LSTM layers (128 units) over time. (B, C, T) -> (B, 128, T - 16)."""
+    def __init__(self, channels, maps=64, hidden=128, dropout=0.5):
+        super().__init__()
+        layers = []
+        for i in range(4):
+            layers += [nn.Conv2d(1 if i == 0 else maps, maps, (1, 5)), nn.ReLU()]
+        self.conv = nn.Sequential(*layers)
+        self.drop = nn.Dropout(dropout)
+        self.lstm1 = nn.LSTM(maps * channels, hidden, batch_first=True)
+        self.lstm2 = nn.LSTM(hidden, hidden, batch_first=True)
+
+    def forward(self, x):
+        z = self.conv(x.unsqueeze(1))                       # (B, maps, C, T')
+        z = z.permute(0, 3, 1, 2).flatten(2)                # (B, T', maps * C)
+        h, _ = self.lstm1(self.drop(z))
+        h, _ = self.lstm2(self.drop(h))
+        return h.transpose(1, 2)
+
+
+class _LastStep(nn.Module):
+    def forward(self, z):                                   # (B, F, T') -> (B, F, 1)
+        return z[:, :, -1:]
+
+
+class DeepConvLSTM(_Base):
+    def __init__(self, channels, classes):
+        super().__init__()
+        self.feat_dim = 128
+        self.trunk = _DeepConvLSTMTrunk(channels)
+        self.pool = _LastStep()
+        self.head = nn.Linear(128, classes)
+
+
+SMALL = {"cnn": SmallCNN, "cnn_lstm": SmallCNNLSTM, "transformer": TinyTransformer, "resnet": ResNet1D,
+         "inception": Inception1D, "deepconvlstm": DeepConvLSTM}
 
 
 def build_small(name, channels, classes):

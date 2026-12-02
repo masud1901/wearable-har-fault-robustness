@@ -1,5 +1,8 @@
 # Kaggle run status
 
+> **Historical (26 November 2026).** Phase C and many later runs have since finished; the "merge when C is done" step
+> and the quota figures below are out of date. Current state: [`docs/HANDOFF.md`](../docs/HANDOFF.md).
+
 Updated: 2026-11-26 (after server restart; Phase A and B results recovered from signed Kaggle output URLs)
 
 ## Phase A — UCI-HAR: COMPLETE
