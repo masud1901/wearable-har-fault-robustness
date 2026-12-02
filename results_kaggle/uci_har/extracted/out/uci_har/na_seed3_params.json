@@ -1,0 +1,22 @@
+{
+  "aug_v2_pre_fixed_e2e": {
+    "val_score": 0.9239631336405529,
+    "q_mean": 0.3186441659927368,
+    "alpha_mean": 1.0
+  },
+  "aug_v2_pre_adaptive_e2e": {
+    "val_score": 0.9228110599078341,
+    "q_mean": 0.3250123858451843,
+    "alpha_mean": 0.9300388693809509
+  },
+  "aug_v3_post_fixed_e2e": {
+    "val_score": 0.9186635944700461,
+    "q_mean": 0.36156296730041504,
+    "alpha_mean": 1.0
+  },
+  "aug_v3_post_adaptive_e2e": {
+    "val_score": 0.9283410138248849,
+    "q_mean": 0.3283155560493469,
+    "alpha_mean": 0.9272868037223816
+  }
+}

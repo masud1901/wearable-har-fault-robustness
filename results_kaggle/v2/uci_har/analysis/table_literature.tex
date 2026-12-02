@@ -1,0 +1,13 @@
+\begin{tabular}{lrr}
+\toprule
+Method & Pooled acc. (\%) & Subject-avg acc. (\%) \\
+\midrule
+Multiclass SVM, Gaussian kernel (Anguita et al., 2013) & 96.0 & -- \\
+1D convnet (Ronao & Cho, 2016) & 94.8 & -- \\
+LSTM-CNN (Xia et al., 2020) & 95.8 & -- \\
+1D-CNN (ours) & 93.2 $\pm$ 1.0 & 92.6 \\
+CNN-LSTM (ours) & 91.7 $\pm$ 0.8 & 90.9 \\
+Random Forest (ours, ~156 features) & 93.5 $\pm$ 0.2 & 93.2 \\
+RBF one-vs-rest SVM on 561 official features (ours) & 95.6 & 95.3 \\
+\bottomrule
+\end{tabular}

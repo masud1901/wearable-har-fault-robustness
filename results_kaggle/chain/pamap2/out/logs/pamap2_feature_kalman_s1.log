@@ -1,0 +1,112 @@
+
+$ /usr/bin/python3 -m experiments.run_feature_kalman --out-dir /kaggle/working/out/pamap2 --seeds 1
+      v0 cnn                 epoch  1/15 loss=1.0433 val_acc=0.7168 best=0.7168
+      v0 cnn                 epoch  5/15 loss=0.1674 val_acc=0.7374 best=0.7653
+      v0 cnn                 epoch 10/15 loss=0.1238 val_acc=0.7513 best=0.7653
+      v0 cnn                 epoch 15/15 loss=0.0931 val_acc=0.6511 best=0.7653
+  [seed 1] v0 val=0.7653 (5s)
+      training v1 signal-level kalman_fixed CNN ...
+      v1 signal kalman_fixed         epoch  5/15 val_acc=0.7178 best=0.7607@4
+      v1 signal kalman_fixed         epoch 10/15 val_acc=0.6972 best=0.7773@7
+      v1 signal kalman_fixed         epoch 15/15 val_acc=0.6736 best=0.7773@7
+      v1 kalman_fixed best val_acc=0.7773
+      training v1 signal-level kalman_adaptive CNN ...
+      v1 signal kalman_adaptive      epoch  5/15 val_acc=0.7527 best=0.8135@4
+      v1 signal kalman_adaptive      epoch 10/15 val_acc=0.7422 best=0.8135@4
+      v1 signal kalman_adaptive      epoch 15/15 val_acc=0.7181 best=0.8135@4
+      v1 kalman_adaptive best val_acc=0.8135
+  [seed 1] v1 done (13s)
+      tune pre/fixed    q=0.01  alpha=1.0   val_score=0.7168 *best
+      tune pre/fixed    q=0.03  alpha=1.0   val_score=0.7213 *best
+      tune pre/fixed    q=0.1   alpha=1.0   val_score=0.7219 *best
+      tune pre/fixed    q=0.3   alpha=1.0   val_score=0.7240 *best
+      tune pre/fixed    q=1.0   alpha=1.0   val_score=0.7229
+      tune pre/fixed    q=3.0   alpha=1.0   val_score=0.7217
+      tune pre/adaptive q=0.01  alpha=0.3   val_score=0.7178 *best
+      tune pre/adaptive q=0.01  alpha=1.0   val_score=0.7145
+      tune pre/adaptive q=0.01  alpha=3.0   val_score=0.7098
+      tune pre/adaptive q=0.01  alpha=10.0  val_score=0.7071
+      tune pre/adaptive q=0.03  alpha=0.3   val_score=0.7203 *best
+      tune pre/adaptive q=0.03  alpha=1.0   val_score=0.7174
+      tune pre/adaptive q=0.03  alpha=3.0   val_score=0.7145
+      tune pre/adaptive q=0.03  alpha=10.0  val_score=0.7089
+      tune pre/adaptive q=0.1   alpha=0.3   val_score=0.7223 *best
+      tune pre/adaptive q=0.1   alpha=1.0   val_score=0.7203
+      tune pre/adaptive q=0.1   alpha=3.0   val_score=0.7178
+      tune pre/adaptive q=0.1   alpha=10.0  val_score=0.7145
+      tune pre/adaptive q=0.3   alpha=0.3   val_score=0.7235 *best
+      tune pre/adaptive q=0.3   alpha=1.0   val_score=0.7227
+      tune pre/adaptive q=0.3   alpha=3.0   val_score=0.7203
+      tune pre/adaptive q=0.3   alpha=10.0  val_score=0.7174
+      tune pre/adaptive q=1.0   alpha=0.3   val_score=0.7220
+      tune pre/adaptive q=1.0   alpha=1.0   val_score=0.7235
+      tune pre/adaptive q=1.0   alpha=3.0   val_score=0.7223
+      tune pre/adaptive q=1.0   alpha=10.0  val_score=0.7203
+      tune pre/adaptive q=3.0   alpha=0.3   val_score=0.7219
+      tune pre/adaptive q=3.0   alpha=1.0   val_score=0.7220
+      tune pre/adaptive q=3.0   alpha=3.0   val_score=0.7235
+      tune pre/adaptive q=3.0   alpha=10.0  val_score=0.7227
+      tune post/fixed    q=0.01  alpha=1.0   val_score=0.7465 *best
+      tune post/fixed    q=0.03  alpha=1.0   val_score=0.7485 *best
+      tune post/fixed    q=0.1   alpha=1.0   val_score=0.7441
+      tune post/fixed    q=0.3   alpha=1.0   val_score=0.7406
+      tune post/fixed    q=1.0   alpha=1.0   val_score=0.7351
+      tune post/fixed    q=3.0   alpha=1.0   val_score=0.7283
+      tune post/adaptive q=0.01  alpha=0.3   val_score=0.7404 *best
+      tune post/adaptive q=0.01  alpha=1.0   val_score=0.7343
+      tune post/adaptive q=0.01  alpha=3.0   val_score=0.7228
+      tune post/adaptive q=0.01  alpha=10.0  val_score=0.6956
+      tune post/adaptive q=0.03  alpha=0.3   val_score=0.7414 *best
+      tune post/adaptive q=0.03  alpha=1.0   val_score=0.7401
+      tune post/adaptive q=0.03  alpha=3.0   val_score=0.7343
+      tune post/adaptive q=0.03  alpha=10.0  val_score=0.7208
+      tune post/adaptive q=0.1   alpha=0.3   val_score=0.7400
+      tune post/adaptive q=0.1   alpha=1.0   val_score=0.7414
+      tune post/adaptive q=0.1   alpha=3.0   val_score=0.7404
+      tune post/adaptive q=0.1   alpha=10.0  val_score=0.7343
+      tune post/adaptive q=0.3   alpha=0.3   val_score=0.7346
+      tune post/adaptive q=0.3   alpha=1.0   val_score=0.7401
+      tune post/adaptive q=0.3   alpha=3.0   val_score=0.7414
+      tune post/adaptive q=0.3   alpha=10.0  val_score=0.7401
+      tune post/adaptive q=1.0   alpha=0.3   val_score=0.7271
+      tune post/adaptive q=1.0   alpha=1.0   val_score=0.7346
+      tune post/adaptive q=1.0   alpha=3.0   val_score=0.7400
+      tune post/adaptive q=1.0   alpha=10.0  val_score=0.7414
+      tune post/adaptive q=3.0   alpha=0.3   val_score=0.7256
+      tune post/adaptive q=3.0   alpha=1.0   val_score=0.7278
+      tune post/adaptive q=3.0   alpha=3.0   val_score=0.7346
+      tune post/adaptive q=3.0   alpha=10.0  val_score=0.7401
+  [seed 1] plug-in tuned {'pre_fixed': {'q': 0.3, 'alpha': 1.0, 'val_score': 0.7240085744908896}, 'pre_adaptive': {'q': 0.3, 'alpha': 0.3, 'val_score': 0.7234726688102895}, 'post_fixed': {'q': 0.03, 'alpha': 1.0, 'val_score': 0.7485262593783494}, 'post_adaptive': {'q': 0.03, 'alpha': 0.3, 'val_score': 0.7414255091103965}} (33s)
+      e2e pre/fixed          epoch  1/15 loss=1.1278 val_acc=0.6951 best=0.6951 q=0.306 alpha=1.000
+      e2e pre/fixed          epoch  5/15 loss=0.1808 val_acc=0.7420 best=0.7629 q=0.321 alpha=1.000
+      e2e pre/fixed          epoch 10/15 loss=0.1109 val_acc=0.7122 best=0.7629 q=0.329 alpha=1.000
+      e2e pre/fixed          epoch 15/15 loss=0.0781 val_acc=0.6610 best=0.7629 q=0.327 alpha=1.000
+  [seed 1] e2e pre/fixed val=0.7629 (46s)
+      e2e pre/adaptive       epoch  1/15 loss=1.0756 val_acc=0.7227 best=0.7227 q=0.304 alpha=0.987
+      e2e pre/adaptive       epoch  5/15 loss=0.1767 val_acc=0.7235 best=0.7720 q=0.333 alpha=0.905
+      e2e pre/adaptive       epoch 10/15 loss=0.1170 val_acc=0.7669 best=0.7870 q=0.353 alpha=0.856
+      e2e pre/adaptive       epoch 15/15 loss=0.0823 val_acc=0.7012 best=0.7870 q=0.361 alpha=0.843
+  [seed 1] e2e pre/adaptive val=0.7870 (60s)
+      e2e post/fixed         epoch  1/15 loss=1.9749 val_acc=0.2645 best=0.2645 q=0.300 alpha=1.000
+      e2e post/fixed         epoch  5/15 loss=0.5039 val_acc=0.7848 best=0.7848 q=0.289 alpha=1.000
+      e2e post/fixed         epoch 10/15 loss=0.2969 val_acc=0.7931 best=0.7931 q=0.269 alpha=1.000
+      e2e post/fixed         epoch 15/15 loss=0.1967 val_acc=0.7602 best=0.7966 q=0.251 alpha=1.000
+  [seed 1] e2e post/fixed val=0.7966 (67s)
+      e2e post/adaptive      epoch  1/15 loss=1.9772 val_acc=0.2500 best=0.2500 q=0.300 alpha=1.001
+      e2e post/adaptive      epoch  5/15 loss=0.5361 val_acc=0.7663 best=0.7663 q=0.296 alpha=1.016
+      e2e post/adaptive      epoch 10/15 loss=0.3256 val_acc=0.7824 best=0.7824 q=0.285 alpha=1.061
+      e2e post/adaptive      epoch 15/15 loss=0.2044 val_acc=0.7578 best=0.7958 q=0.278 alpha=1.098
+  [seed 1] e2e post/adaptive val=0.7958 (76s)
+  [seed 1] evaluating 11 variants x 13 conditions on the test subjects
+    v0_cnn                       clean=0.603  severe: awgn=0.526 drift=0.296 spikes=0.579 dropout=0.527
+    v1_signal_kalman_fixed       clean=0.565  severe: awgn=0.526 drift=0.205 spikes=0.553 dropout=0.530
+    v1_signal_kalman_adaptive    clean=0.572  severe: awgn=0.514 drift=0.299 spikes=0.574 dropout=0.493
+    v2_pre_fixed_plugin          clean=0.603  severe: awgn=0.526 drift=0.295 spikes=0.580 dropout=0.525
+    v2_pre_adaptive_plugin       clean=0.601  severe: awgn=0.525 drift=0.294 spikes=0.578 dropout=0.526
+    v3_post_fixed_plugin         clean=0.628  severe: awgn=0.590 drift=0.415 spikes=0.604 dropout=0.555
+    v3_post_adaptive_plugin      clean=0.615  severe: awgn=0.576 drift=0.415 spikes=0.601 dropout=0.538
+    v2_pre_fixed_e2e             clean=0.594  severe: awgn=0.443 drift=0.309 spikes=0.529 dropout=0.476
+    v2_pre_adaptive_e2e          clean=0.611  severe: awgn=0.470 drift=0.261 spikes=0.546 dropout=0.538
+    v3_post_fixed_e2e            clean=0.567  severe: awgn=0.433 drift=0.336 spikes=0.533 dropout=0.515
+    v3_post_adaptive_e2e         clean=0.585  severe: awgn=0.404 drift=0.324 spikes=0.522 dropout=0.521
+seed 1: wrote 429 rows

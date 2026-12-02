@@ -1,0 +1,12 @@
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Preprocessing & Clean & Gaussian noise (severe) & Baseline drift (severe) & Spikes (severe) & Missing samples (severe) \\
+\midrule
+Random Forest & None & \textbf{77.0} & 34.4 & \textbf{37.8} & 61.8 & 52.7 \\
+Random Forest & Kalman (RTS smoother) & 75.8 & \textbf{44.8} & 36.3 & \textbf{63.4} & \textbf{65.2} \\
+1D-CNN & None & \textbf{80.8} & 35.4 & \textbf{52.0} & 69.1 & 65.1 \\
+1D-CNN & Kalman (RTS smoother) & 78.0 & \textbf{47.0} & 42.1 & \textbf{70.6} & \textbf{66.5} \\
+CNN-LSTM & None & 76.7 & 35.6 & \textbf{49.6} & 63.3 & 57.1 \\
+CNN-LSTM & Kalman (RTS smoother) & \textbf{77.8} & \textbf{45.1} & 46.6 & \textbf{69.4} & \textbf{65.7} \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,13 @@
+method,dataset,published_macro_f1,source
+DeepConvLSTM,uci_har,93.61,arXiv:2602.06523 Table III (their splits and windowing)
+TinyHAR,uci_har,96.53,arXiv:2602.06523 Table III (their splits and windowing)
+TinierHAR,uci_har,96.37,arXiv:2602.06523 Table III (their splits and windowing)
+DeepConvLSTM,motionsense,91.64,arXiv:2602.06523 Table III (their splits and windowing)
+TinyHAR,motionsense,92.67,arXiv:2602.06523 Table III (their splits and windowing)
+TinierHAR,motionsense,91.99,arXiv:2602.06523 Table III (their splits and windowing)
+DeepConvLSTM,wisdm,81.25,arXiv:2602.06523 Table III (their splits and windowing)
+TinyHAR,wisdm,77.09,arXiv:2602.06523 Table III (their splits and windowing)
+TinierHAR,wisdm,83.06,arXiv:2602.06523 Table III (their splits and windowing)
+DeepConvLSTM,pamap2,66.2,arXiv:2602.06523 Table III (their splits and windowing)
+TinyHAR,pamap2,73.22,arXiv:2602.06523 Table III (their splits and windowing)
+TinierHAR,pamap2,74.07,arXiv:2602.06523 Table III (their splits and windowing)

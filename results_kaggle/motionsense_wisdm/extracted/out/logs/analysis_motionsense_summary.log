@@ -1,0 +1,3 @@
+
+$ /usr/bin/python3 -m analysis.summary --results-dir /kaggle/working/out/motionsense
+wrote /kaggle/working/out/motionsense/results_summary.md

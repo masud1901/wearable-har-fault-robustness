@@ -1,0 +1,10 @@
+2026-11-27 16:05:11 start
+2026-11-27 16:38:18 kalman-har-extended-e3-pamap2: masud1901/kalman-har-extended-e3-pamap2 has status "KernelWorkerStatus.COMPLETE"
+2026-11-27 16:39:12 kalman-har-extended-e3-pamap2 downloaded -> /home/masud1901/research/kalman-har-robustness/results_kaggle/chain/e3_pamap2 (data kalman-har-extended-e3-pamap2.log out repo results_bundle.zip )
+2026-11-27 17:38:29 kalman-har-combo: masud1901/kalman-har-combo has status "KernelWorkerStatus.COMPLETE"
+2026-11-27 17:40:38 kalman-har-combo downloaded -> /home/masud1901/research/kalman-har-robustness/results_kaggle/chain/combo (data kalman-har-combo.log out repo results_bundle.zip )
+2026-11-27 17:40:38 done
+2026-11-27 18:35:42 raman: masud1901/kalman-har-raman-mlrod has status "KernelWorkerStatus.COMPLETE"
+2026-11-27 18:36:12 raman downloaded -> /home/masud1901/research/kalman-har-robustness/results_kaggle/chain/raman (kalman-har-raman-mlrod.log raman_results.zip repo results_raman )
+2026-11-28 05:50:06 raman_r10: requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/security.OAuthService/IntrospectToken (Caused by NewConnectionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+2026-11-28 05:50:14 raman_r10 downloaded -> /home/masud1901/research/kalman-har-robustness/results_kaggle/chain/raman_r10 ()

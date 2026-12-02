@@ -1,0 +1,7 @@
+kalman,non_kalman,condition,delta,lo,hi,significant
+cnn|aug|kalman_logit,transformer|aug|hmm,clean,-0.010801918122439592,-0.8541256079544566,1.0687736246815163,False
+cnn|aug|kalman_logit,transformer|aug|hmm,awgn,-0.35388492380719755,-1.2870524542183641,0.7684854750278741,False
+cnn|aug|kalman_logit,transformer|aug|hmm,drift,-1.784377821515974,-2.954876671858413,-0.3089849396777131,True
+cnn|aug|kalman_logit,transformer|aug|hmm,spikes,-0.03243637251751173,-0.9066020771344953,1.066812306026134,False
+cnn|aug|kalman_logit,transformer|aug|hmm,dropout,-0.34347084988489546,-1.4919569957324958,0.9999336017894451,False
+cnn|aug|kalman_logit,transformer|aug|hmm,all_corrupted,-0.6285424919313948,-1.5300785511059156,0.5645624926560687,False

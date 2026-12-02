@@ -1,0 +1,29 @@
+
+$ /usr/bin/python3 -m experiments.run_control --out-dir /kaggle/working/out/uci_har --seeds 1
+      ctrl v0 cnn            epoch  1/15 loss=0.5656 val_acc=0.8557 best=0.8557
+      ctrl v0 cnn            epoch  5/15 loss=0.1342 val_acc=0.8862 best=0.9204
+      ctrl v0 cnn            epoch 10/15 loss=0.1370 val_acc=0.8984 best=0.9204
+      ctrl v0 cnn            epoch 15/15 loss=0.0966 val_acc=0.9051 best=0.9204
+      smoothing-strength search ctrl_prob_ema  param=0.2   val_score=0.8997 *best
+      smoothing-strength search ctrl_prob_ema  param=0.4   val_score=0.9013 *best
+      smoothing-strength search ctrl_prob_ema  param=0.6   val_score=0.8750
+      smoothing-strength search ctrl_prob_ema  param=0.8   val_score=0.8370
+      smoothing-strength search ctrl_prob_ema  param=0.9   val_score=0.7610
+      smoothing-strength search ctrl_prob_ema  param=0.95  val_score=0.6347
+      smoothing-strength search ctrl_prob_ma   param=2     val_score=0.8844 *best
+      smoothing-strength search ctrl_prob_ma   param=3     val_score=0.8725
+      smoothing-strength search ctrl_prob_ma   param=5     val_score=0.8473
+      smoothing-strength search ctrl_prob_ma   param=8     val_score=0.8042
+      smoothing-strength search ctrl_prob_ma   param=12    val_score=0.7502
+      smoothing-strength search ctrl_feat_ema  param=0.2   val_score=0.9006 *best
+      smoothing-strength search ctrl_feat_ema  param=0.4   val_score=0.8964
+      smoothing-strength search ctrl_feat_ema  param=0.6   val_score=0.8775
+      smoothing-strength search ctrl_feat_ema  param=0.8   val_score=0.8379
+      smoothing-strength search ctrl_feat_ema  param=0.9   val_score=0.7520
+      smoothing-strength search ctrl_feat_ema  param=0.95  val_score=0.6102
+  [seed 1] chosen {'ctrl_v0': None, 'ctrl_prob_ema': 0.4, 'ctrl_prob_ma': 2, 'ctrl_feat_ema': 0.2} (5s)
+    ctrl_v0         clean=0.916 severe: awgn=0.541 drift=0.486 spikes=0.778 dropout=0.860
+    ctrl_prob_ema   clean=0.915 severe: awgn=0.546 drift=0.503 spikes=0.782 dropout=0.883
+    ctrl_prob_ma    clean=0.900 severe: awgn=0.540 drift=0.497 spikes=0.766 dropout=0.869
+    ctrl_feat_ema   clean=0.916 severe: awgn=0.541 drift=0.503 spikes=0.781 dropout=0.874
+seed 1: wrote 468 rows

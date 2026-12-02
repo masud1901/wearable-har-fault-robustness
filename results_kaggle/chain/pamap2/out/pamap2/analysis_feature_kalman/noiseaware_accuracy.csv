@@ -1,0 +1,8 @@
+variant,clean,awgn,drift,spikes,dropout
+aug_v0_cnn,68.4,58.1,39.6,64.4,63.2
+aug_v1_signal_kalman_adaptive,66.0,60.3,36.4,64.8,61.7
+aug_v2_pre_adaptive_e2e,64.3,52.6,36.9,58.8,57.7
+aug_v2_pre_fixed_e2e,64.3,53.2,38.5,59.1,58.0
+aug_v3_post_adaptive_e2e,65.9,59.8,48.1,63.3,60.1
+aug_v3_post_fixed_e2e,64.3,60.5,47.3,63.0,59.9
+v0_cnn,62.5,49.2,32.8,56.0,56.3

@@ -1,0 +1,10 @@
+
+$ /usr/bin/python3 -m analysis.analyze_literature --results-dir /home/masud1901/research/kalman-har-robustness/results_kaggle/v2/uci_har
+                                                method  pooled_accuracy  subject_accuracy   sd    source
+Multiclass SVM, Gaussian kernel (Anguita et al., 2013)            96.00               NaN  NaN published
+                        1D convnet (Ronao & Cho, 2016)            94.79               NaN  NaN published
+                           LSTM-CNN (Xia et al., 2020)            95.78               NaN  NaN published
+                                         1D-CNN (ours)            93.20             92.62 1.02 this work
+                                       CNN-LSTM (ours)            91.70             90.90 0.78 this work
+                   Random Forest (ours, ~156 features)            93.50             93.15 0.19 this work
+   RBF one-vs-rest SVM on 561 official features (ours)            95.62             95.34  NaN this work

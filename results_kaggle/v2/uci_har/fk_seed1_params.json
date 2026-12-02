@@ -1,0 +1,42 @@
+{
+  "pre_fixed": {
+    "q": 1.0,
+    "alpha": 1.0,
+    "val_score": 0.8923111510791366
+  },
+  "pre_adaptive": {
+    "q": 0.3,
+    "alpha": 0.3,
+    "val_score": 0.8929856115107914
+  },
+  "post_fixed": {
+    "q": 3.0,
+    "alpha": 1.0,
+    "val_score": 0.8968075539568345
+  },
+  "post_adaptive": {
+    "q": 3.0,
+    "alpha": 1.0,
+    "val_score": 0.8983812949640289
+  },
+  "e2e_pre_fixed": {
+    "val_acc": 0.9037769784172662,
+    "q_mean": 0.317310094833374,
+    "alpha_mean": 1.0
+  },
+  "e2e_pre_adaptive": {
+    "val_acc": 0.9109712230215827,
+    "q_mean": 0.314406156539917,
+    "alpha_mean": 0.9580723643302917
+  },
+  "e2e_post_fixed": {
+    "val_acc": 0.8961330935251799,
+    "q_mean": 0.31992876529693604,
+    "alpha_mean": 1.0
+  },
+  "e2e_post_adaptive": {
+    "val_acc": 0.9064748201438849,
+    "q_mean": 0.3123210370540619,
+    "alpha_mean": 0.9625288844108582
+  }
+}

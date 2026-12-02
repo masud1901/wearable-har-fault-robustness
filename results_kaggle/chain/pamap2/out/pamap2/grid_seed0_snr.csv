@@ -1,0 +1,66 @@
+seed,prep,corruption,severity,signal_snr_db
+0,none,clean,0,192.48033142089844
+0,none,awgn,15.0,15.95234489440918
+0,none,awgn,5.0,5.951227188110352
+0,none,awgn,0.0,0.9518578052520752
+0,none,drift,0.25,16.003562927246094
+0,none,drift,0.75,6.4616923332214355
+0,none,drift,1.5,0.43783801794052124
+0,none,spikes,"(0.002, 2.0)",21.9381046295166
+0,none,spikes,"(0.01, 3.0)",11.39295768737793
+0,none,spikes,"(0.03, 4.0)",4.149394512176514
+0,none,dropout,0.05,13.310880661010742
+0,none,dropout,0.15,8.277631759643555
+0,none,dropout,0.3,5.279862403869629
+0,butterworth,clean,0,11.126554489135742
+0,butterworth,awgn,15.0,10.714086532592773
+0,butterworth,awgn,5.0,8.124194145202637
+0,butterworth,awgn,0.0,4.942019462585449
+0,butterworth,drift,0.25,9.903365135192871
+0,butterworth,drift,0.75,5.18543004989624
+0,butterworth,drift,1.5,0.08227042108774185
+0,butterworth,spikes,"(0.002, 2.0)",11.019082069396973
+0,butterworth,spikes,"(0.01, 3.0)",10.038129806518555
+0,butterworth,spikes,"(0.03, 4.0)",7.131340026855469
+0,butterworth,dropout,0.05,9.377115249633789
+0,butterworth,dropout,0.15,6.794636249542236
+0,butterworth,dropout,0.3,4.614762783050537
+0,kalman_fixed,clean,0,6.260958671569824
+0,kalman_fixed,awgn,15.0,6.182963848114014
+0,kalman_fixed,awgn,5.0,5.535430431365967
+0,kalman_fixed,awgn,0.0,4.291321754455566
+0,kalman_fixed,drift,0.25,5.828197002410889
+0,kalman_fixed,drift,0.75,3.377163887023926
+0,kalman_fixed,drift,1.5,-0.5268416404724121
+0,kalman_fixed,spikes,"(0.002, 2.0)",6.241474628448486
+0,kalman_fixed,spikes,"(0.01, 3.0)",6.04055643081665
+0,kalman_fixed,spikes,"(0.03, 4.0)",5.207613945007324
+0,kalman_fixed,dropout,0.05,5.812284469604492
+0,kalman_fixed,dropout,0.15,4.698080539703369
+0,kalman_fixed,dropout,0.3,3.455754518508911
+0,kalman_adaptive,clean,0,8.392203330993652
+0,kalman_adaptive,awgn,15.0,7.938484191894531
+0,kalman_adaptive,awgn,5.0,5.766875267028809
+0,kalman_adaptive,awgn,0.0,3.7462100982666016
+0,kalman_adaptive,drift,0.25,7.6963210105896
+0,kalman_adaptive,drift,0.75,4.308940410614014
+0,kalman_adaptive,drift,1.5,-0.20413124561309814
+0,kalman_adaptive,spikes,"(0.002, 2.0)",8.292230606079102
+0,kalman_adaptive,spikes,"(0.01, 3.0)",7.808574676513672
+0,kalman_adaptive,spikes,"(0.03, 4.0)",6.656149864196777
+0,kalman_adaptive,dropout,0.05,7.263130187988281
+0,kalman_adaptive,dropout,0.15,5.4847517013549805
+0,kalman_adaptive,dropout,0.3,3.687959909439087
+0,wavelet,clean,0,13.565407752990723
+0,wavelet,awgn,15.0,12.082561492919922
+0,wavelet,awgn,5.0,8.410282135009766
+0,wavelet,awgn,0.0,5.239918231964111
+0,wavelet,drift,0.25,11.60521411895752
+0,wavelet,drift,0.75,5.6886773109436035
+0,wavelet,drift,1.5,0.23151777684688568
+0,wavelet,spikes,"(0.002, 2.0)",13.085458755493164
+0,wavelet,spikes,"(0.01, 3.0)",9.80810260772705
+0,wavelet,spikes,"(0.03, 4.0)",4.325672626495361
+0,wavelet,dropout,0.05,10.712268829345703
+0,wavelet,dropout,0.15,7.52197265625
+0,wavelet,dropout,0.3,5.067170143127441

@@ -1,0 +1,116 @@
+{
+  "best": {
+    "butterworth": {
+      "cutoff": 5.0
+    },
+    "kalman_fixed": {
+      "q": 0.5,
+      "r": 2.0
+    },
+    "kalman_adaptive": {
+      "q": 0.2,
+      "alpha": 1.0
+    },
+    "wavelet": {
+      "level": 2,
+      "thr_scale": 0.5
+    },
+    "kalman_rts": {
+      "q": 0.2,
+      "alpha": 1.0
+    }
+  },
+  "trials": [
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 0.2,
+        "alpha": 0.25
+      },
+      "val_clean": 0.9319444444444445,
+      "val_mixed_corrupt": 0.850462962962963,
+      "score": 0.8912037037037037
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 0.2,
+        "alpha": 0.5
+      },
+      "val_clean": 0.9310185185185185,
+      "val_mixed_corrupt": 0.8717592592592592,
+      "score": 0.9013888888888888
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 0.2,
+        "alpha": 1.0
+      },
+      "val_clean": 0.9356481481481481,
+      "val_mixed_corrupt": 0.8972222222222223,
+      "score": 0.9164351851851852
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 0.5,
+        "alpha": 0.25
+      },
+      "val_clean": 0.9361111111111111,
+      "val_mixed_corrupt": 0.8393518518518519,
+      "score": 0.8877314814814815
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 0.5,
+        "alpha": 0.5
+      },
+      "val_clean": 0.9333333333333333,
+      "val_mixed_corrupt": 0.8495370370370371,
+      "score": 0.8914351851851852
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 0.5,
+        "alpha": 1.0
+      },
+      "val_clean": 0.9328703703703703,
+      "val_mixed_corrupt": 0.8967592592592593,
+      "score": 0.9148148148148147
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 2.0,
+        "alpha": 0.25
+      },
+      "val_clean": 0.9305555555555556,
+      "val_mixed_corrupt": 0.8379629629629629,
+      "score": 0.8842592592592593
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 2.0,
+        "alpha": 0.5
+      },
+      "val_clean": 0.9342592592592592,
+      "val_mixed_corrupt": 0.8421296296296297,
+      "score": 0.8881944444444445
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 2.0,
+        "alpha": 1.0
+      },
+      "val_clean": 0.9342592592592592,
+      "val_mixed_corrupt": 0.8527777777777777,
+      "score": 0.8935185185185185
+    }
+  ],
+  "seeded_from": "/kaggle/working/repo/configs/tuned/uci_har.json"
+}

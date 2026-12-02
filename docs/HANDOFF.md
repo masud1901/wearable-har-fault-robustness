@@ -39,8 +39,20 @@ Documents: `docs/predictions_breakdown.md` (exploratory expectations), `docs/lit
 - Raman data cache: private dataset `masud1901/mlrod-cache`.
 - Notebooks stop at 12 hours; split long runs.
 
-## Not in git (stays on the original computer unless copied)
-- `report/` : the paper (`report/paper/main.tex`, figures, bibliography) and earlier drafts.
-- `results_kaggle/` : all downloaded results. Most can be re-downloaded from the Kaggle notebook outputs.
-- `data/` : datasets. The wearable ones download with `scripts/download_data.py`. MLROD CSVs needed a manual
-  browser download (CAPTCHA); the processed cache is the Kaggle dataset above.
+## Paper and results (added to git on 2026-12-02)
+- `report/paper/main.tex` : the CCECE paper (figures and bibliography alongside); earlier drafts in
+  `report/paper_v1_backup/`. Upload `report/paper/` to Overleaf to compile.
+- `results_kaggle/` : CSVs, JSON, prediction arrays, figures and logs of every Kaggle run. Main places:
+  - `uci_har/`, `motionsense_wisdm/` : original study (commit e090241); `chain/pamap2/` its PAMAP2 run;
+  - `chain/e1_uci`, `e2_ms_wisdm`, `e3_pamap2`, `rts_fix`, `combo` : extended grid, held out and combination runs;
+  - `v2/` : the merged set the paper uses (`python3 scripts/merge_v2.py`, then `run_all.py --stage analysis`);
+  - `chain/handedness`, `chain/raman`, `chain/raman_r10` : real fault tests;
+  - `chain/breakdown/results_breakdown/` : latest stress test; its figures and tables are in `analysis/`.
+- `report/` and `results_*/` are still listed in `.gitignore`: changes to tracked files show up as usual, but
+  **new** files there need `git add -f`.
+
+## Not in git
+- `data/` : datasets (on the original computer it is a link to another folder). The wearable ones download with
+  `scripts/download_data.py --dest data`. MLROD CSVs needed a manual browser download (CAPTCHA); the processed
+  cache is the Kaggle dataset above.
+- Older local runs `results/`, `results_colab/`, `results_local/`, `results_quick/` (superseded).

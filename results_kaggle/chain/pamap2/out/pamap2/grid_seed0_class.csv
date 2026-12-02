@@ -1,0 +1,2341 @@
+seed,model,prep,corruption,severity,class_id,class_name,accuracy
+0,rf,none,clean,0,0,lying,0.9421338155515371
+0,rf,none,clean,0,1,sitting,0.817531305903399
+0,rf,none,clean,0,2,standing,0.8386524822695035
+0,rf,none,clean,0,3,walking,0.9598393574297188
+0,rf,none,clean,0,4,running,0.9307692307692308
+0,rf,none,clean,0,5,cycling,0.934931506849315
+0,rf,none,clean,0,6,nordic_walking,0.8467374810318664
+0,rf,none,clean,0,7,ascending_stairs,0.9
+0,rf,none,clean,0,8,descending_stairs,0.872791519434629
+0,rf,none,clean,0,9,vacuum_cleaning,0.9348230912476723
+0,rf,none,clean,0,10,ironing,0.926729986431479
+0,rf,none,clean,0,11,rope_jumping,0.881578947368421
+0,rf,none,awgn,15.0,0,lying,0.9403254972875226
+0,rf,none,awgn,15.0,1,sitting,0.059033989266547404
+0,rf,none,awgn,15.0,2,standing,0.0
+0,rf,none,awgn,15.0,3,walking,0.9585006693440429
+0,rf,none,awgn,15.0,4,running,0.9307692307692308
+0,rf,none,awgn,15.0,5,cycling,0.9811643835616438
+0,rf,none,awgn,15.0,6,nordic_walking,0.928679817905918
+0,rf,none,awgn,15.0,7,ascending_stairs,0.8939393939393939
+0,rf,none,awgn,15.0,8,descending_stairs,0.8763250883392226
+0,rf,none,awgn,15.0,9,vacuum_cleaning,0.9404096834264432
+0,rf,none,awgn,15.0,10,ironing,0.12347354138398914
+0,rf,none,awgn,15.0,11,rope_jumping,0.8771929824561403
+0,rf,none,awgn,5.0,0,lying,0.783001808318264
+0,rf,none,awgn,5.0,1,sitting,0.0
+0,rf,none,awgn,5.0,2,standing,0.0
+0,rf,none,awgn,5.0,3,walking,0.009370816599732263
+0,rf,none,awgn,5.0,4,running,0.9307692307692308
+0,rf,none,awgn,5.0,5,cycling,0.9914383561643836
+0,rf,none,awgn,5.0,6,nordic_walking,0.9681335356600911
+0,rf,none,awgn,5.0,7,ascending_stairs,0.6484848484848484
+0,rf,none,awgn,5.0,8,descending_stairs,0.872791519434629
+0,rf,none,awgn,5.0,9,vacuum_cleaning,0.2532588454376164
+0,rf,none,awgn,5.0,10,ironing,0.0
+0,rf,none,awgn,5.0,11,rope_jumping,0.881578947368421
+0,rf,none,awgn,0.0,0,lying,0.8969258589511754
+0,rf,none,awgn,0.0,1,sitting,0.0
+0,rf,none,awgn,0.0,2,standing,0.0
+0,rf,none,awgn,0.0,3,walking,0.0
+0,rf,none,awgn,0.0,4,running,0.9307692307692308
+0,rf,none,awgn,0.0,5,cycling,0.6215753424657534
+0,rf,none,awgn,0.0,6,nordic_walking,0.8452200303490136
+0,rf,none,awgn,0.0,7,ascending_stairs,0.08181818181818182
+0,rf,none,awgn,0.0,8,descending_stairs,0.7597173144876325
+0,rf,none,awgn,0.0,9,vacuum_cleaning,0.0
+0,rf,none,awgn,0.0,10,ironing,0.0
+0,rf,none,awgn,0.0,11,rope_jumping,0.9517543859649122
+0,rf,none,drift,0.25,0,lying,0.9421338155515371
+0,rf,none,drift,0.25,1,sitting,0.5366726296958855
+0,rf,none,drift,0.25,2,standing,0.2730496453900709
+0,rf,none,drift,0.25,3,walking,0.9558232931726908
+0,rf,none,drift,0.25,4,running,0.9307692307692308
+0,rf,none,drift,0.25,5,cycling,0.9092465753424658
+0,rf,none,drift,0.25,6,nordic_walking,0.8300455235204856
+0,rf,none,drift,0.25,7,ascending_stairs,0.9
+0,rf,none,drift,0.25,8,descending_stairs,0.8586572438162544
+0,rf,none,drift,0.25,9,vacuum_cleaning,0.9646182495344506
+0,rf,none,drift,0.25,10,ironing,0.723202170963365
+0,rf,none,drift,0.25,11,rope_jumping,0.8771929824561403
+0,rf,none,drift,0.75,0,lying,0.9783001808318263
+0,rf,none,drift,0.75,1,sitting,0.0035778175313059034
+0,rf,none,drift,0.75,2,standing,0.0
+0,rf,none,drift,0.75,3,walking,0.9076305220883534
+0,rf,none,drift,0.75,4,running,0.9307692307692308
+0,rf,none,drift,0.75,5,cycling,0.702054794520548
+0,rf,none,drift,0.75,6,nordic_walking,0.6843702579666161
+0,rf,none,drift,0.75,7,ascending_stairs,0.9151515151515152
+0,rf,none,drift,0.75,8,descending_stairs,0.8197879858657244
+0,rf,none,drift,0.75,9,vacuum_cleaning,0.8603351955307262
+0,rf,none,drift,0.75,10,ironing,0.012211668928086838
+0,rf,none,drift,0.75,11,rope_jumping,0.881578947368421
+0,rf,none,drift,1.5,0,lying,0.9638336347197106
+0,rf,none,drift,1.5,1,sitting,0.0
+0,rf,none,drift,1.5,2,standing,0.0
+0,rf,none,drift,1.5,3,walking,0.041499330655957165
+0,rf,none,drift,1.5,4,running,0.9307692307692308
+0,rf,none,drift,1.5,5,cycling,0.010273972602739725
+0,rf,none,drift,1.5,6,nordic_walking,0.20333839150227617
+0,rf,none,drift,1.5,7,ascending_stairs,0.9696969696969697
+0,rf,none,drift,1.5,8,descending_stairs,0.7137809187279152
+0,rf,none,drift,1.5,9,vacuum_cleaning,0.1154562383612663
+0,rf,none,drift,1.5,10,ironing,0.0
+0,rf,none,drift,1.5,11,rope_jumping,0.8728070175438597
+0,rf,none,spikes,"(0.002, 2.0)",0,lying,0.9421338155515371
+0,rf,none,spikes,"(0.002, 2.0)",1,sitting,0.8300536672629696
+0,rf,none,spikes,"(0.002, 2.0)",2,standing,0.7624113475177305
+0,rf,none,spikes,"(0.002, 2.0)",3,walking,0.9585006693440429
+0,rf,none,spikes,"(0.002, 2.0)",4,running,0.9307692307692308
+0,rf,none,spikes,"(0.002, 2.0)",5,cycling,0.934931506849315
+0,rf,none,spikes,"(0.002, 2.0)",6,nordic_walking,0.8558421851289834
+0,rf,none,spikes,"(0.002, 2.0)",7,ascending_stairs,0.9
+0,rf,none,spikes,"(0.002, 2.0)",8,descending_stairs,0.8763250883392226
+0,rf,none,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.9385474860335196
+0,rf,none,spikes,"(0.002, 2.0)",10,ironing,0.9199457259158752
+0,rf,none,spikes,"(0.002, 2.0)",11,rope_jumping,0.881578947368421
+0,rf,none,spikes,"(0.01, 3.0)",0,lying,0.9403254972875226
+0,rf,none,spikes,"(0.01, 3.0)",1,sitting,0.8443649373881932
+0,rf,none,spikes,"(0.01, 3.0)",2,standing,0.24822695035460993
+0,rf,none,spikes,"(0.01, 3.0)",3,walking,0.891566265060241
+0,rf,none,spikes,"(0.01, 3.0)",4,running,0.9307692307692308
+0,rf,none,spikes,"(0.01, 3.0)",5,cycling,0.9315068493150684
+0,rf,none,spikes,"(0.01, 3.0)",6,nordic_walking,0.9271623672230652
+0,rf,none,spikes,"(0.01, 3.0)",7,ascending_stairs,0.8878787878787879
+0,rf,none,spikes,"(0.01, 3.0)",8,descending_stairs,0.901060070671378
+0,rf,none,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.9366852886405959
+0,rf,none,spikes,"(0.01, 3.0)",10,ironing,0.7218453188602443
+0,rf,none,spikes,"(0.01, 3.0)",11,rope_jumping,0.881578947368421
+0,rf,none,spikes,"(0.03, 4.0)",0,lying,0.9349005424954792
+0,rf,none,spikes,"(0.03, 4.0)",1,sitting,0.7262969588550984
+0,rf,none,spikes,"(0.03, 4.0)",2,standing,0.0
+0,rf,none,spikes,"(0.03, 4.0)",3,walking,0.14190093708165996
+0,rf,none,spikes,"(0.03, 4.0)",4,running,0.9307692307692308
+0,rf,none,spikes,"(0.03, 4.0)",5,cycling,0.9366438356164384
+0,rf,none,spikes,"(0.03, 4.0)",6,nordic_walking,0.9575113808801214
+0,rf,none,spikes,"(0.03, 4.0)",7,ascending_stairs,0.5363636363636364
+0,rf,none,spikes,"(0.03, 4.0)",8,descending_stairs,0.7491166077738516
+0,rf,none,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.7895716945996276
+0,rf,none,spikes,"(0.03, 4.0)",10,ironing,0.05563093622795115
+0,rf,none,spikes,"(0.03, 4.0)",11,rope_jumping,0.9078947368421053
+0,rf,none,dropout,0.05,0,lying,0.9421338155515371
+0,rf,none,dropout,0.05,1,sitting,0.7441860465116279
+0,rf,none,dropout,0.05,2,standing,0.8067375886524822
+0,rf,none,dropout,0.05,3,walking,0.9558232931726908
+0,rf,none,dropout,0.05,4,running,0.9256410256410257
+0,rf,none,dropout,0.05,5,cycling,0.9315068493150684
+0,rf,none,dropout,0.05,6,nordic_walking,0.8239757207890743
+0,rf,none,dropout,0.05,7,ascending_stairs,0.9
+0,rf,none,dropout,0.05,8,descending_stairs,0.872791519434629
+0,rf,none,dropout,0.05,9,vacuum_cleaning,0.9348230912476723
+0,rf,none,dropout,0.05,10,ironing,0.9253731343283582
+0,rf,none,dropout,0.05,11,rope_jumping,0.881578947368421
+0,rf,none,dropout,0.15,0,lying,0.9421338155515371
+0,rf,none,dropout,0.15,1,sitting,0.7119856887298748
+0,rf,none,dropout,0.15,2,standing,0.7836879432624113
+0,rf,none,dropout,0.15,3,walking,0.9384203480589023
+0,rf,none,dropout,0.15,4,running,0.9230769230769231
+0,rf,none,dropout,0.15,5,cycling,0.9075342465753424
+0,rf,none,dropout,0.15,6,nordic_walking,0.7253414264036419
+0,rf,none,dropout,0.15,7,ascending_stairs,0.8848484848484849
+0,rf,none,dropout,0.15,8,descending_stairs,0.8586572438162544
+0,rf,none,dropout,0.15,9,vacuum_cleaning,0.9366852886405959
+0,rf,none,dropout,0.15,10,ironing,0.932157394843962
+0,rf,none,dropout,0.15,11,rope_jumping,0.8771929824561403
+0,rf,none,dropout,0.3,0,lying,0.9403254972875226
+0,rf,none,dropout,0.3,1,sitting,0.7871198568872988
+0,rf,none,dropout,0.3,2,standing,0.7287234042553191
+0,rf,none,dropout,0.3,3,walking,0.8273092369477911
+0,rf,none,dropout,0.3,4,running,0.9102564102564102
+0,rf,none,dropout,0.3,5,cycling,0.8886986301369864
+0,rf,none,dropout,0.3,6,nordic_walking,0.5386949924127465
+0,rf,none,dropout,0.3,7,ascending_stairs,0.8848484848484849
+0,rf,none,dropout,0.3,8,descending_stairs,0.8409893992932862
+0,rf,none,dropout,0.3,9,vacuum_cleaning,0.9031657355679702
+0,rf,none,dropout,0.3,10,ironing,0.9592944369063772
+0,rf,none,dropout,0.3,11,rope_jumping,0.8333333333333334
+0,cnn,none,clean,0,0,lying,0.9403254972875226
+0,cnn,none,clean,0,1,sitting,0.27191413237924866
+0,cnn,none,clean,0,2,standing,0.5726950354609929
+0,cnn,none,clean,0,3,walking,0.36412315930388217
+0,cnn,none,clean,0,4,running,0.6230769230769231
+0,cnn,none,clean,0,5,cycling,0.6917808219178082
+0,cnn,none,clean,0,6,nordic_walking,0.3292867981790592
+0,cnn,none,clean,0,7,ascending_stairs,0.8575757575757575
+0,cnn,none,clean,0,8,descending_stairs,0.6607773851590106
+0,cnn,none,clean,0,9,vacuum_cleaning,0.7094972067039106
+0,cnn,none,clean,0,10,ironing,0.666214382632293
+0,cnn,none,clean,0,11,rope_jumping,0.7324561403508771
+0,cnn,none,awgn,15.0,0,lying,0.9403254972875226
+0,cnn,none,awgn,15.0,1,sitting,0.2629695885509839
+0,cnn,none,awgn,15.0,2,standing,0.601063829787234
+0,cnn,none,awgn,15.0,3,walking,0.31459170013386883
+0,cnn,none,awgn,15.0,4,running,0.6230769230769231
+0,cnn,none,awgn,15.0,5,cycling,0.726027397260274
+0,cnn,none,awgn,15.0,6,nordic_walking,0.330804248861912
+0,cnn,none,awgn,15.0,7,ascending_stairs,0.8575757575757575
+0,cnn,none,awgn,15.0,8,descending_stairs,0.6643109540636042
+0,cnn,none,awgn,15.0,9,vacuum_cleaning,0.6908752327746741
+0,cnn,none,awgn,15.0,10,ironing,0.6268656716417911
+0,cnn,none,awgn,15.0,11,rope_jumping,0.7368421052631579
+0,cnn,none,awgn,5.0,0,lying,0.9385171790235082
+0,cnn,none,awgn,5.0,1,sitting,0.23076923076923078
+0,cnn,none,awgn,5.0,2,standing,0.2375886524822695
+0,cnn,none,awgn,5.0,3,walking,0.09370816599732262
+0,cnn,none,awgn,5.0,4,running,0.617948717948718
+0,cnn,none,awgn,5.0,5,cycling,0.8304794520547946
+0,cnn,none,awgn,5.0,6,nordic_walking,0.3550834597875569
+0,cnn,none,awgn,5.0,7,ascending_stairs,0.8757575757575757
+0,cnn,none,awgn,5.0,8,descending_stairs,0.657243816254417
+0,cnn,none,awgn,5.0,9,vacuum_cleaning,0.5661080074487895
+0,cnn,none,awgn,5.0,10,ironing,0.4355495251017639
+0,cnn,none,awgn,5.0,11,rope_jumping,0.7324561403508771
+0,cnn,none,awgn,0.0,0,lying,0.9330922242314648
+0,cnn,none,awgn,0.0,1,sitting,0.0
+0,cnn,none,awgn,0.0,2,standing,0.0
+0,cnn,none,awgn,0.0,3,walking,0.013386880856760375
+0,cnn,none,awgn,0.0,4,running,0.6076923076923076
+0,cnn,none,awgn,0.0,5,cycling,0.8835616438356164
+0,cnn,none,awgn,0.0,6,nordic_walking,0.36722306525037934
+0,cnn,none,awgn,0.0,7,ascending_stairs,0.9181818181818182
+0,cnn,none,awgn,0.0,8,descending_stairs,0.6501766784452296
+0,cnn,none,awgn,0.0,9,vacuum_cleaning,0.34450651769087526
+0,cnn,none,awgn,0.0,10,ironing,0.021709633649932156
+0,cnn,none,awgn,0.0,11,rope_jumping,0.7719298245614035
+0,cnn,none,drift,0.25,0,lying,0.9403254972875226
+0,cnn,none,drift,0.25,1,sitting,0.26118067978533094
+0,cnn,none,drift,0.25,2,standing,0.5691489361702128
+0,cnn,none,drift,0.25,3,walking,0.3427041499330656
+0,cnn,none,drift,0.25,4,running,0.617948717948718
+0,cnn,none,drift,0.25,5,cycling,0.6404109589041096
+0,cnn,none,drift,0.25,6,nordic_walking,0.3353566009104704
+0,cnn,none,drift,0.25,7,ascending_stairs,0.8454545454545455
+0,cnn,none,drift,0.25,8,descending_stairs,0.6289752650176679
+0,cnn,none,drift,0.25,9,vacuum_cleaning,0.707635009310987
+0,cnn,none,drift,0.25,10,ironing,0.6512890094979648
+0,cnn,none,drift,0.25,11,rope_jumping,0.7280701754385965
+0,cnn,none,drift,0.75,0,lying,0.9385171790235082
+0,cnn,none,drift,0.75,1,sitting,0.22003577817531306
+0,cnn,none,drift,0.75,2,standing,0.18617021276595744
+0,cnn,none,drift,0.75,3,walking,0.2570281124497992
+0,cnn,none,drift,0.75,4,running,0.5871794871794872
+0,cnn,none,drift,0.75,5,cycling,0.5958904109589042
+0,cnn,none,drift,0.75,6,nordic_walking,0.3110773899848255
+0,cnn,none,drift,0.75,7,ascending_stairs,0.796969696969697
+0,cnn,none,drift,0.75,8,descending_stairs,0.6254416961130742
+0,cnn,none,drift,0.75,9,vacuum_cleaning,0.6424581005586593
+0,cnn,none,drift,0.75,10,ironing,0.519674355495251
+0,cnn,none,drift,0.75,11,rope_jumping,0.7192982456140351
+0,cnn,none,drift,1.5,0,lying,0.9276672694394213
+0,cnn,none,drift,1.5,1,sitting,0.03398926654740608
+0,cnn,none,drift,1.5,2,standing,0.0070921985815602835
+0,cnn,none,drift,1.5,3,walking,0.1566265060240964
+0,cnn,none,drift,1.5,4,running,0.47692307692307695
+0,cnn,none,drift,1.5,5,cycling,0.3784246575342466
+0,cnn,none,drift,1.5,6,nordic_walking,0.25948406676783003
+0,cnn,none,drift,1.5,7,ascending_stairs,0.696969696969697
+0,cnn,none,drift,1.5,8,descending_stairs,0.49823321554770317
+0,cnn,none,drift,1.5,9,vacuum_cleaning,0.3258845437616387
+0,cnn,none,drift,1.5,10,ironing,0.12890094979647218
+0,cnn,none,drift,1.5,11,rope_jumping,0.7324561403508771
+0,cnn,none,spikes,"(0.002, 2.0)",0,lying,0.9403254972875226
+0,cnn,none,spikes,"(0.002, 2.0)",1,sitting,0.26833631484794274
+0,cnn,none,spikes,"(0.002, 2.0)",2,standing,0.5762411347517731
+0,cnn,none,spikes,"(0.002, 2.0)",3,walking,0.3507362784471218
+0,cnn,none,spikes,"(0.002, 2.0)",4,running,0.6230769230769231
+0,cnn,none,spikes,"(0.002, 2.0)",5,cycling,0.6934931506849316
+0,cnn,none,spikes,"(0.002, 2.0)",6,nordic_walking,0.3292867981790592
+0,cnn,none,spikes,"(0.002, 2.0)",7,ascending_stairs,0.8575757575757575
+0,cnn,none,spikes,"(0.002, 2.0)",8,descending_stairs,0.657243816254417
+0,cnn,none,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.7094972067039106
+0,cnn,none,spikes,"(0.002, 2.0)",10,ironing,0.6567164179104478
+0,cnn,none,spikes,"(0.002, 2.0)",11,rope_jumping,0.7324561403508771
+0,cnn,none,spikes,"(0.01, 3.0)",0,lying,0.9403254972875226
+0,cnn,none,spikes,"(0.01, 3.0)",1,sitting,0.26118067978533094
+0,cnn,none,spikes,"(0.01, 3.0)",2,standing,0.5283687943262412
+0,cnn,none,spikes,"(0.01, 3.0)",3,walking,0.2543507362784471
+0,cnn,none,spikes,"(0.01, 3.0)",4,running,0.617948717948718
+0,cnn,none,spikes,"(0.01, 3.0)",5,cycling,0.7568493150684932
+0,cnn,none,spikes,"(0.01, 3.0)",6,nordic_walking,0.33839150227617604
+0,cnn,none,spikes,"(0.01, 3.0)",7,ascending_stairs,0.8727272727272727
+0,cnn,none,spikes,"(0.01, 3.0)",8,descending_stairs,0.657243816254417
+0,cnn,none,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.6778398510242085
+0,cnn,none,spikes,"(0.01, 3.0)",10,ironing,0.5983717774762551
+0,cnn,none,spikes,"(0.01, 3.0)",11,rope_jumping,0.7280701754385965
+0,cnn,none,spikes,"(0.03, 4.0)",0,lying,0.9385171790235082
+0,cnn,none,spikes,"(0.03, 4.0)",1,sitting,0.2146690518783542
+0,cnn,none,spikes,"(0.03, 4.0)",2,standing,0.16134751773049646
+0,cnn,none,spikes,"(0.03, 4.0)",3,walking,0.0642570281124498
+0,cnn,none,spikes,"(0.03, 4.0)",4,running,0.617948717948718
+0,cnn,none,spikes,"(0.03, 4.0)",5,cycling,0.8287671232876712
+0,cnn,none,spikes,"(0.03, 4.0)",6,nordic_walking,0.3626707132018209
+0,cnn,none,spikes,"(0.03, 4.0)",7,ascending_stairs,0.8909090909090909
+0,cnn,none,spikes,"(0.03, 4.0)",8,descending_stairs,0.6678445229681979
+0,cnn,none,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.5437616387337058
+0,cnn,none,spikes,"(0.03, 4.0)",10,ironing,0.3514246947082768
+0,cnn,none,spikes,"(0.03, 4.0)",11,rope_jumping,0.7587719298245614
+0,cnn,none,dropout,0.05,0,lying,0.9403254972875226
+0,cnn,none,dropout,0.05,1,sitting,0.26654740608228983
+0,cnn,none,dropout,0.05,2,standing,0.6453900709219859
+0,cnn,none,dropout,0.05,3,walking,0.30522088353413657
+0,cnn,none,dropout,0.05,4,running,0.6
+0,cnn,none,dropout,0.05,5,cycling,0.678082191780822
+0,cnn,none,dropout,0.05,6,nordic_walking,0.3292867981790592
+0,cnn,none,dropout,0.05,7,ascending_stairs,0.8484848484848485
+0,cnn,none,dropout,0.05,8,descending_stairs,0.6360424028268551
+0,cnn,none,dropout,0.05,9,vacuum_cleaning,0.7094972067039106
+0,cnn,none,dropout,0.05,10,ironing,0.6743554952510177
+0,cnn,none,dropout,0.05,11,rope_jumping,0.7236842105263158
+0,cnn,none,dropout,0.15,0,lying,0.9403254972875226
+0,cnn,none,dropout,0.15,1,sitting,0.259391771019678
+0,cnn,none,dropout,0.15,2,standing,0.7872340425531915
+0,cnn,none,dropout,0.15,3,walking,0.2074966532797858
+0,cnn,none,dropout,0.15,4,running,0.4846153846153846
+0,cnn,none,dropout,0.15,5,cycling,0.6472602739726028
+0,cnn,none,dropout,0.15,6,nordic_walking,0.3338391502276176
+0,cnn,none,dropout,0.15,7,ascending_stairs,0.7848484848484848
+0,cnn,none,dropout,0.15,8,descending_stairs,0.6254416961130742
+0,cnn,none,dropout,0.15,9,vacuum_cleaning,0.7150837988826816
+0,cnn,none,dropout,0.15,10,ironing,0.7042062415196744
+0,cnn,none,dropout,0.15,11,rope_jumping,0.7105263157894737
+0,cnn,none,dropout,0.3,0,lying,0.9367088607594937
+0,cnn,none,dropout,0.3,1,sitting,0.3112701252236136
+0,cnn,none,dropout,0.3,2,standing,0.8882978723404256
+0,cnn,none,dropout,0.3,3,walking,0.1111111111111111
+0,cnn,none,dropout,0.3,4,running,0.3
+0,cnn,none,dropout,0.3,5,cycling,0.5856164383561644
+0,cnn,none,dropout,0.3,6,nordic_walking,0.34597875569044007
+0,cnn,none,dropout,0.3,7,ascending_stairs,0.6121212121212121
+0,cnn,none,dropout,0.3,8,descending_stairs,0.6219081272084805
+0,cnn,none,dropout,0.3,9,vacuum_cleaning,0.6815642458100558
+0,cnn,none,dropout,0.3,10,ironing,0.7503392130257802
+0,cnn,none,dropout,0.3,11,rope_jumping,0.6842105263157895
+0,cnn_lstm,none,clean,0,0,lying,0.9385171790235082
+0,cnn_lstm,none,clean,0,1,sitting,0.23792486583184258
+0,cnn_lstm,none,clean,0,2,standing,0.6648936170212766
+0,cnn_lstm,none,clean,0,3,walking,0.44176706827309237
+0,cnn_lstm,none,clean,0,4,running,0.5923076923076923
+0,cnn_lstm,none,clean,0,5,cycling,0.4691780821917808
+0,cnn_lstm,none,clean,0,6,nordic_walking,0.4537177541729894
+0,cnn_lstm,none,clean,0,7,ascending_stairs,0.6303030303030303
+0,cnn_lstm,none,clean,0,8,descending_stairs,0.7067137809187279
+0,cnn_lstm,none,clean,0,9,vacuum_cleaning,0.8100558659217877
+0,cnn_lstm,none,clean,0,10,ironing,0.746268656716418
+0,cnn_lstm,none,clean,0,11,rope_jumping,0.8070175438596491
+0,cnn_lstm,none,awgn,15.0,0,lying,0.9385171790235082
+0,cnn_lstm,none,awgn,15.0,1,sitting,0.22719141323792486
+0,cnn_lstm,none,awgn,15.0,2,standing,0.6223404255319149
+0,cnn_lstm,none,awgn,15.0,3,walking,0.41231593038821956
+0,cnn_lstm,none,awgn,15.0,4,running,0.6
+0,cnn_lstm,none,awgn,15.0,5,cycling,0.5034246575342466
+0,cnn_lstm,none,awgn,15.0,6,nordic_walking,0.47496206373292865
+0,cnn_lstm,none,awgn,15.0,7,ascending_stairs,0.6515151515151515
+0,cnn_lstm,none,awgn,15.0,8,descending_stairs,0.7031802120141343
+0,cnn_lstm,none,awgn,15.0,9,vacuum_cleaning,0.819366852886406
+0,cnn_lstm,none,awgn,15.0,10,ironing,0.6648575305291723
+0,cnn_lstm,none,awgn,15.0,11,rope_jumping,0.8070175438596491
+0,cnn_lstm,none,awgn,5.0,0,lying,0.9330922242314648
+0,cnn_lstm,none,awgn,5.0,1,sitting,0.0017889087656529517
+0,cnn_lstm,none,awgn,5.0,2,standing,0.0035460992907801418
+0,cnn_lstm,none,awgn,5.0,3,walking,0.09906291834002677
+0,cnn_lstm,none,awgn,5.0,4,running,0.6128205128205129
+0,cnn_lstm,none,awgn,5.0,5,cycling,0.7106164383561644
+0,cnn_lstm,none,awgn,5.0,6,nordic_walking,0.48103186646433993
+0,cnn_lstm,none,awgn,5.0,7,ascending_stairs,0.6818181818181818
+0,cnn_lstm,none,awgn,5.0,8,descending_stairs,0.6289752650176679
+0,cnn_lstm,none,awgn,5.0,9,vacuum_cleaning,0.6852886405959032
+0,cnn_lstm,none,awgn,5.0,10,ironing,0.04206241519674356
+0,cnn_lstm,none,awgn,5.0,11,rope_jumping,0.8245614035087719
+0,cnn_lstm,none,awgn,0.0,0,lying,0.8661844484629295
+0,cnn_lstm,none,awgn,0.0,1,sitting,0.0
+0,cnn_lstm,none,awgn,0.0,2,standing,0.0
+0,cnn_lstm,none,awgn,0.0,3,walking,0.0013386880856760374
+0,cnn_lstm,none,awgn,0.0,4,running,0.6230769230769231
+0,cnn_lstm,none,awgn,0.0,5,cycling,0.6438356164383562
+0,cnn_lstm,none,awgn,0.0,6,nordic_walking,0.1411229135053111
+0,cnn_lstm,none,awgn,0.0,7,ascending_stairs,0.36363636363636365
+0,cnn_lstm,none,awgn,0.0,8,descending_stairs,0.38515901060070673
+0,cnn_lstm,none,awgn,0.0,9,vacuum_cleaning,0.2718808193668529
+0,cnn_lstm,none,awgn,0.0,10,ironing,0.0
+0,cnn_lstm,none,awgn,0.0,11,rope_jumping,0.9210526315789473
+0,cnn_lstm,none,drift,0.25,0,lying,0.9385171790235082
+0,cnn_lstm,none,drift,0.25,1,sitting,0.2504472271914132
+0,cnn_lstm,none,drift,0.25,2,standing,0.6099290780141844
+0,cnn_lstm,none,drift,0.25,3,walking,0.4149933065595716
+0,cnn_lstm,none,drift,0.25,4,running,0.5897435897435898
+0,cnn_lstm,none,drift,0.25,5,cycling,0.4520547945205479
+0,cnn_lstm,none,drift,0.25,6,nordic_walking,0.456752655538695
+0,cnn_lstm,none,drift,0.25,7,ascending_stairs,0.6333333333333333
+0,cnn_lstm,none,drift,0.25,8,descending_stairs,0.7243816254416962
+0,cnn_lstm,none,drift,0.25,9,vacuum_cleaning,0.8156424581005587
+0,cnn_lstm,none,drift,0.25,10,ironing,0.7191316146540027
+0,cnn_lstm,none,drift,0.25,11,rope_jumping,0.8114035087719298
+0,cnn_lstm,none,drift,0.75,0,lying,0.9276672694394213
+0,cnn_lstm,none,drift,0.75,1,sitting,0.21645796064400716
+0,cnn_lstm,none,drift,0.75,2,standing,0.15780141843971632
+0,cnn_lstm,none,drift,0.75,3,walking,0.34404283801874164
+0,cnn_lstm,none,drift,0.75,4,running,0.5512820512820513
+0,cnn_lstm,none,drift,0.75,5,cycling,0.3493150684931507
+0,cnn_lstm,none,drift,0.75,6,nordic_walking,0.3899848254931715
+0,cnn_lstm,none,drift,0.75,7,ascending_stairs,0.5818181818181818
+0,cnn_lstm,none,drift,0.75,8,descending_stairs,0.6678445229681979
+0,cnn_lstm,none,drift,0.75,9,vacuum_cleaning,0.8230912476722533
+0,cnn_lstm,none,drift,0.75,10,ironing,0.5033921302578019
+0,cnn_lstm,none,drift,0.75,11,rope_jumping,0.8026315789473685
+0,cnn_lstm,none,drift,1.5,0,lying,0.7486437613019892
+0,cnn_lstm,none,drift,1.5,1,sitting,0.03935599284436494
+0,cnn_lstm,none,drift,1.5,2,standing,0.008865248226950355
+0,cnn_lstm,none,drift,1.5,3,walking,0.18607764390896922
+0,cnn_lstm,none,drift,1.5,4,running,0.4025641025641026
+0,cnn_lstm,none,drift,1.5,5,cycling,0.136986301369863
+0,cnn_lstm,none,drift,1.5,6,nordic_walking,0.22610015174506828
+0,cnn_lstm,none,drift,1.5,7,ascending_stairs,0.4090909090909091
+0,cnn_lstm,none,drift,1.5,8,descending_stairs,0.5371024734982333
+0,cnn_lstm,none,drift,1.5,9,vacuum_cleaning,0.659217877094972
+0,cnn_lstm,none,drift,1.5,10,ironing,0.09090909090909091
+0,cnn_lstm,none,drift,1.5,11,rope_jumping,0.7719298245614035
+0,cnn_lstm,none,spikes,"(0.002, 2.0)",0,lying,0.9385171790235082
+0,cnn_lstm,none,spikes,"(0.002, 2.0)",1,sitting,0.23613595706618962
+0,cnn_lstm,none,spikes,"(0.002, 2.0)",2,standing,0.6560283687943262
+0,cnn_lstm,none,spikes,"(0.002, 2.0)",3,walking,0.4364123159303882
+0,cnn_lstm,none,spikes,"(0.002, 2.0)",4,running,0.5923076923076923
+0,cnn_lstm,none,spikes,"(0.002, 2.0)",5,cycling,0.4794520547945205
+0,cnn_lstm,none,spikes,"(0.002, 2.0)",6,nordic_walking,0.4613050075872534
+0,cnn_lstm,none,spikes,"(0.002, 2.0)",7,ascending_stairs,0.6363636363636364
+0,cnn_lstm,none,spikes,"(0.002, 2.0)",8,descending_stairs,0.7067137809187279
+0,cnn_lstm,none,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.813780260707635
+0,cnn_lstm,none,spikes,"(0.002, 2.0)",10,ironing,0.7327001356852103
+0,cnn_lstm,none,spikes,"(0.002, 2.0)",11,rope_jumping,0.8070175438596491
+0,cnn_lstm,none,spikes,"(0.01, 3.0)",0,lying,0.9385171790235082
+0,cnn_lstm,none,spikes,"(0.01, 3.0)",1,sitting,0.22182468694096602
+0,cnn_lstm,none,spikes,"(0.01, 3.0)",2,standing,0.5443262411347518
+0,cnn_lstm,none,spikes,"(0.01, 3.0)",3,walking,0.37751004016064255
+0,cnn_lstm,none,spikes,"(0.01, 3.0)",4,running,0.5948717948717949
+0,cnn_lstm,none,spikes,"(0.01, 3.0)",5,cycling,0.5291095890410958
+0,cnn_lstm,none,spikes,"(0.01, 3.0)",6,nordic_walking,0.48103186646433993
+0,cnn_lstm,none,spikes,"(0.01, 3.0)",7,ascending_stairs,0.6515151515151515
+0,cnn_lstm,none,spikes,"(0.01, 3.0)",8,descending_stairs,0.6996466431095406
+0,cnn_lstm,none,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.7951582867783985
+0,cnn_lstm,none,spikes,"(0.01, 3.0)",10,ironing,0.582089552238806
+0,cnn_lstm,none,spikes,"(0.01, 3.0)",11,rope_jumping,0.8070175438596491
+0,cnn_lstm,none,spikes,"(0.03, 4.0)",0,lying,0.9330922242314648
+0,cnn_lstm,none,spikes,"(0.03, 4.0)",1,sitting,0.0035778175313059034
+0,cnn_lstm,none,spikes,"(0.03, 4.0)",2,standing,0.0035460992907801418
+0,cnn_lstm,none,spikes,"(0.03, 4.0)",3,walking,0.06157965194109773
+0,cnn_lstm,none,spikes,"(0.03, 4.0)",4,running,0.617948717948718
+0,cnn_lstm,none,spikes,"(0.03, 4.0)",5,cycling,0.7243150684931506
+0,cnn_lstm,none,spikes,"(0.03, 4.0)",6,nordic_walking,0.4279210925644917
+0,cnn_lstm,none,spikes,"(0.03, 4.0)",7,ascending_stairs,0.6272727272727273
+0,cnn_lstm,none,spikes,"(0.03, 4.0)",8,descending_stairs,0.5901060070671378
+0,cnn_lstm,none,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.6201117318435754
+0,cnn_lstm,none,spikes,"(0.03, 4.0)",10,ironing,0.025780189959294438
+0,cnn_lstm,none,spikes,"(0.03, 4.0)",11,rope_jumping,0.8464912280701754
+0,cnn_lstm,none,dropout,0.05,0,lying,0.9367088607594937
+0,cnn_lstm,none,dropout,0.05,1,sitting,0.24150268336314848
+0,cnn_lstm,none,dropout,0.05,2,standing,0.6684397163120568
+0,cnn_lstm,none,dropout,0.05,3,walking,0.42168674698795183
+0,cnn_lstm,none,dropout,0.05,4,running,0.5871794871794872
+0,cnn_lstm,none,dropout,0.05,5,cycling,0.4708904109589041
+0,cnn_lstm,none,dropout,0.05,6,nordic_walking,0.44309559939301973
+0,cnn_lstm,none,dropout,0.05,7,ascending_stairs,0.6272727272727273
+0,cnn_lstm,none,dropout,0.05,8,descending_stairs,0.7243816254416962
+0,cnn_lstm,none,dropout,0.05,9,vacuum_cleaning,0.813780260707635
+0,cnn_lstm,none,dropout,0.05,10,ironing,0.746268656716418
+0,cnn_lstm,none,dropout,0.05,11,rope_jumping,0.8070175438596491
+0,cnn_lstm,none,dropout,0.15,0,lying,0.9349005424954792
+0,cnn_lstm,none,dropout,0.15,1,sitting,0.2558139534883721
+0,cnn_lstm,none,dropout,0.15,2,standing,0.7092198581560284
+0,cnn_lstm,none,dropout,0.15,3,walking,0.3614457831325301
+0,cnn_lstm,none,dropout,0.15,4,running,0.5205128205128206
+0,cnn_lstm,none,dropout,0.15,5,cycling,0.4811643835616438
+0,cnn_lstm,none,dropout,0.15,6,nordic_walking,0.417298937784522
+0,cnn_lstm,none,dropout,0.15,7,ascending_stairs,0.6090909090909091
+0,cnn_lstm,none,dropout,0.15,8,descending_stairs,0.7243816254416962
+0,cnn_lstm,none,dropout,0.15,9,vacuum_cleaning,0.8044692737430168
+0,cnn_lstm,none,dropout,0.15,10,ironing,0.7720488466757124
+0,cnn_lstm,none,dropout,0.15,11,rope_jumping,0.793859649122807
+0,cnn_lstm,none,dropout,0.3,0,lying,0.9276672694394213
+0,cnn_lstm,none,dropout,0.3,1,sitting,0.2737030411449016
+0,cnn_lstm,none,dropout,0.3,2,standing,0.7535460992907801
+0,cnn_lstm,none,dropout,0.3,3,walking,0.26506024096385544
+0,cnn_lstm,none,dropout,0.3,4,running,0.4
+0,cnn_lstm,none,dropout,0.3,5,cycling,0.4554794520547945
+0,cnn_lstm,none,dropout,0.3,6,nordic_walking,0.37025796661608495
+0,cnn_lstm,none,dropout,0.3,7,ascending_stairs,0.5333333333333333
+0,cnn_lstm,none,dropout,0.3,8,descending_stairs,0.7173144876325088
+0,cnn_lstm,none,dropout,0.3,9,vacuum_cleaning,0.776536312849162
+0,cnn_lstm,none,dropout,0.3,10,ironing,0.7964721845318861
+0,cnn_lstm,none,dropout,0.3,11,rope_jumping,0.7763157894736842
+0,rf,butterworth,clean,0,0,lying,0.9403254972875226
+0,rf,butterworth,clean,0,1,sitting,0.8085867620751341
+0,rf,butterworth,clean,0,2,standing,0.8191489361702128
+0,rf,butterworth,clean,0,3,walking,0.9611780455153949
+0,rf,butterworth,clean,0,4,running,0.9282051282051282
+0,rf,butterworth,clean,0,5,cycling,0.9212328767123288
+0,rf,butterworth,clean,0,6,nordic_walking,0.6858877086494689
+0,rf,butterworth,clean,0,7,ascending_stairs,0.896969696969697
+0,rf,butterworth,clean,0,8,descending_stairs,0.8621908127208481
+0,rf,butterworth,clean,0,9,vacuum_cleaning,0.9292364990689013
+0,rf,butterworth,clean,0,10,ironing,0.9240162822252375
+0,rf,butterworth,clean,0,11,rope_jumping,0.8552631578947368
+0,rf,butterworth,awgn,15.0,0,lying,0.9403254972875226
+0,rf,butterworth,awgn,15.0,1,sitting,0.7477638640429338
+0,rf,butterworth,awgn,15.0,2,standing,0.5
+0,rf,butterworth,awgn,15.0,3,walking,0.9611780455153949
+0,rf,butterworth,awgn,15.0,4,running,0.9307692307692308
+0,rf,butterworth,awgn,15.0,5,cycling,0.9366438356164384
+0,rf,butterworth,awgn,15.0,6,nordic_walking,0.7147192716236722
+0,rf,butterworth,awgn,15.0,7,ascending_stairs,0.896969696969697
+0,rf,butterworth,awgn,15.0,8,descending_stairs,0.8657243816254417
+0,rf,butterworth,awgn,15.0,9,vacuum_cleaning,0.9441340782122905
+0,rf,butterworth,awgn,15.0,10,ironing,0.8141112618724559
+0,rf,butterworth,awgn,15.0,11,rope_jumping,0.8596491228070176
+0,rf,butterworth,awgn,5.0,0,lying,0.9403254972875226
+0,rf,butterworth,awgn,5.0,1,sitting,0.01073345259391771
+0,rf,butterworth,awgn,5.0,2,standing,0.0
+0,rf,butterworth,awgn,5.0,3,walking,0.9518072289156626
+0,rf,butterworth,awgn,5.0,4,running,0.9333333333333333
+0,rf,butterworth,awgn,5.0,5,cycling,0.958904109589041
+0,rf,butterworth,awgn,5.0,6,nordic_walking,0.8467374810318664
+0,rf,butterworth,awgn,5.0,7,ascending_stairs,0.906060606060606
+0,rf,butterworth,awgn,5.0,8,descending_stairs,0.8692579505300353
+0,rf,butterworth,awgn,5.0,9,vacuum_cleaning,0.8789571694599627
+0,rf,butterworth,awgn,5.0,10,ironing,0.004070556309362279
+0,rf,butterworth,awgn,5.0,11,rope_jumping,0.8728070175438597
+0,rf,butterworth,awgn,0.0,0,lying,0.9367088607594937
+0,rf,butterworth,awgn,0.0,1,sitting,0.0
+0,rf,butterworth,awgn,0.0,2,standing,0.0
+0,rf,butterworth,awgn,0.0,3,walking,0.48326639892904955
+0,rf,butterworth,awgn,0.0,4,running,0.9333333333333333
+0,rf,butterworth,awgn,0.0,5,cycling,0.8955479452054794
+0,rf,butterworth,awgn,0.0,6,nordic_walking,0.7693474962063733
+0,rf,butterworth,awgn,0.0,7,ascending_stairs,0.9090909090909091
+0,rf,butterworth,awgn,0.0,8,descending_stairs,0.8480565371024735
+0,rf,butterworth,awgn,0.0,9,vacuum_cleaning,0.38361266294227186
+0,rf,butterworth,awgn,0.0,10,ironing,0.0
+0,rf,butterworth,awgn,0.0,11,rope_jumping,0.8991228070175439
+0,rf,butterworth,drift,0.25,0,lying,0.9403254972875226
+0,rf,butterworth,drift,0.25,1,sitting,0.5044722719141324
+0,rf,butterworth,drift,0.25,2,standing,0.21099290780141844
+0,rf,butterworth,drift,0.25,3,walking,0.9571619812583668
+0,rf,butterworth,drift,0.25,4,running,0.9307692307692308
+0,rf,butterworth,drift,0.25,5,cycling,0.9075342465753424
+0,rf,butterworth,drift,0.25,6,nordic_walking,0.7056145675265554
+0,rf,butterworth,drift,0.25,7,ascending_stairs,0.896969696969697
+0,rf,butterworth,drift,0.25,8,descending_stairs,0.8409893992932862
+0,rf,butterworth,drift,0.25,9,vacuum_cleaning,0.9608938547486033
+0,rf,butterworth,drift,0.25,10,ironing,0.7354138398914518
+0,rf,butterworth,drift,0.25,11,rope_jumping,0.868421052631579
+0,rf,butterworth,drift,0.75,0,lying,0.9638336347197106
+0,rf,butterworth,drift,0.75,1,sitting,0.005366726296958855
+0,rf,butterworth,drift,0.75,2,standing,0.0
+0,rf,butterworth,drift,0.75,3,walking,0.7831325301204819
+0,rf,butterworth,drift,0.75,4,running,0.9282051282051282
+0,rf,butterworth,drift,0.75,5,cycling,0.4400684931506849
+0,rf,butterworth,drift,0.75,6,nordic_walking,0.5614567526555387
+0,rf,butterworth,drift,0.75,7,ascending_stairs,0.9303030303030303
+0,rf,butterworth,drift,0.75,8,descending_stairs,0.7597173144876325
+0,rf,butterworth,drift,0.75,9,vacuum_cleaning,0.8566108007448789
+0,rf,butterworth,drift,0.75,10,ironing,0.004070556309362279
+0,rf,butterworth,drift,0.75,11,rope_jumping,0.8508771929824561
+0,rf,butterworth,drift,1.5,0,lying,0.9656419529837251
+0,rf,butterworth,drift,1.5,1,sitting,0.0
+0,rf,butterworth,drift,1.5,2,standing,0.0
+0,rf,butterworth,drift,1.5,3,walking,0.01740294511378849
+0,rf,butterworth,drift,1.5,4,running,0.9282051282051282
+0,rf,butterworth,drift,1.5,5,cycling,0.0
+0,rf,butterworth,drift,1.5,6,nordic_walking,0.0834597875569044
+0,rf,butterworth,drift,1.5,7,ascending_stairs,0.9818181818181818
+0,rf,butterworth,drift,1.5,8,descending_stairs,0.5159010600706714
+0,rf,butterworth,drift,1.5,9,vacuum_cleaning,0.0856610800744879
+0,rf,butterworth,drift,1.5,10,ironing,0.0
+0,rf,butterworth,drift,1.5,11,rope_jumping,0.8771929824561403
+0,rf,butterworth,spikes,"(0.002, 2.0)",0,lying,0.9403254972875226
+0,rf,butterworth,spikes,"(0.002, 2.0)",1,sitting,0.817531305903399
+0,rf,butterworth,spikes,"(0.002, 2.0)",2,standing,0.7801418439716312
+0,rf,butterworth,spikes,"(0.002, 2.0)",3,walking,0.9611780455153949
+0,rf,butterworth,spikes,"(0.002, 2.0)",4,running,0.9282051282051282
+0,rf,butterworth,spikes,"(0.002, 2.0)",5,cycling,0.9246575342465754
+0,rf,butterworth,spikes,"(0.002, 2.0)",6,nordic_walking,0.6889226100151745
+0,rf,butterworth,spikes,"(0.002, 2.0)",7,ascending_stairs,0.9
+0,rf,butterworth,spikes,"(0.002, 2.0)",8,descending_stairs,0.8692579505300353
+0,rf,butterworth,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.9292364990689013
+0,rf,butterworth,spikes,"(0.002, 2.0)",10,ironing,0.921302578018996
+0,rf,butterworth,spikes,"(0.002, 2.0)",11,rope_jumping,0.8596491228070176
+0,rf,butterworth,spikes,"(0.01, 3.0)",0,lying,0.9403254972875226
+0,rf,butterworth,spikes,"(0.01, 3.0)",1,sitting,0.8300536672629696
+0,rf,butterworth,spikes,"(0.01, 3.0)",2,standing,0.475177304964539
+0,rf,butterworth,spikes,"(0.01, 3.0)",3,walking,0.9611780455153949
+0,rf,butterworth,spikes,"(0.01, 3.0)",4,running,0.9256410256410257
+0,rf,butterworth,spikes,"(0.01, 3.0)",5,cycling,0.9246575342465754
+0,rf,butterworth,spikes,"(0.01, 3.0)",6,nordic_walking,0.7450682852807283
+0,rf,butterworth,spikes,"(0.01, 3.0)",7,ascending_stairs,0.9030303030303031
+0,rf,butterworth,spikes,"(0.01, 3.0)",8,descending_stairs,0.8586572438162544
+0,rf,butterworth,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.9385474860335196
+0,rf,butterworth,spikes,"(0.01, 3.0)",10,ironing,0.8236092265943012
+0,rf,butterworth,spikes,"(0.01, 3.0)",11,rope_jumping,0.8640350877192983
+0,rf,butterworth,spikes,"(0.03, 4.0)",0,lying,0.9421338155515371
+0,rf,butterworth,spikes,"(0.03, 4.0)",1,sitting,0.7549194991055456
+0,rf,butterworth,spikes,"(0.03, 4.0)",2,standing,0.02127659574468085
+0,rf,butterworth,spikes,"(0.03, 4.0)",3,walking,0.9129852744310576
+0,rf,butterworth,spikes,"(0.03, 4.0)",4,running,0.9307692307692308
+0,rf,butterworth,spikes,"(0.03, 4.0)",5,cycling,0.9263698630136986
+0,rf,butterworth,spikes,"(0.03, 4.0)",6,nordic_walking,0.8361153262518968
+0,rf,butterworth,spikes,"(0.03, 4.0)",7,ascending_stairs,0.9030303030303031
+0,rf,butterworth,spikes,"(0.03, 4.0)",8,descending_stairs,0.8692579505300353
+0,rf,butterworth,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.9031657355679702
+0,rf,butterworth,spikes,"(0.03, 4.0)",10,ironing,0.1994572591587517
+0,rf,butterworth,spikes,"(0.03, 4.0)",11,rope_jumping,0.881578947368421
+0,rf,butterworth,dropout,0.05,0,lying,0.9421338155515371
+0,rf,butterworth,dropout,0.05,1,sitting,0.7978533094812165
+0,rf,butterworth,dropout,0.05,2,standing,0.7304964539007093
+0,rf,butterworth,dropout,0.05,3,walking,0.9558232931726908
+0,rf,butterworth,dropout,0.05,4,running,0.9256410256410257
+0,rf,butterworth,dropout,0.05,5,cycling,0.9212328767123288
+0,rf,butterworth,dropout,0.05,6,nordic_walking,0.7374810318664643
+0,rf,butterworth,dropout,0.05,7,ascending_stairs,0.8939393939393939
+0,rf,butterworth,dropout,0.05,8,descending_stairs,0.8657243816254417
+0,rf,butterworth,dropout,0.05,9,vacuum_cleaning,0.931098696461825
+0,rf,butterworth,dropout,0.05,10,ironing,0.9158751696065129
+0,rf,butterworth,dropout,0.05,11,rope_jumping,0.8596491228070176
+0,rf,butterworth,dropout,0.15,0,lying,0.9421338155515371
+0,rf,butterworth,dropout,0.15,1,sitting,0.7280858676207513
+0,rf,butterworth,dropout,0.15,2,standing,0.7464539007092199
+0,rf,butterworth,dropout,0.15,3,walking,0.9410977242302544
+0,rf,butterworth,dropout,0.15,4,running,0.9205128205128205
+0,rf,butterworth,dropout,0.15,5,cycling,0.8921232876712328
+0,rf,butterworth,dropout,0.15,6,nordic_walking,0.644916540212443
+0,rf,butterworth,dropout,0.15,7,ascending_stairs,0.9
+0,rf,butterworth,dropout,0.15,8,descending_stairs,0.8586572438162544
+0,rf,butterworth,dropout,0.15,9,vacuum_cleaning,0.9292364990689013
+0,rf,butterworth,dropout,0.15,10,ironing,0.9348710990502035
+0,rf,butterworth,dropout,0.15,11,rope_jumping,0.8333333333333334
+0,rf,butterworth,dropout,0.3,0,lying,0.9403254972875226
+0,rf,butterworth,dropout,0.3,1,sitting,0.7423971377459749
+0,rf,butterworth,dropout,0.3,2,standing,0.6843971631205674
+0,rf,butterworth,dropout,0.3,3,walking,0.8099062918340026
+0,rf,butterworth,dropout,0.3,4,running,0.7205128205128205
+0,rf,butterworth,dropout,0.3,5,cycling,0.875
+0,rf,butterworth,dropout,0.3,6,nordic_walking,0.424886191198786
+0,rf,butterworth,dropout,0.3,7,ascending_stairs,0.8848484848484849
+0,rf,butterworth,dropout,0.3,8,descending_stairs,0.8127208480565371
+0,rf,butterworth,dropout,0.3,9,vacuum_cleaning,0.9087523277467412
+0,rf,butterworth,dropout,0.3,10,ironing,0.9484396200814111
+0,rf,butterworth,dropout,0.3,11,rope_jumping,0.8245614035087719
+0,cnn,butterworth,clean,0,0,lying,0.9385171790235082
+0,cnn,butterworth,clean,0,1,sitting,0.3005366726296959
+0,cnn,butterworth,clean,0,2,standing,0.6542553191489362
+0,cnn,butterworth,clean,0,3,walking,0.5194109772423026
+0,cnn,butterworth,clean,0,4,running,0.6307692307692307
+0,cnn,butterworth,clean,0,5,cycling,0.6712328767123288
+0,cnn,butterworth,clean,0,6,nordic_walking,0.33990895295902884
+0,cnn,butterworth,clean,0,7,ascending_stairs,0.8666666666666667
+0,cnn,butterworth,clean,0,8,descending_stairs,0.5300353356890459
+0,cnn,butterworth,clean,0,9,vacuum_cleaning,0.707635009310987
+0,cnn,butterworth,clean,0,10,ironing,0.6852103120759837
+0,cnn,butterworth,clean,0,11,rope_jumping,0.631578947368421
+0,cnn,butterworth,awgn,15.0,0,lying,0.9385171790235082
+0,cnn,butterworth,awgn,15.0,1,sitting,0.2808586762075134
+0,cnn,butterworth,awgn,15.0,2,standing,0.6418439716312057
+0,cnn,butterworth,awgn,15.0,3,walking,0.5180722891566265
+0,cnn,butterworth,awgn,15.0,4,running,0.6307692307692307
+0,cnn,butterworth,awgn,15.0,5,cycling,0.666095890410959
+0,cnn,butterworth,awgn,15.0,6,nordic_walking,0.34294385432473445
+0,cnn,butterworth,awgn,15.0,7,ascending_stairs,0.8727272727272727
+0,cnn,butterworth,awgn,15.0,8,descending_stairs,0.5441696113074205
+0,cnn,butterworth,awgn,15.0,9,vacuum_cleaning,0.707635009310987
+0,cnn,butterworth,awgn,15.0,10,ironing,0.6784260515603799
+0,cnn,butterworth,awgn,15.0,11,rope_jumping,0.6359649122807017
+0,cnn,butterworth,awgn,5.0,0,lying,0.9385171790235082
+0,cnn,butterworth,awgn,5.0,1,sitting,0.2558139534883721
+0,cnn,butterworth,awgn,5.0,2,standing,0.5159574468085106
+0,cnn,butterworth,awgn,5.0,3,walking,0.49129852744310576
+0,cnn,butterworth,awgn,5.0,4,running,0.6282051282051282
+0,cnn,butterworth,awgn,5.0,5,cycling,0.6695205479452054
+0,cnn,butterworth,awgn,5.0,6,nordic_walking,0.3490136570561457
+0,cnn,butterworth,awgn,5.0,7,ascending_stairs,0.8757575757575757
+0,cnn,butterworth,awgn,5.0,8,descending_stairs,0.5477031802120141
+0,cnn,butterworth,awgn,5.0,9,vacuum_cleaning,0.6852886405959032
+0,cnn,butterworth,awgn,5.0,10,ironing,0.6445047489823609
+0,cnn,butterworth,awgn,5.0,11,rope_jumping,0.631578947368421
+0,cnn,butterworth,awgn,0.0,0,lying,0.9349005424954792
+0,cnn,butterworth,awgn,0.0,1,sitting,0.23076923076923078
+0,cnn,butterworth,awgn,0.0,2,standing,0.2322695035460993
+0,cnn,butterworth,awgn,0.0,3,walking,0.3453815261044177
+0,cnn,butterworth,awgn,0.0,4,running,0.6333333333333333
+0,cnn,butterworth,awgn,0.0,5,cycling,0.660958904109589
+0,cnn,butterworth,awgn,0.0,6,nordic_walking,0.3505311077389985
+0,cnn,butterworth,awgn,0.0,7,ascending_stairs,0.8818181818181818
+0,cnn,butterworth,awgn,0.0,8,descending_stairs,0.5547703180212014
+0,cnn,butterworth,awgn,0.0,9,vacuum_cleaning,0.6294227188081937
+0,cnn,butterworth,awgn,0.0,10,ironing,0.5440976933514247
+0,cnn,butterworth,awgn,0.0,11,rope_jumping,0.6359649122807017
+0,cnn,butterworth,drift,0.25,0,lying,0.9385171790235082
+0,cnn,butterworth,drift,0.25,1,sitting,0.28622540250447226
+0,cnn,butterworth,drift,0.25,2,standing,0.6134751773049646
+0,cnn,butterworth,drift,0.25,3,walking,0.5087014725568942
+0,cnn,butterworth,drift,0.25,4,running,0.6282051282051282
+0,cnn,butterworth,drift,0.25,5,cycling,0.6318493150684932
+0,cnn,butterworth,drift,0.25,6,nordic_walking,0.3505311077389985
+0,cnn,butterworth,drift,0.25,7,ascending_stairs,0.8575757575757575
+0,cnn,butterworth,drift,0.25,8,descending_stairs,0.5265017667844523
+0,cnn,butterworth,drift,0.25,9,vacuum_cleaning,0.7039106145251397
+0,cnn,butterworth,drift,0.25,10,ironing,0.6757123473541384
+0,cnn,butterworth,drift,0.25,11,rope_jumping,0.6403508771929824
+0,cnn,butterworth,drift,0.75,0,lying,0.9403254972875226
+0,cnn,butterworth,drift,0.75,1,sitting,0.21645796064400716
+0,cnn,butterworth,drift,0.75,2,standing,0.20921985815602837
+0,cnn,butterworth,drift,0.75,3,walking,0.4069611780455154
+0,cnn,butterworth,drift,0.75,4,running,0.6256410256410256
+0,cnn,butterworth,drift,0.75,5,cycling,0.5924657534246576
+0,cnn,butterworth,drift,0.75,6,nordic_walking,0.30197268588770865
+0,cnn,butterworth,drift,0.75,7,ascending_stairs,0.8181818181818182
+0,cnn,butterworth,drift,0.75,8,descending_stairs,0.47703180212014135
+0,cnn,butterworth,drift,0.75,9,vacuum_cleaning,0.6070763500931099
+0,cnn,butterworth,drift,0.75,10,ironing,0.5156037991858887
+0,cnn,butterworth,drift,0.75,11,rope_jumping,0.6359649122807017
+0,cnn,butterworth,drift,1.5,0,lying,0.9041591320072333
+0,cnn,butterworth,drift,1.5,1,sitting,0.03756708407871199
+0,cnn,butterworth,drift,1.5,2,standing,0.0017730496453900709
+0,cnn,butterworth,drift,1.5,3,walking,0.24096385542168675
+0,cnn,butterworth,drift,1.5,4,running,0.5512820512820513
+0,cnn,butterworth,drift,1.5,5,cycling,0.3578767123287671
+0,cnn,butterworth,drift,1.5,6,nordic_walking,0.2306525037936267
+0,cnn,butterworth,drift,1.5,7,ascending_stairs,0.6696969696969697
+0,cnn,butterworth,drift,1.5,8,descending_stairs,0.3674911660777385
+0,cnn,butterworth,drift,1.5,9,vacuum_cleaning,0.30726256983240224
+0,cnn,butterworth,drift,1.5,10,ironing,0.12211668928086838
+0,cnn,butterworth,drift,1.5,11,rope_jumping,0.6359649122807017
+0,cnn,butterworth,spikes,"(0.002, 2.0)",0,lying,0.9385171790235082
+0,cnn,butterworth,spikes,"(0.002, 2.0)",1,sitting,0.29874776386404295
+0,cnn,butterworth,spikes,"(0.002, 2.0)",2,standing,0.6418439716312057
+0,cnn,butterworth,spikes,"(0.002, 2.0)",3,walking,0.5167336010709505
+0,cnn,butterworth,spikes,"(0.002, 2.0)",4,running,0.6307692307692307
+0,cnn,butterworth,spikes,"(0.002, 2.0)",5,cycling,0.6712328767123288
+0,cnn,butterworth,spikes,"(0.002, 2.0)",6,nordic_walking,0.33990895295902884
+0,cnn,butterworth,spikes,"(0.002, 2.0)",7,ascending_stairs,0.8696969696969697
+0,cnn,butterworth,spikes,"(0.002, 2.0)",8,descending_stairs,0.5371024734982333
+0,cnn,butterworth,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.7057728119180633
+0,cnn,butterworth,spikes,"(0.002, 2.0)",10,ironing,0.6852103120759837
+0,cnn,butterworth,spikes,"(0.002, 2.0)",11,rope_jumping,0.6359649122807017
+0,cnn,butterworth,spikes,"(0.01, 3.0)",0,lying,0.9385171790235082
+0,cnn,butterworth,spikes,"(0.01, 3.0)",1,sitting,0.2808586762075134
+0,cnn,butterworth,spikes,"(0.01, 3.0)",2,standing,0.6063829787234043
+0,cnn,butterworth,spikes,"(0.01, 3.0)",3,walking,0.5087014725568942
+0,cnn,butterworth,spikes,"(0.01, 3.0)",4,running,0.6282051282051282
+0,cnn,butterworth,spikes,"(0.01, 3.0)",5,cycling,0.6746575342465754
+0,cnn,butterworth,spikes,"(0.01, 3.0)",6,nordic_walking,0.34749620637329287
+0,cnn,butterworth,spikes,"(0.01, 3.0)",7,ascending_stairs,0.8727272727272727
+0,cnn,butterworth,spikes,"(0.01, 3.0)",8,descending_stairs,0.5477031802120141
+0,cnn,butterworth,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.7057728119180633
+0,cnn,butterworth,spikes,"(0.01, 3.0)",10,ironing,0.6743554952510177
+0,cnn,butterworth,spikes,"(0.01, 3.0)",11,rope_jumping,0.631578947368421
+0,cnn,butterworth,spikes,"(0.03, 4.0)",0,lying,0.9367088607594937
+0,cnn,butterworth,spikes,"(0.03, 4.0)",1,sitting,0.25402504472271914
+0,cnn,butterworth,spikes,"(0.03, 4.0)",2,standing,0.4787234042553192
+0,cnn,butterworth,spikes,"(0.03, 4.0)",3,walking,0.4538152610441767
+0,cnn,butterworth,spikes,"(0.03, 4.0)",4,running,0.6333333333333333
+0,cnn,butterworth,spikes,"(0.03, 4.0)",5,cycling,0.666095890410959
+0,cnn,butterworth,spikes,"(0.03, 4.0)",6,nordic_walking,0.34446130500758726
+0,cnn,butterworth,spikes,"(0.03, 4.0)",7,ascending_stairs,0.8727272727272727
+0,cnn,butterworth,spikes,"(0.03, 4.0)",8,descending_stairs,0.5265017667844523
+0,cnn,butterworth,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.6834264432029795
+0,cnn,butterworth,spikes,"(0.03, 4.0)",10,ironing,0.621438263229308
+0,cnn,butterworth,spikes,"(0.03, 4.0)",11,rope_jumping,0.631578947368421
+0,cnn,butterworth,dropout,0.05,0,lying,0.9385171790235082
+0,cnn,butterworth,dropout,0.05,1,sitting,0.3076923076923077
+0,cnn,butterworth,dropout,0.05,2,standing,0.7659574468085106
+0,cnn,butterworth,dropout,0.05,3,walking,0.48058902275769744
+0,cnn,butterworth,dropout,0.05,4,running,0.6256410256410256
+0,cnn,butterworth,dropout,0.05,5,cycling,0.6678082191780822
+0,cnn,butterworth,dropout,0.05,6,nordic_walking,0.3353566009104704
+0,cnn,butterworth,dropout,0.05,7,ascending_stairs,0.8606060606060606
+0,cnn,butterworth,dropout,0.05,8,descending_stairs,0.5159010600706714
+0,cnn,butterworth,dropout,0.05,9,vacuum_cleaning,0.702048417132216
+0,cnn,butterworth,dropout,0.05,10,ironing,0.6933514246947082
+0,cnn,butterworth,dropout,0.05,11,rope_jumping,0.631578947368421
+0,cnn,butterworth,dropout,0.15,0,lying,0.9421338155515371
+0,cnn,butterworth,dropout,0.15,1,sitting,0.44543828264758495
+0,cnn,butterworth,dropout,0.15,2,standing,0.8723404255319149
+0,cnn,butterworth,dropout,0.15,3,walking,0.37349397590361444
+0,cnn,butterworth,dropout,0.15,4,running,0.6
+0,cnn,butterworth,dropout,0.15,5,cycling,0.6232876712328768
+0,cnn,butterworth,dropout,0.15,6,nordic_walking,0.3535660091047041
+0,cnn,butterworth,dropout,0.15,7,ascending_stairs,0.8242424242424242
+0,cnn,butterworth,dropout,0.15,8,descending_stairs,0.5300353356890459
+0,cnn,butterworth,dropout,0.15,9,vacuum_cleaning,0.707635009310987
+0,cnn,butterworth,dropout,0.15,10,ironing,0.7245590230664858
+0,cnn,butterworth,dropout,0.15,11,rope_jumping,0.631578947368421
+0,cnn,butterworth,dropout,0.3,0,lying,0.9403254972875226
+0,cnn,butterworth,dropout,0.3,1,sitting,0.5098389982110912
+0,cnn,butterworth,dropout,0.3,2,standing,0.8936170212765957
+0,cnn,butterworth,dropout,0.3,3,walking,0.20214190093708165
+0,cnn,butterworth,dropout,0.3,4,running,0.5051282051282051
+0,cnn,butterworth,dropout,0.3,5,cycling,0.5856164383561644
+0,cnn,butterworth,dropout,0.3,6,nordic_walking,0.3626707132018209
+0,cnn,butterworth,dropout,0.3,7,ascending_stairs,0.706060606060606
+0,cnn,butterworth,dropout,0.3,8,descending_stairs,0.5123674911660777
+0,cnn,butterworth,dropout,0.3,9,vacuum_cleaning,0.6890130353817505
+0,cnn,butterworth,dropout,0.3,10,ironing,0.751696065128901
+0,cnn,butterworth,dropout,0.3,11,rope_jumping,0.631578947368421
+0,cnn_lstm,butterworth,clean,0,0,lying,0.9403254972875226
+0,cnn_lstm,butterworth,clean,0,1,sitting,0.2558139534883721
+0,cnn_lstm,butterworth,clean,0,2,standing,0.7056737588652482
+0,cnn_lstm,butterworth,clean,0,3,walking,0.6532797858099063
+0,cnn_lstm,butterworth,clean,0,4,running,0.46923076923076923
+0,cnn_lstm,butterworth,clean,0,5,cycling,0.3184931506849315
+0,cnn_lstm,butterworth,clean,0,6,nordic_walking,0.6100151745068285
+0,cnn_lstm,butterworth,clean,0,7,ascending_stairs,0.5818181818181818
+0,cnn_lstm,butterworth,clean,0,8,descending_stairs,0.7526501766784452
+0,cnn_lstm,butterworth,clean,0,9,vacuum_cleaning,0.8081936685288641
+0,cnn_lstm,butterworth,clean,0,10,ironing,0.6268656716417911
+0,cnn_lstm,butterworth,clean,0,11,rope_jumping,0.6447368421052632
+0,cnn_lstm,butterworth,awgn,15.0,0,lying,0.9403254972875226
+0,cnn_lstm,butterworth,awgn,15.0,1,sitting,0.25402504472271914
+0,cnn_lstm,butterworth,awgn,15.0,2,standing,0.7109929078014184
+0,cnn_lstm,butterworth,awgn,15.0,3,walking,0.6519410977242303
+0,cnn_lstm,butterworth,awgn,15.0,4,running,0.47692307692307695
+0,cnn_lstm,butterworth,awgn,15.0,5,cycling,0.3184931506849315
+0,cnn_lstm,butterworth,awgn,15.0,6,nordic_walking,0.6176024279210925
+0,cnn_lstm,butterworth,awgn,15.0,7,ascending_stairs,0.5666666666666667
+0,cnn_lstm,butterworth,awgn,15.0,8,descending_stairs,0.7703180212014135
+0,cnn_lstm,butterworth,awgn,15.0,9,vacuum_cleaning,0.8063314711359404
+0,cnn_lstm,butterworth,awgn,15.0,10,ironing,0.6255088195386703
+0,cnn_lstm,butterworth,awgn,15.0,11,rope_jumping,0.6447368421052632
+0,cnn_lstm,butterworth,awgn,5.0,0,lying,0.9439421338155516
+0,cnn_lstm,butterworth,awgn,5.0,1,sitting,0.24508050089445438
+0,cnn_lstm,butterworth,awgn,5.0,2,standing,0.44680851063829785
+0,cnn_lstm,butterworth,awgn,5.0,3,walking,0.6358768406961178
+0,cnn_lstm,butterworth,awgn,5.0,4,running,0.48717948717948717
+0,cnn_lstm,butterworth,awgn,5.0,5,cycling,0.3219178082191781
+0,cnn_lstm,butterworth,awgn,5.0,6,nordic_walking,0.6160849772382397
+0,cnn_lstm,butterworth,awgn,5.0,7,ascending_stairs,0.593939393939394
+0,cnn_lstm,butterworth,awgn,5.0,8,descending_stairs,0.7915194346289752
+0,cnn_lstm,butterworth,awgn,5.0,9,vacuum_cleaning,0.8119180633147114
+0,cnn_lstm,butterworth,awgn,5.0,10,ironing,0.6295793758480326
+0,cnn_lstm,butterworth,awgn,5.0,11,rope_jumping,0.6447368421052632
+0,cnn_lstm,butterworth,awgn,0.0,0,lying,0.9439421338155516
+0,cnn_lstm,butterworth,awgn,0.0,1,sitting,0.08228980322003578
+0,cnn_lstm,butterworth,awgn,0.0,2,standing,0.03368794326241135
+0,cnn_lstm,butterworth,awgn,0.0,3,walking,0.500669344042838
+0,cnn_lstm,butterworth,awgn,0.0,4,running,0.48205128205128206
+0,cnn_lstm,butterworth,awgn,0.0,5,cycling,0.3356164383561644
+0,cnn_lstm,butterworth,awgn,0.0,6,nordic_walking,0.6206373292867982
+0,cnn_lstm,butterworth,awgn,0.0,7,ascending_stairs,0.5363636363636364
+0,cnn_lstm,butterworth,awgn,0.0,8,descending_stairs,0.7915194346289752
+0,cnn_lstm,butterworth,awgn,0.0,9,vacuum_cleaning,0.7821229050279329
+0,cnn_lstm,butterworth,awgn,0.0,10,ironing,0.4735413839891452
+0,cnn_lstm,butterworth,awgn,0.0,11,rope_jumping,0.6535087719298246
+0,cnn_lstm,butterworth,drift,0.25,0,lying,0.945750452079566
+0,cnn_lstm,butterworth,drift,0.25,1,sitting,0.27906976744186046
+0,cnn_lstm,butterworth,drift,0.25,2,standing,0.5851063829787234
+0,cnn_lstm,butterworth,drift,0.25,3,walking,0.6532797858099063
+0,cnn_lstm,butterworth,drift,0.25,4,running,0.45897435897435895
+0,cnn_lstm,butterworth,drift,0.25,5,cycling,0.3184931506849315
+0,cnn_lstm,butterworth,drift,0.25,6,nordic_walking,0.6054628224582701
+0,cnn_lstm,butterworth,drift,0.25,7,ascending_stairs,0.5636363636363636
+0,cnn_lstm,butterworth,drift,0.25,8,descending_stairs,0.773851590106007
+0,cnn_lstm,butterworth,drift,0.25,9,vacuum_cleaning,0.813780260707635
+0,cnn_lstm,butterworth,drift,0.25,10,ironing,0.6187245590230664
+0,cnn_lstm,butterworth,drift,0.25,11,rope_jumping,0.6447368421052632
+0,cnn_lstm,butterworth,drift,0.75,0,lying,0.9367088607594937
+0,cnn_lstm,butterworth,drift,0.75,1,sitting,0.2110912343470483
+0,cnn_lstm,butterworth,drift,0.75,2,standing,0.1276595744680851
+0,cnn_lstm,butterworth,drift,0.75,3,walking,0.5742971887550201
+0,cnn_lstm,butterworth,drift,0.75,4,running,0.4128205128205128
+0,cnn_lstm,butterworth,drift,0.75,5,cycling,0.3047945205479452
+0,cnn_lstm,butterworth,drift,0.75,6,nordic_walking,0.48558421851289835
+0,cnn_lstm,butterworth,drift,0.75,7,ascending_stairs,0.403030303030303
+0,cnn_lstm,butterworth,drift,0.75,8,descending_stairs,0.6607773851590106
+0,cnn_lstm,butterworth,drift,0.75,9,vacuum_cleaning,0.813780260707635
+0,cnn_lstm,butterworth,drift,0.75,10,ironing,0.42740841248303935
+0,cnn_lstm,butterworth,drift,0.75,11,rope_jumping,0.6491228070175439
+0,cnn_lstm,butterworth,drift,1.5,0,lying,0.8607594936708861
+0,cnn_lstm,butterworth,drift,1.5,1,sitting,0.01967799642218247
+0,cnn_lstm,butterworth,drift,1.5,2,standing,0.010638297872340425
+0,cnn_lstm,butterworth,drift,1.5,3,walking,0.3507362784471218
+0,cnn_lstm,butterworth,drift,1.5,4,running,0.29743589743589743
+0,cnn_lstm,butterworth,drift,1.5,5,cycling,0.1421232876712329
+0,cnn_lstm,butterworth,drift,1.5,6,nordic_walking,0.3626707132018209
+0,cnn_lstm,butterworth,drift,1.5,7,ascending_stairs,0.19696969696969696
+0,cnn_lstm,butterworth,drift,1.5,8,descending_stairs,0.5406360424028268
+0,cnn_lstm,butterworth,drift,1.5,9,vacuum_cleaning,0.5549348230912476
+0,cnn_lstm,butterworth,drift,1.5,10,ironing,0.035278154681139755
+0,cnn_lstm,butterworth,drift,1.5,11,rope_jumping,0.6491228070175439
+0,cnn_lstm,butterworth,spikes,"(0.002, 2.0)",0,lying,0.9403254972875226
+0,cnn_lstm,butterworth,spikes,"(0.002, 2.0)",1,sitting,0.2558139534883721
+0,cnn_lstm,butterworth,spikes,"(0.002, 2.0)",2,standing,0.7109929078014184
+0,cnn_lstm,butterworth,spikes,"(0.002, 2.0)",3,walking,0.6532797858099063
+0,cnn_lstm,butterworth,spikes,"(0.002, 2.0)",4,running,0.4666666666666667
+0,cnn_lstm,butterworth,spikes,"(0.002, 2.0)",5,cycling,0.3167808219178082
+0,cnn_lstm,butterworth,spikes,"(0.002, 2.0)",6,nordic_walking,0.6115326251896813
+0,cnn_lstm,butterworth,spikes,"(0.002, 2.0)",7,ascending_stairs,0.5787878787878787
+0,cnn_lstm,butterworth,spikes,"(0.002, 2.0)",8,descending_stairs,0.7455830388692579
+0,cnn_lstm,butterworth,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.8063314711359404
+0,cnn_lstm,butterworth,spikes,"(0.002, 2.0)",10,ironing,0.6255088195386703
+0,cnn_lstm,butterworth,spikes,"(0.002, 2.0)",11,rope_jumping,0.6447368421052632
+0,cnn_lstm,butterworth,spikes,"(0.01, 3.0)",0,lying,0.9421338155515371
+0,cnn_lstm,butterworth,spikes,"(0.01, 3.0)",1,sitting,0.2504472271914132
+0,cnn_lstm,butterworth,spikes,"(0.01, 3.0)",2,standing,0.675531914893617
+0,cnn_lstm,butterworth,spikes,"(0.01, 3.0)",3,walking,0.6492637215528781
+0,cnn_lstm,butterworth,spikes,"(0.01, 3.0)",4,running,0.4794871794871795
+0,cnn_lstm,butterworth,spikes,"(0.01, 3.0)",5,cycling,0.3184931506849315
+0,cnn_lstm,butterworth,spikes,"(0.01, 3.0)",6,nordic_walking,0.6176024279210925
+0,cnn_lstm,butterworth,spikes,"(0.01, 3.0)",7,ascending_stairs,0.5818181818181818
+0,cnn_lstm,butterworth,spikes,"(0.01, 3.0)",8,descending_stairs,0.784452296819788
+0,cnn_lstm,butterworth,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.8007448789571695
+0,cnn_lstm,butterworth,spikes,"(0.01, 3.0)",10,ironing,0.6227951153324288
+0,cnn_lstm,butterworth,spikes,"(0.01, 3.0)",11,rope_jumping,0.6447368421052632
+0,cnn_lstm,butterworth,spikes,"(0.03, 4.0)",0,lying,0.9421338155515371
+0,cnn_lstm,butterworth,spikes,"(0.03, 4.0)",1,sitting,0.23613595706618962
+0,cnn_lstm,butterworth,spikes,"(0.03, 4.0)",2,standing,0.3475177304964539
+0,cnn_lstm,butterworth,spikes,"(0.03, 4.0)",3,walking,0.6184738955823293
+0,cnn_lstm,butterworth,spikes,"(0.03, 4.0)",4,running,0.48205128205128206
+0,cnn_lstm,butterworth,spikes,"(0.03, 4.0)",5,cycling,0.3184931506849315
+0,cnn_lstm,butterworth,spikes,"(0.03, 4.0)",6,nordic_walking,0.6251896813353566
+0,cnn_lstm,butterworth,spikes,"(0.03, 4.0)",7,ascending_stairs,0.5666666666666667
+0,cnn_lstm,butterworth,spikes,"(0.03, 4.0)",8,descending_stairs,0.7809187279151943
+0,cnn_lstm,butterworth,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.8230912476722533
+0,cnn_lstm,butterworth,spikes,"(0.03, 4.0)",10,ironing,0.6037991858887382
+0,cnn_lstm,butterworth,spikes,"(0.03, 4.0)",11,rope_jumping,0.6403508771929824
+0,cnn_lstm,butterworth,dropout,0.05,0,lying,0.9421338155515371
+0,cnn_lstm,butterworth,dropout,0.05,1,sitting,0.2629695885509839
+0,cnn_lstm,butterworth,dropout,0.05,2,standing,0.7340425531914894
+0,cnn_lstm,butterworth,dropout,0.05,3,walking,0.6465863453815262
+0,cnn_lstm,butterworth,dropout,0.05,4,running,0.43846153846153846
+0,cnn_lstm,butterworth,dropout,0.05,5,cycling,0.3116438356164384
+0,cnn_lstm,butterworth,dropout,0.05,6,nordic_walking,0.6115326251896813
+0,cnn_lstm,butterworth,dropout,0.05,7,ascending_stairs,0.5818181818181818
+0,cnn_lstm,butterworth,dropout,0.05,8,descending_stairs,0.773851590106007
+0,cnn_lstm,butterworth,dropout,0.05,9,vacuum_cleaning,0.7988826815642458
+0,cnn_lstm,butterworth,dropout,0.05,10,ironing,0.6282225237449118
+0,cnn_lstm,butterworth,dropout,0.05,11,rope_jumping,0.6403508771929824
+0,cnn_lstm,butterworth,dropout,0.15,0,lying,0.9421338155515371
+0,cnn_lstm,butterworth,dropout,0.15,1,sitting,0.2880143112701252
+0,cnn_lstm,butterworth,dropout,0.15,2,standing,0.7570921985815603
+0,cnn_lstm,butterworth,dropout,0.15,3,walking,0.5943775100401606
+0,cnn_lstm,butterworth,dropout,0.15,4,running,0.33076923076923076
+0,cnn_lstm,butterworth,dropout,0.15,5,cycling,0.3304794520547945
+0,cnn_lstm,butterworth,dropout,0.15,6,nordic_walking,0.6024279210925645
+0,cnn_lstm,butterworth,dropout,0.15,7,ascending_stairs,0.5333333333333333
+0,cnn_lstm,butterworth,dropout,0.15,8,descending_stairs,0.784452296819788
+0,cnn_lstm,butterworth,dropout,0.15,9,vacuum_cleaning,0.8081936685288641
+0,cnn_lstm,butterworth,dropout,0.15,10,ironing,0.6417910447761194
+0,cnn_lstm,butterworth,dropout,0.15,11,rope_jumping,0.6447368421052632
+0,cnn_lstm,butterworth,dropout,0.3,0,lying,0.9367088607594937
+0,cnn_lstm,butterworth,dropout,0.3,1,sitting,0.33989266547406083
+0,cnn_lstm,butterworth,dropout,0.3,2,standing,0.7819148936170213
+0,cnn_lstm,butterworth,dropout,0.3,3,walking,0.4029451137884873
+0,cnn_lstm,butterworth,dropout,0.3,4,running,0.18461538461538463
+0,cnn_lstm,butterworth,dropout,0.3,5,cycling,0.3458904109589041
+0,cnn_lstm,butterworth,dropout,0.3,6,nordic_walking,0.5053110773899848
+0,cnn_lstm,butterworth,dropout,0.3,7,ascending_stairs,0.40606060606060607
+0,cnn_lstm,butterworth,dropout,0.3,8,descending_stairs,0.7243816254416962
+0,cnn_lstm,butterworth,dropout,0.3,9,vacuum_cleaning,0.7523277467411545
+0,cnn_lstm,butterworth,dropout,0.3,10,ironing,0.6594301221166893
+0,cnn_lstm,butterworth,dropout,0.3,11,rope_jumping,0.631578947368421
+0,rf,kalman_fixed,clean,0,0,lying,0.9421338155515371
+0,rf,kalman_fixed,clean,0,1,sitting,0.7978533094812165
+0,rf,kalman_fixed,clean,0,2,standing,0.8049645390070922
+0,rf,kalman_fixed,clean,0,3,walking,0.9611780455153949
+0,rf,kalman_fixed,clean,0,4,running,0.9333333333333333
+0,rf,kalman_fixed,clean,0,5,cycling,0.9143835616438356
+0,rf,kalman_fixed,clean,0,6,nordic_walking,0.7405159332321699
+0,rf,kalman_fixed,clean,0,7,ascending_stairs,0.896969696969697
+0,rf,kalman_fixed,clean,0,8,descending_stairs,0.8621908127208481
+0,rf,kalman_fixed,clean,0,9,vacuum_cleaning,0.925512104283054
+0,rf,kalman_fixed,clean,0,10,ironing,0.9335142469470827
+0,rf,kalman_fixed,clean,0,11,rope_jumping,0.8245614035087719
+0,rf,kalman_fixed,awgn,15.0,0,lying,0.9421338155515371
+0,rf,kalman_fixed,awgn,15.0,1,sitting,0.7871198568872988
+0,rf,kalman_fixed,awgn,15.0,2,standing,0.5319148936170213
+0,rf,kalman_fixed,awgn,15.0,3,walking,0.9598393574297188
+0,rf,kalman_fixed,awgn,15.0,4,running,0.9282051282051282
+0,rf,kalman_fixed,awgn,15.0,5,cycling,0.9366438356164384
+0,rf,kalman_fixed,awgn,15.0,6,nordic_walking,0.7860394537177542
+0,rf,kalman_fixed,awgn,15.0,7,ascending_stairs,0.9
+0,rf,kalman_fixed,awgn,15.0,8,descending_stairs,0.8657243816254417
+0,rf,kalman_fixed,awgn,15.0,9,vacuum_cleaning,0.9385474860335196
+0,rf,kalman_fixed,awgn,15.0,10,ironing,0.864314789687924
+0,rf,kalman_fixed,awgn,15.0,11,rope_jumping,0.8245614035087719
+0,rf,kalman_fixed,awgn,5.0,0,lying,0.9403254972875226
+0,rf,kalman_fixed,awgn,5.0,1,sitting,0.007155635062611807
+0,rf,kalman_fixed,awgn,5.0,2,standing,0.0
+0,rf,kalman_fixed,awgn,5.0,3,walking,0.92904953145917
+0,rf,kalman_fixed,awgn,5.0,4,running,0.9307692307692308
+0,rf,kalman_fixed,awgn,5.0,5,cycling,0.9554794520547946
+0,rf,kalman_fixed,awgn,5.0,6,nordic_walking,0.9271623672230652
+0,rf,kalman_fixed,awgn,5.0,7,ascending_stairs,0.9090909090909091
+0,rf,kalman_fixed,awgn,5.0,8,descending_stairs,0.8692579505300353
+0,rf,kalman_fixed,awgn,5.0,9,vacuum_cleaning,0.8957169459962756
+0,rf,kalman_fixed,awgn,5.0,10,ironing,0.018995929443690638
+0,rf,kalman_fixed,awgn,5.0,11,rope_jumping,0.8289473684210527
+0,rf,kalman_fixed,awgn,0.0,0,lying,0.9385171790235082
+0,rf,kalman_fixed,awgn,0.0,1,sitting,0.0
+0,rf,kalman_fixed,awgn,0.0,2,standing,0.0
+0,rf,kalman_fixed,awgn,0.0,3,walking,0.49531459170013387
+0,rf,kalman_fixed,awgn,0.0,4,running,0.9333333333333333
+0,rf,kalman_fixed,awgn,0.0,5,cycling,0.946917808219178
+0,rf,kalman_fixed,awgn,0.0,6,nordic_walking,0.9468892261001517
+0,rf,kalman_fixed,awgn,0.0,7,ascending_stairs,0.8939393939393939
+0,rf,kalman_fixed,awgn,0.0,8,descending_stairs,0.8551236749116607
+0,rf,kalman_fixed,awgn,0.0,9,vacuum_cleaning,0.5754189944134078
+0,rf,kalman_fixed,awgn,0.0,10,ironing,0.0
+0,rf,kalman_fixed,awgn,0.0,11,rope_jumping,0.8640350877192983
+0,rf,kalman_fixed,drift,0.25,0,lying,0.9403254972875226
+0,rf,kalman_fixed,drift,0.25,1,sitting,0.4329159212880143
+0,rf,kalman_fixed,drift,0.25,2,standing,0.2730496453900709
+0,rf,kalman_fixed,drift,0.25,3,walking,0.9571619812583668
+0,rf,kalman_fixed,drift,0.25,4,running,0.9307692307692308
+0,rf,kalman_fixed,drift,0.25,5,cycling,0.8938356164383562
+0,rf,kalman_fixed,drift,0.25,6,nordic_walking,0.7405159332321699
+0,rf,kalman_fixed,drift,0.25,7,ascending_stairs,0.9
+0,rf,kalman_fixed,drift,0.25,8,descending_stairs,0.8480565371024735
+0,rf,kalman_fixed,drift,0.25,9,vacuum_cleaning,0.9608938547486033
+0,rf,kalman_fixed,drift,0.25,10,ironing,0.723202170963365
+0,rf,kalman_fixed,drift,0.25,11,rope_jumping,0.8245614035087719
+0,rf,kalman_fixed,drift,0.75,0,lying,0.9656419529837251
+0,rf,kalman_fixed,drift,0.75,1,sitting,0.0
+0,rf,kalman_fixed,drift,0.75,2,standing,0.0
+0,rf,kalman_fixed,drift,0.75,3,walking,0.7576974564926372
+0,rf,kalman_fixed,drift,0.75,4,running,0.9282051282051282
+0,rf,kalman_fixed,drift,0.75,5,cycling,0.2910958904109589
+0,rf,kalman_fixed,drift,0.75,6,nordic_walking,0.48103186646433993
+0,rf,kalman_fixed,drift,0.75,7,ascending_stairs,0.9515151515151515
+0,rf,kalman_fixed,drift,0.75,8,descending_stairs,0.7950530035335689
+0,rf,kalman_fixed,drift,0.75,9,vacuum_cleaning,0.8212290502793296
+0,rf,kalman_fixed,drift,0.75,10,ironing,0.0
+0,rf,kalman_fixed,drift,0.75,11,rope_jumping,0.8114035087719298
+0,rf,kalman_fixed,drift,1.5,0,lying,0.969258589511754
+0,rf,kalman_fixed,drift,1.5,1,sitting,0.0
+0,rf,kalman_fixed,drift,1.5,2,standing,0.0
+0,rf,kalman_fixed,drift,1.5,3,walking,0.006693440428380187
+0,rf,kalman_fixed,drift,1.5,4,running,0.9307692307692308
+0,rf,kalman_fixed,drift,1.5,5,cycling,0.0
+0,rf,kalman_fixed,drift,1.5,6,nordic_walking,0.03186646433990895
+0,rf,kalman_fixed,drift,1.5,7,ascending_stairs,0.9363636363636364
+0,rf,kalman_fixed,drift,1.5,8,descending_stairs,0.5759717314487632
+0,rf,kalman_fixed,drift,1.5,9,vacuum_cleaning,0.22905027932960895
+0,rf,kalman_fixed,drift,1.5,10,ironing,0.0
+0,rf,kalman_fixed,drift,1.5,11,rope_jumping,0.7719298245614035
+0,rf,kalman_fixed,spikes,"(0.002, 2.0)",0,lying,0.9421338155515371
+0,rf,kalman_fixed,spikes,"(0.002, 2.0)",1,sitting,0.8014311270125224
+0,rf,kalman_fixed,spikes,"(0.002, 2.0)",2,standing,0.774822695035461
+0,rf,kalman_fixed,spikes,"(0.002, 2.0)",3,walking,0.9598393574297188
+0,rf,kalman_fixed,spikes,"(0.002, 2.0)",4,running,0.9333333333333333
+0,rf,kalman_fixed,spikes,"(0.002, 2.0)",5,cycling,0.9143835616438356
+0,rf,kalman_fixed,spikes,"(0.002, 2.0)",6,nordic_walking,0.7541729893778453
+0,rf,kalman_fixed,spikes,"(0.002, 2.0)",7,ascending_stairs,0.9030303030303031
+0,rf,kalman_fixed,spikes,"(0.002, 2.0)",8,descending_stairs,0.8657243816254417
+0,rf,kalman_fixed,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.9292364990689013
+0,rf,kalman_fixed,spikes,"(0.002, 2.0)",10,ironing,0.9240162822252375
+0,rf,kalman_fixed,spikes,"(0.002, 2.0)",11,rope_jumping,0.8245614035087719
+0,rf,kalman_fixed,spikes,"(0.01, 3.0)",0,lying,0.9421338155515371
+0,rf,kalman_fixed,spikes,"(0.01, 3.0)",1,sitting,0.8193202146690519
+0,rf,kalman_fixed,spikes,"(0.01, 3.0)",2,standing,0.4308510638297872
+0,rf,kalman_fixed,spikes,"(0.01, 3.0)",3,walking,0.9598393574297188
+0,rf,kalman_fixed,spikes,"(0.01, 3.0)",4,running,0.9307692307692308
+0,rf,kalman_fixed,spikes,"(0.01, 3.0)",5,cycling,0.9195205479452054
+0,rf,kalman_fixed,spikes,"(0.01, 3.0)",6,nordic_walking,0.8224582701062215
+0,rf,kalman_fixed,spikes,"(0.01, 3.0)",7,ascending_stairs,0.896969696969697
+0,rf,kalman_fixed,spikes,"(0.01, 3.0)",8,descending_stairs,0.872791519434629
+0,rf,kalman_fixed,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.9292364990689013
+0,rf,kalman_fixed,spikes,"(0.01, 3.0)",10,ironing,0.8453188602442334
+0,rf,kalman_fixed,spikes,"(0.01, 3.0)",11,rope_jumping,0.8289473684210527
+0,rf,kalman_fixed,spikes,"(0.03, 4.0)",0,lying,0.9421338155515371
+0,rf,kalman_fixed,spikes,"(0.03, 4.0)",1,sitting,0.7280858676207513
+0,rf,kalman_fixed,spikes,"(0.03, 4.0)",2,standing,0.01950354609929078
+0,rf,kalman_fixed,spikes,"(0.03, 4.0)",3,walking,0.8821954484605087
+0,rf,kalman_fixed,spikes,"(0.03, 4.0)",4,running,0.9307692307692308
+0,rf,kalman_fixed,spikes,"(0.03, 4.0)",5,cycling,0.9366438356164384
+0,rf,kalman_fixed,spikes,"(0.03, 4.0)",6,nordic_walking,0.9165402124430956
+0,rf,kalman_fixed,spikes,"(0.03, 4.0)",7,ascending_stairs,0.9030303030303031
+0,rf,kalman_fixed,spikes,"(0.03, 4.0)",8,descending_stairs,0.8657243816254417
+0,rf,kalman_fixed,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.9050279329608939
+0,rf,kalman_fixed,spikes,"(0.03, 4.0)",10,ironing,0.2808683853459973
+0,rf,kalman_fixed,spikes,"(0.03, 4.0)",11,rope_jumping,0.8377192982456141
+0,rf,kalman_fixed,dropout,0.05,0,lying,0.9421338155515371
+0,rf,kalman_fixed,dropout,0.05,1,sitting,0.7567084078711985
+0,rf,kalman_fixed,dropout,0.05,2,standing,0.7553191489361702
+0,rf,kalman_fixed,dropout,0.05,3,walking,0.9558232931726908
+0,rf,kalman_fixed,dropout,0.05,4,running,0.9282051282051282
+0,rf,kalman_fixed,dropout,0.05,5,cycling,0.916095890410959
+0,rf,kalman_fixed,dropout,0.05,6,nordic_walking,0.7511380880121397
+0,rf,kalman_fixed,dropout,0.05,7,ascending_stairs,0.896969696969697
+0,rf,kalman_fixed,dropout,0.05,8,descending_stairs,0.8621908127208481
+0,rf,kalman_fixed,dropout,0.05,9,vacuum_cleaning,0.9236499068901304
+0,rf,kalman_fixed,dropout,0.05,10,ironing,0.9335142469470827
+0,rf,kalman_fixed,dropout,0.05,11,rope_jumping,0.8157894736842105
+0,rf,kalman_fixed,dropout,0.15,0,lying,0.9421338155515371
+0,rf,kalman_fixed,dropout,0.15,1,sitting,0.6583184257602862
+0,rf,kalman_fixed,dropout,0.15,2,standing,0.7570921985815603
+0,rf,kalman_fixed,dropout,0.15,3,walking,0.9303882195448461
+0,rf,kalman_fixed,dropout,0.15,4,running,0.9230769230769231
+0,rf,kalman_fixed,dropout,0.15,5,cycling,0.8852739726027398
+0,rf,kalman_fixed,dropout,0.15,6,nordic_walking,0.661608497723824
+0,rf,kalman_fixed,dropout,0.15,7,ascending_stairs,0.8939393939393939
+0,rf,kalman_fixed,dropout,0.15,8,descending_stairs,0.8374558303886925
+0,rf,kalman_fixed,dropout,0.15,9,vacuum_cleaning,0.9273743016759777
+0,rf,kalman_fixed,dropout,0.15,10,ironing,0.9402985074626866
+0,rf,kalman_fixed,dropout,0.15,11,rope_jumping,0.8245614035087719
+0,rf,kalman_fixed,dropout,0.3,0,lying,0.9403254972875226
+0,rf,kalman_fixed,dropout,0.3,1,sitting,0.6404293381037567
+0,rf,kalman_fixed,dropout,0.3,2,standing,0.6843971631205674
+0,rf,kalman_fixed,dropout,0.3,3,walking,0.8032128514056225
+0,rf,kalman_fixed,dropout,0.3,4,running,0.7102564102564103
+0,rf,kalman_fixed,dropout,0.3,5,cycling,0.8698630136986302
+0,rf,kalman_fixed,dropout,0.3,6,nordic_walking,0.4324734446130501
+0,rf,kalman_fixed,dropout,0.3,7,ascending_stairs,0.8878787878787879
+0,rf,kalman_fixed,dropout,0.3,8,descending_stairs,0.8021201413427562
+0,rf,kalman_fixed,dropout,0.3,9,vacuum_cleaning,0.9013035381750466
+0,rf,kalman_fixed,dropout,0.3,10,ironing,0.9606512890094979
+0,rf,kalman_fixed,dropout,0.3,11,rope_jumping,0.8201754385964912
+0,cnn,kalman_fixed,clean,0,0,lying,0.9421338155515371
+0,cnn,kalman_fixed,clean,0,1,sitting,0.23792486583184258
+0,cnn,kalman_fixed,clean,0,2,standing,0.549645390070922
+0,cnn,kalman_fixed,clean,0,3,walking,0.45113788487282463
+0,cnn,kalman_fixed,clean,0,4,running,0.6282051282051282
+0,cnn,kalman_fixed,clean,0,5,cycling,0.553082191780822
+0,cnn,kalman_fixed,clean,0,6,nordic_walking,0.3201820940819423
+0,cnn,kalman_fixed,clean,0,7,ascending_stairs,0.8636363636363636
+0,cnn,kalman_fixed,clean,0,8,descending_stairs,0.5371024734982333
+0,cnn,kalman_fixed,clean,0,9,vacuum_cleaning,0.7746741154562383
+0,cnn,kalman_fixed,clean,0,10,ironing,0.6729986431478969
+0,cnn,kalman_fixed,clean,0,11,rope_jumping,0.6359649122807017
+0,cnn,kalman_fixed,awgn,15.0,0,lying,0.9421338155515371
+0,cnn,kalman_fixed,awgn,15.0,1,sitting,0.24150268336314848
+0,cnn,kalman_fixed,awgn,15.0,2,standing,0.549645390070922
+0,cnn,kalman_fixed,awgn,15.0,3,walking,0.4350736278447122
+0,cnn,kalman_fixed,awgn,15.0,4,running,0.6282051282051282
+0,cnn,kalman_fixed,awgn,15.0,5,cycling,0.5513698630136986
+0,cnn,kalman_fixed,awgn,15.0,6,nordic_walking,0.3186646433990895
+0,cnn,kalman_fixed,awgn,15.0,7,ascending_stairs,0.8636363636363636
+0,cnn,kalman_fixed,awgn,15.0,8,descending_stairs,0.5406360424028268
+0,cnn,kalman_fixed,awgn,15.0,9,vacuum_cleaning,0.7783985102420856
+0,cnn,kalman_fixed,awgn,15.0,10,ironing,0.6702849389416553
+0,cnn,kalman_fixed,awgn,15.0,11,rope_jumping,0.6359649122807017
+0,cnn,kalman_fixed,awgn,5.0,0,lying,0.9421338155515371
+0,cnn,kalman_fixed,awgn,5.0,1,sitting,0.24150268336314848
+0,cnn,kalman_fixed,awgn,5.0,2,standing,0.4734042553191489
+0,cnn,kalman_fixed,awgn,5.0,3,walking,0.3788487282463186
+0,cnn,kalman_fixed,awgn,5.0,4,running,0.6230769230769231
+0,cnn,kalman_fixed,awgn,5.0,5,cycling,0.5582191780821918
+0,cnn,kalman_fixed,awgn,5.0,6,nordic_walking,0.3232169954476479
+0,cnn,kalman_fixed,awgn,5.0,7,ascending_stairs,0.8696969696969697
+0,cnn,kalman_fixed,awgn,5.0,8,descending_stairs,0.558303886925795
+0,cnn,kalman_fixed,awgn,5.0,9,vacuum_cleaning,0.7672253258845437
+0,cnn,kalman_fixed,awgn,5.0,10,ironing,0.6431478968792401
+0,cnn,kalman_fixed,awgn,5.0,11,rope_jumping,0.6359649122807017
+0,cnn,kalman_fixed,awgn,0.0,0,lying,0.9403254972875226
+0,cnn,kalman_fixed,awgn,0.0,1,sitting,0.23434704830053668
+0,cnn,kalman_fixed,awgn,0.0,2,standing,0.18971631205673758
+0,cnn,kalman_fixed,awgn,0.0,3,walking,0.27710843373493976
+0,cnn,kalman_fixed,awgn,0.0,4,running,0.6282051282051282
+0,cnn,kalman_fixed,awgn,0.0,5,cycling,0.559931506849315
+0,cnn,kalman_fixed,awgn,0.0,6,nordic_walking,0.3171471927162367
+0,cnn,kalman_fixed,awgn,0.0,7,ascending_stairs,0.8696969696969697
+0,cnn,kalman_fixed,awgn,0.0,8,descending_stairs,0.5830388692579506
+0,cnn,kalman_fixed,awgn,0.0,9,vacuum_cleaning,0.7653631284916201
+0,cnn,kalman_fixed,awgn,0.0,10,ironing,0.5508819538670285
+0,cnn,kalman_fixed,awgn,0.0,11,rope_jumping,0.6359649122807017
+0,cnn,kalman_fixed,drift,0.25,0,lying,0.9403254972875226
+0,cnn,kalman_fixed,drift,0.25,1,sitting,0.24865831842576028
+0,cnn,kalman_fixed,drift,0.25,2,standing,0.5283687943262412
+0,cnn,kalman_fixed,drift,0.25,3,walking,0.41365461847389556
+0,cnn,kalman_fixed,drift,0.25,4,running,0.6230769230769231
+0,cnn,kalman_fixed,drift,0.25,5,cycling,0.5273972602739726
+0,cnn,kalman_fixed,drift,0.25,6,nordic_walking,0.3201820940819423
+0,cnn,kalman_fixed,drift,0.25,7,ascending_stairs,0.8454545454545455
+0,cnn,kalman_fixed,drift,0.25,8,descending_stairs,0.5406360424028268
+0,cnn,kalman_fixed,drift,0.25,9,vacuum_cleaning,0.7690875232774674
+0,cnn,kalman_fixed,drift,0.25,10,ironing,0.66078697421981
+0,cnn,kalman_fixed,drift,0.25,11,rope_jumping,0.6359649122807017
+0,cnn,kalman_fixed,drift,0.75,0,lying,0.9403254972875226
+0,cnn,kalman_fixed,drift,0.75,1,sitting,0.22540250447227192
+0,cnn,kalman_fixed,drift,0.75,2,standing,0.10460992907801418
+0,cnn,kalman_fixed,drift,0.75,3,walking,0.3654618473895582
+0,cnn,kalman_fixed,drift,0.75,4,running,0.5948717948717949
+0,cnn,kalman_fixed,drift,0.75,5,cycling,0.4828767123287671
+0,cnn,kalman_fixed,drift,0.75,6,nordic_walking,0.2746585735963581
+0,cnn,kalman_fixed,drift,0.75,7,ascending_stairs,0.7757575757575758
+0,cnn,kalman_fixed,drift,0.75,8,descending_stairs,0.4734982332155477
+0,cnn,kalman_fixed,drift,0.75,9,vacuum_cleaning,0.6890130353817505
+0,cnn,kalman_fixed,drift,0.75,10,ironing,0.4681139755766621
+0,cnn,kalman_fixed,drift,0.75,11,rope_jumping,0.6403508771929824
+0,cnn,kalman_fixed,drift,1.5,0,lying,0.9385171790235082
+0,cnn,kalman_fixed,drift,1.5,1,sitting,0.028622540250447227
+0,cnn,kalman_fixed,drift,1.5,2,standing,0.0
+0,cnn,kalman_fixed,drift,1.5,3,walking,0.2289156626506024
+0,cnn,kalman_fixed,drift,1.5,4,running,0.4897435897435897
+0,cnn,kalman_fixed,drift,1.5,5,cycling,0.24143835616438356
+0,cnn,kalman_fixed,drift,1.5,6,nordic_walking,0.18209408194233687
+0,cnn,kalman_fixed,drift,1.5,7,ascending_stairs,0.6515151515151515
+0,cnn,kalman_fixed,drift,1.5,8,descending_stairs,0.36395759717314485
+0,cnn,kalman_fixed,drift,1.5,9,vacuum_cleaning,0.3370577281191806
+0,cnn,kalman_fixed,drift,1.5,10,ironing,0.05970149253731343
+0,cnn,kalman_fixed,drift,1.5,11,rope_jumping,0.6096491228070176
+0,cnn,kalman_fixed,spikes,"(0.002, 2.0)",0,lying,0.9421338155515371
+0,cnn,kalman_fixed,spikes,"(0.002, 2.0)",1,sitting,0.23792486583184258
+0,cnn,kalman_fixed,spikes,"(0.002, 2.0)",2,standing,0.5514184397163121
+0,cnn,kalman_fixed,spikes,"(0.002, 2.0)",3,walking,0.4497991967871486
+0,cnn,kalman_fixed,spikes,"(0.002, 2.0)",4,running,0.6282051282051282
+0,cnn,kalman_fixed,spikes,"(0.002, 2.0)",5,cycling,0.5513698630136986
+0,cnn,kalman_fixed,spikes,"(0.002, 2.0)",6,nordic_walking,0.3201820940819423
+0,cnn,kalman_fixed,spikes,"(0.002, 2.0)",7,ascending_stairs,0.8636363636363636
+0,cnn,kalman_fixed,spikes,"(0.002, 2.0)",8,descending_stairs,0.5371024734982333
+0,cnn,kalman_fixed,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.776536312849162
+0,cnn,kalman_fixed,spikes,"(0.002, 2.0)",10,ironing,0.6702849389416553
+0,cnn,kalman_fixed,spikes,"(0.002, 2.0)",11,rope_jumping,0.6359649122807017
+0,cnn,kalman_fixed,spikes,"(0.01, 3.0)",0,lying,0.9421338155515371
+0,cnn,kalman_fixed,spikes,"(0.01, 3.0)",1,sitting,0.24150268336314848
+0,cnn,kalman_fixed,spikes,"(0.01, 3.0)",2,standing,0.5425531914893617
+0,cnn,kalman_fixed,spikes,"(0.01, 3.0)",3,walking,0.44176706827309237
+0,cnn,kalman_fixed,spikes,"(0.01, 3.0)",4,running,0.6282051282051282
+0,cnn,kalman_fixed,spikes,"(0.01, 3.0)",5,cycling,0.5702054794520548
+0,cnn,kalman_fixed,spikes,"(0.01, 3.0)",6,nordic_walking,0.3171471927162367
+0,cnn,kalman_fixed,spikes,"(0.01, 3.0)",7,ascending_stairs,0.8636363636363636
+0,cnn,kalman_fixed,spikes,"(0.01, 3.0)",8,descending_stairs,0.5406360424028268
+0,cnn,kalman_fixed,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.7802607076350093
+0,cnn,kalman_fixed,spikes,"(0.01, 3.0)",10,ironing,0.655359565807327
+0,cnn,kalman_fixed,spikes,"(0.01, 3.0)",11,rope_jumping,0.6359649122807017
+0,cnn,kalman_fixed,spikes,"(0.03, 4.0)",0,lying,0.9403254972875226
+0,cnn,kalman_fixed,spikes,"(0.03, 4.0)",1,sitting,0.23434704830053668
+0,cnn,kalman_fixed,spikes,"(0.03, 4.0)",2,standing,0.42730496453900707
+0,cnn,kalman_fixed,spikes,"(0.03, 4.0)",3,walking,0.35609103078982596
+0,cnn,kalman_fixed,spikes,"(0.03, 4.0)",4,running,0.6230769230769231
+0,cnn,kalman_fixed,spikes,"(0.03, 4.0)",5,cycling,0.5787671232876712
+0,cnn,kalman_fixed,spikes,"(0.03, 4.0)",6,nordic_walking,0.32473444613050073
+0,cnn,kalman_fixed,spikes,"(0.03, 4.0)",7,ascending_stairs,0.8636363636363636
+0,cnn,kalman_fixed,spikes,"(0.03, 4.0)",8,descending_stairs,0.5371024734982333
+0,cnn,kalman_fixed,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.7690875232774674
+0,cnn,kalman_fixed,spikes,"(0.03, 4.0)",10,ironing,0.6160108548168249
+0,cnn,kalman_fixed,spikes,"(0.03, 4.0)",11,rope_jumping,0.6359649122807017
+0,cnn,kalman_fixed,dropout,0.05,0,lying,0.9403254972875226
+0,cnn,kalman_fixed,dropout,0.05,1,sitting,0.23792486583184258
+0,cnn,kalman_fixed,dropout,0.05,2,standing,0.5762411347517731
+0,cnn,kalman_fixed,dropout,0.05,3,walking,0.4109772423025435
+0,cnn,kalman_fixed,dropout,0.05,4,running,0.6128205128205129
+0,cnn,kalman_fixed,dropout,0.05,5,cycling,0.5393835616438356
+0,cnn,kalman_fixed,dropout,0.05,6,nordic_walking,0.3216995447647951
+0,cnn,kalman_fixed,dropout,0.05,7,ascending_stairs,0.8333333333333334
+0,cnn,kalman_fixed,dropout,0.05,8,descending_stairs,0.5229681978798587
+0,cnn,kalman_fixed,dropout,0.05,9,vacuum_cleaning,0.770949720670391
+0,cnn,kalman_fixed,dropout,0.05,10,ironing,0.6743554952510177
+0,cnn,kalman_fixed,dropout,0.05,11,rope_jumping,0.6359649122807017
+0,cnn,kalman_fixed,dropout,0.15,0,lying,0.9403254972875226
+0,cnn,kalman_fixed,dropout,0.15,1,sitting,0.23792486583184258
+0,cnn,kalman_fixed,dropout,0.15,2,standing,0.75
+0,cnn,kalman_fixed,dropout,0.15,3,walking,0.2878179384203481
+0,cnn,kalman_fixed,dropout,0.15,4,running,0.5564102564102564
+0,cnn,kalman_fixed,dropout,0.15,5,cycling,0.5325342465753424
+0,cnn,kalman_fixed,dropout,0.15,6,nordic_walking,0.3232169954476479
+0,cnn,kalman_fixed,dropout,0.15,7,ascending_stairs,0.7484848484848485
+0,cnn,kalman_fixed,dropout,0.15,8,descending_stairs,0.5371024734982333
+0,cnn,kalman_fixed,dropout,0.15,9,vacuum_cleaning,0.7653631284916201
+0,cnn,kalman_fixed,dropout,0.15,10,ironing,0.7028493894165536
+0,cnn,kalman_fixed,dropout,0.15,11,rope_jumping,0.6359649122807017
+0,cnn,kalman_fixed,dropout,0.3,0,lying,0.9403254972875226
+0,cnn,kalman_fixed,dropout,0.3,1,sitting,0.29159212880143115
+0,cnn,kalman_fixed,dropout,0.3,2,standing,0.8776595744680851
+0,cnn,kalman_fixed,dropout,0.3,3,walking,0.17269076305220885
+0,cnn,kalman_fixed,dropout,0.3,4,running,0.4076923076923077
+0,cnn,kalman_fixed,dropout,0.3,5,cycling,0.5068493150684932
+0,cnn,kalman_fixed,dropout,0.3,6,nordic_walking,0.3292867981790592
+0,cnn,kalman_fixed,dropout,0.3,7,ascending_stairs,0.6454545454545455
+0,cnn,kalman_fixed,dropout,0.3,8,descending_stairs,0.49823321554770317
+0,cnn,kalman_fixed,dropout,0.3,9,vacuum_cleaning,0.707635009310987
+0,cnn,kalman_fixed,dropout,0.3,10,ironing,0.7435549525101763
+0,cnn,kalman_fixed,dropout,0.3,11,rope_jumping,0.6271929824561403
+0,cnn_lstm,kalman_fixed,clean,0,0,lying,0.945750452079566
+0,cnn_lstm,kalman_fixed,clean,0,1,sitting,0.5313059033989267
+0,cnn_lstm,kalman_fixed,clean,0,2,standing,0.44680851063829785
+0,cnn_lstm,kalman_fixed,clean,0,3,walking,0.5247657295850067
+0,cnn_lstm,kalman_fixed,clean,0,4,running,0.4794871794871795
+0,cnn_lstm,kalman_fixed,clean,0,5,cycling,0.351027397260274
+0,cnn_lstm,kalman_fixed,clean,0,6,nordic_walking,0.5326251896813353
+0,cnn_lstm,kalman_fixed,clean,0,7,ascending_stairs,0.6757575757575758
+0,cnn_lstm,kalman_fixed,clean,0,8,descending_stairs,0.6183745583038869
+0,cnn_lstm,kalman_fixed,clean,0,9,vacuum_cleaning,0.8286778398510242
+0,cnn_lstm,kalman_fixed,clean,0,10,ironing,0.7069199457259159
+0,cnn_lstm,kalman_fixed,clean,0,11,rope_jumping,0.7587719298245614
+0,cnn_lstm,kalman_fixed,awgn,15.0,0,lying,0.945750452079566
+0,cnn_lstm,kalman_fixed,awgn,15.0,1,sitting,0.48300536672629696
+0,cnn_lstm,kalman_fixed,awgn,15.0,2,standing,0.425531914893617
+0,cnn_lstm,kalman_fixed,awgn,15.0,3,walking,0.5113788487282463
+0,cnn_lstm,kalman_fixed,awgn,15.0,4,running,0.4794871794871795
+0,cnn_lstm,kalman_fixed,awgn,15.0,5,cycling,0.3698630136986301
+0,cnn_lstm,kalman_fixed,awgn,15.0,6,nordic_walking,0.5341426403641881
+0,cnn_lstm,kalman_fixed,awgn,15.0,7,ascending_stairs,0.6696969696969697
+0,cnn_lstm,kalman_fixed,awgn,15.0,8,descending_stairs,0.6183745583038869
+0,cnn_lstm,kalman_fixed,awgn,15.0,9,vacuum_cleaning,0.839851024208566
+0,cnn_lstm,kalman_fixed,awgn,15.0,10,ironing,0.7055630936227951
+0,cnn_lstm,kalman_fixed,awgn,15.0,11,rope_jumping,0.7587719298245614
+0,cnn_lstm,kalman_fixed,awgn,5.0,0,lying,0.945750452079566
+0,cnn_lstm,kalman_fixed,awgn,5.0,1,sitting,0.4347048300536673
+0,cnn_lstm,kalman_fixed,awgn,5.0,2,standing,0.3280141843971631
+0,cnn_lstm,kalman_fixed,awgn,5.0,3,walking,0.43105756358768405
+0,cnn_lstm,kalman_fixed,awgn,5.0,4,running,0.5487179487179488
+0,cnn_lstm,kalman_fixed,awgn,5.0,5,cycling,0.4092465753424658
+0,cnn_lstm,kalman_fixed,awgn,5.0,6,nordic_walking,0.5447647951441578
+0,cnn_lstm,kalman_fixed,awgn,5.0,7,ascending_stairs,0.693939393939394
+0,cnn_lstm,kalman_fixed,awgn,5.0,8,descending_stairs,0.6289752650176679
+0,cnn_lstm,kalman_fixed,awgn,5.0,9,vacuum_cleaning,0.8417132216014898
+0,cnn_lstm,kalman_fixed,awgn,5.0,10,ironing,0.6757123473541384
+0,cnn_lstm,kalman_fixed,awgn,5.0,11,rope_jumping,0.7675438596491229
+0,cnn_lstm,kalman_fixed,awgn,0.0,0,lying,0.9403254972875226
+0,cnn_lstm,kalman_fixed,awgn,0.0,1,sitting,0.2808586762075134
+0,cnn_lstm,kalman_fixed,awgn,0.0,2,standing,0.08156028368794327
+0,cnn_lstm,kalman_fixed,awgn,0.0,3,walking,0.2891566265060241
+0,cnn_lstm,kalman_fixed,awgn,0.0,4,running,0.6538461538461539
+0,cnn_lstm,kalman_fixed,awgn,0.0,5,cycling,0.4195205479452055
+0,cnn_lstm,kalman_fixed,awgn,0.0,6,nordic_walking,0.4931714719271624
+0,cnn_lstm,kalman_fixed,awgn,0.0,7,ascending_stairs,0.703030303030303
+0,cnn_lstm,kalman_fixed,awgn,0.0,8,descending_stairs,0.5971731448763251
+0,cnn_lstm,kalman_fixed,awgn,0.0,9,vacuum_cleaning,0.8379888268156425
+0,cnn_lstm,kalman_fixed,awgn,0.0,10,ironing,0.5549525101763908
+0,cnn_lstm,kalman_fixed,awgn,0.0,11,rope_jumping,0.7982456140350878
+0,cnn_lstm,kalman_fixed,drift,0.25,0,lying,0.9439421338155516
+0,cnn_lstm,kalman_fixed,drift,0.25,1,sitting,0.47227191413237923
+0,cnn_lstm,kalman_fixed,drift,0.25,2,standing,0.5
+0,cnn_lstm,kalman_fixed,drift,0.25,3,walking,0.47523427041499333
+0,cnn_lstm,kalman_fixed,drift,0.25,4,running,0.4846153846153846
+0,cnn_lstm,kalman_fixed,drift,0.25,5,cycling,0.3578767123287671
+0,cnn_lstm,kalman_fixed,drift,0.25,6,nordic_walking,0.5068285280728376
+0,cnn_lstm,kalman_fixed,drift,0.25,7,ascending_stairs,0.6787878787878788
+0,cnn_lstm,kalman_fixed,drift,0.25,8,descending_stairs,0.5971731448763251
+0,cnn_lstm,kalman_fixed,drift,0.25,9,vacuum_cleaning,0.8361266294227188
+0,cnn_lstm,kalman_fixed,drift,0.25,10,ironing,0.6635006784260515
+0,cnn_lstm,kalman_fixed,drift,0.25,11,rope_jumping,0.7631578947368421
+0,cnn_lstm,kalman_fixed,drift,0.75,0,lying,0.945750452079566
+0,cnn_lstm,kalman_fixed,drift,0.75,1,sitting,0.38998211091234347
+0,cnn_lstm,kalman_fixed,drift,0.75,2,standing,0.14893617021276595
+0,cnn_lstm,kalman_fixed,drift,0.75,3,walking,0.4524765729585007
+0,cnn_lstm,kalman_fixed,drift,0.75,4,running,0.517948717948718
+0,cnn_lstm,kalman_fixed,drift,0.75,5,cycling,0.24143835616438356
+0,cnn_lstm,kalman_fixed,drift,0.75,6,nordic_walking,0.3095599393019727
+0,cnn_lstm,kalman_fixed,drift,0.75,7,ascending_stairs,0.6363636363636364
+0,cnn_lstm,kalman_fixed,drift,0.75,8,descending_stairs,0.5547703180212014
+0,cnn_lstm,kalman_fixed,drift,0.75,9,vacuum_cleaning,0.7951582867783985
+0,cnn_lstm,kalman_fixed,drift,0.75,10,ironing,0.35278154681139756
+0,cnn_lstm,kalman_fixed,drift,0.75,11,rope_jumping,0.7456140350877193
+0,cnn_lstm,kalman_fixed,drift,1.5,0,lying,0.9132007233273056
+0,cnn_lstm,kalman_fixed,drift,1.5,1,sitting,0.06618962432915922
+0,cnn_lstm,kalman_fixed,drift,1.5,2,standing,0.0070921985815602835
+0,cnn_lstm,kalman_fixed,drift,1.5,3,walking,0.3467202141900937
+0,cnn_lstm,kalman_fixed,drift,1.5,4,running,0.4794871794871795
+0,cnn_lstm,kalman_fixed,drift,1.5,5,cycling,0.07534246575342465
+0,cnn_lstm,kalman_fixed,drift,1.5,6,nordic_walking,0.21547799696509864
+0,cnn_lstm,kalman_fixed,drift,1.5,7,ascending_stairs,0.4696969696969697
+0,cnn_lstm,kalman_fixed,drift,1.5,8,descending_stairs,0.35335689045936397
+0,cnn_lstm,kalman_fixed,drift,1.5,9,vacuum_cleaning,0.4692737430167598
+0,cnn_lstm,kalman_fixed,drift,1.5,10,ironing,0.050203527815468114
+0,cnn_lstm,kalman_fixed,drift,1.5,11,rope_jumping,0.7149122807017544
+0,cnn_lstm,kalman_fixed,spikes,"(0.002, 2.0)",0,lying,0.9439421338155516
+0,cnn_lstm,kalman_fixed,spikes,"(0.002, 2.0)",1,sitting,0.5152057245080501
+0,cnn_lstm,kalman_fixed,spikes,"(0.002, 2.0)",2,standing,0.4397163120567376
+0,cnn_lstm,kalman_fixed,spikes,"(0.002, 2.0)",3,walking,0.5207496653279786
+0,cnn_lstm,kalman_fixed,spikes,"(0.002, 2.0)",4,running,0.4794871794871795
+0,cnn_lstm,kalman_fixed,spikes,"(0.002, 2.0)",5,cycling,0.3527397260273973
+0,cnn_lstm,kalman_fixed,spikes,"(0.002, 2.0)",6,nordic_walking,0.5326251896813353
+0,cnn_lstm,kalman_fixed,spikes,"(0.002, 2.0)",7,ascending_stairs,0.6818181818181818
+0,cnn_lstm,kalman_fixed,spikes,"(0.002, 2.0)",8,descending_stairs,0.6254416961130742
+0,cnn_lstm,kalman_fixed,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.8286778398510242
+0,cnn_lstm,kalman_fixed,spikes,"(0.002, 2.0)",10,ironing,0.7055630936227951
+0,cnn_lstm,kalman_fixed,spikes,"(0.002, 2.0)",11,rope_jumping,0.7543859649122807
+0,cnn_lstm,kalman_fixed,spikes,"(0.01, 3.0)",0,lying,0.945750452079566
+0,cnn_lstm,kalman_fixed,spikes,"(0.01, 3.0)",1,sitting,0.46869409660107336
+0,cnn_lstm,kalman_fixed,spikes,"(0.01, 3.0)",2,standing,0.39893617021276595
+0,cnn_lstm,kalman_fixed,spikes,"(0.01, 3.0)",3,walking,0.49531459170013387
+0,cnn_lstm,kalman_fixed,spikes,"(0.01, 3.0)",4,running,0.5025641025641026
+0,cnn_lstm,kalman_fixed,spikes,"(0.01, 3.0)",5,cycling,0.3664383561643836
+0,cnn_lstm,kalman_fixed,spikes,"(0.01, 3.0)",6,nordic_walking,0.5356600910470409
+0,cnn_lstm,kalman_fixed,spikes,"(0.01, 3.0)",7,ascending_stairs,0.6727272727272727
+0,cnn_lstm,kalman_fixed,spikes,"(0.01, 3.0)",8,descending_stairs,0.6325088339222615
+0,cnn_lstm,kalman_fixed,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.8435754189944135
+0,cnn_lstm,kalman_fixed,spikes,"(0.01, 3.0)",10,ironing,0.6933514246947082
+0,cnn_lstm,kalman_fixed,spikes,"(0.01, 3.0)",11,rope_jumping,0.7675438596491229
+0,cnn_lstm,kalman_fixed,spikes,"(0.03, 4.0)",0,lying,0.9439421338155516
+0,cnn_lstm,kalman_fixed,spikes,"(0.03, 4.0)",1,sitting,0.40966010733452596
+0,cnn_lstm,kalman_fixed,spikes,"(0.03, 4.0)",2,standing,0.29609929078014185
+0,cnn_lstm,kalman_fixed,spikes,"(0.03, 4.0)",3,walking,0.4109772423025435
+0,cnn_lstm,kalman_fixed,spikes,"(0.03, 4.0)",4,running,0.5717948717948718
+0,cnn_lstm,kalman_fixed,spikes,"(0.03, 4.0)",5,cycling,0.4092465753424658
+0,cnn_lstm,kalman_fixed,spikes,"(0.03, 4.0)",6,nordic_walking,0.5584218512898331
+0,cnn_lstm,kalman_fixed,spikes,"(0.03, 4.0)",7,ascending_stairs,0.6878787878787879
+0,cnn_lstm,kalman_fixed,spikes,"(0.03, 4.0)",8,descending_stairs,0.6219081272084805
+0,cnn_lstm,kalman_fixed,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.8547486033519553
+0,cnn_lstm,kalman_fixed,spikes,"(0.03, 4.0)",10,ironing,0.6635006784260515
+0,cnn_lstm,kalman_fixed,spikes,"(0.03, 4.0)",11,rope_jumping,0.7719298245614035
+0,cnn_lstm,kalman_fixed,dropout,0.05,0,lying,0.945750452079566
+0,cnn_lstm,kalman_fixed,dropout,0.05,1,sitting,0.4525939177101968
+0,cnn_lstm,kalman_fixed,dropout,0.05,2,standing,0.46631205673758863
+0,cnn_lstm,kalman_fixed,dropout,0.05,3,walking,0.48326639892904955
+0,cnn_lstm,kalman_fixed,dropout,0.05,4,running,0.4512820512820513
+0,cnn_lstm,kalman_fixed,dropout,0.05,5,cycling,0.3527397260273973
+0,cnn_lstm,kalman_fixed,dropout,0.05,6,nordic_walking,0.5053110773899848
+0,cnn_lstm,kalman_fixed,dropout,0.05,7,ascending_stairs,0.6696969696969697
+0,cnn_lstm,kalman_fixed,dropout,0.05,8,descending_stairs,0.6042402826855123
+0,cnn_lstm,kalman_fixed,dropout,0.05,9,vacuum_cleaning,0.8156424581005587
+0,cnn_lstm,kalman_fixed,dropout,0.05,10,ironing,0.7150610583446404
+0,cnn_lstm,kalman_fixed,dropout,0.05,11,rope_jumping,0.7763157894736842
+0,cnn_lstm,kalman_fixed,dropout,0.15,0,lying,0.945750452079566
+0,cnn_lstm,kalman_fixed,dropout,0.15,1,sitting,0.4597495527728086
+0,cnn_lstm,kalman_fixed,dropout,0.15,2,standing,0.7588652482269503
+0,cnn_lstm,kalman_fixed,dropout,0.15,3,walking,0.45515394912985274
+0,cnn_lstm,kalman_fixed,dropout,0.15,4,running,0.36923076923076925
+0,cnn_lstm,kalman_fixed,dropout,0.15,5,cycling,0.2962328767123288
+0,cnn_lstm,kalman_fixed,dropout,0.15,6,nordic_walking,0.37632776934749623
+0,cnn_lstm,kalman_fixed,dropout,0.15,7,ascending_stairs,0.6454545454545455
+0,cnn_lstm,kalman_fixed,dropout,0.15,8,descending_stairs,0.6219081272084805
+0,cnn_lstm,kalman_fixed,dropout,0.15,9,vacuum_cleaning,0.7877094972067039
+0,cnn_lstm,kalman_fixed,dropout,0.15,10,ironing,0.7354138398914518
+0,cnn_lstm,kalman_fixed,dropout,0.15,11,rope_jumping,0.7719298245614035
+0,cnn_lstm,kalman_fixed,dropout,0.3,0,lying,0.9421338155515371
+0,cnn_lstm,kalman_fixed,dropout,0.3,1,sitting,0.518783542039356
+0,cnn_lstm,kalman_fixed,dropout,0.3,2,standing,0.8546099290780141
+0,cnn_lstm,kalman_fixed,dropout,0.3,3,walking,0.3668005354752343
+0,cnn_lstm,kalman_fixed,dropout,0.3,4,running,0.2846153846153846
+0,cnn_lstm,kalman_fixed,dropout,0.3,5,cycling,0.2568493150684932
+0,cnn_lstm,kalman_fixed,dropout,0.3,6,nordic_walking,0.19423368740515934
+0,cnn_lstm,kalman_fixed,dropout,0.3,7,ascending_stairs,0.5757575757575758
+0,cnn_lstm,kalman_fixed,dropout,0.3,8,descending_stairs,0.568904593639576
+0,cnn_lstm,kalman_fixed,dropout,0.3,9,vacuum_cleaning,0.7281191806331471
+0,cnn_lstm,kalman_fixed,dropout,0.3,10,ironing,0.7666214382632293
+0,cnn_lstm,kalman_fixed,dropout,0.3,11,rope_jumping,0.7763157894736842
+0,rf,kalman_adaptive,clean,0,0,lying,0.9403254972875226
+0,rf,kalman_adaptive,clean,0,1,sitting,0.813953488372093
+0,rf,kalman_adaptive,clean,0,2,standing,0.8067375886524822
+0,rf,kalman_adaptive,clean,0,3,walking,0.9598393574297188
+0,rf,kalman_adaptive,clean,0,4,running,0.9282051282051282
+0,rf,kalman_adaptive,clean,0,5,cycling,0.9315068493150684
+0,rf,kalman_adaptive,clean,0,6,nordic_walking,0.9059180576631259
+0,rf,kalman_adaptive,clean,0,7,ascending_stairs,0.8939393939393939
+0,rf,kalman_adaptive,clean,0,8,descending_stairs,0.8692579505300353
+0,rf,kalman_adaptive,clean,0,9,vacuum_cleaning,0.925512104283054
+0,rf,kalman_adaptive,clean,0,10,ironing,0.932157394843962
+0,rf,kalman_adaptive,clean,0,11,rope_jumping,0.868421052631579
+0,rf,kalman_adaptive,awgn,15.0,0,lying,0.9403254972875226
+0,rf,kalman_adaptive,awgn,15.0,1,sitting,0.06440071556350627
+0,rf,kalman_adaptive,awgn,15.0,2,standing,0.0017730496453900709
+0,rf,kalman_adaptive,awgn,15.0,3,walking,0.9571619812583668
+0,rf,kalman_adaptive,awgn,15.0,4,running,0.9282051282051282
+0,rf,kalman_adaptive,awgn,15.0,5,cycling,0.9811643835616438
+0,rf,kalman_adaptive,awgn,15.0,6,nordic_walking,0.9377845220030349
+0,rf,kalman_adaptive,awgn,15.0,7,ascending_stairs,0.8939393939393939
+0,rf,kalman_adaptive,awgn,15.0,8,descending_stairs,0.8586572438162544
+0,rf,kalman_adaptive,awgn,15.0,9,vacuum_cleaning,0.9348230912476723
+0,rf,kalman_adaptive,awgn,15.0,10,ironing,0.11668928086838534
+0,rf,kalman_adaptive,awgn,15.0,11,rope_jumping,0.8728070175438597
+0,rf,kalman_adaptive,awgn,5.0,0,lying,0.9367088607594937
+0,rf,kalman_adaptive,awgn,5.0,1,sitting,0.0
+0,rf,kalman_adaptive,awgn,5.0,2,standing,0.0
+0,rf,kalman_adaptive,awgn,5.0,3,walking,0.784471218206158
+0,rf,kalman_adaptive,awgn,5.0,4,running,0.9282051282051282
+0,rf,kalman_adaptive,awgn,5.0,5,cycling,0.9948630136986302
+0,rf,kalman_adaptive,awgn,5.0,6,nordic_walking,0.9666160849772383
+0,rf,kalman_adaptive,awgn,5.0,7,ascending_stairs,0.8848484848484849
+0,rf,kalman_adaptive,awgn,5.0,8,descending_stairs,0.8657243816254417
+0,rf,kalman_adaptive,awgn,5.0,9,vacuum_cleaning,0.6945996275605214
+0,rf,kalman_adaptive,awgn,5.0,10,ironing,0.0
+0,rf,kalman_adaptive,awgn,5.0,11,rope_jumping,0.881578947368421
+0,rf,kalman_adaptive,awgn,0.0,0,lying,0.9204339963833634
+0,rf,kalman_adaptive,awgn,0.0,1,sitting,0.0
+0,rf,kalman_adaptive,awgn,0.0,2,standing,0.0
+0,rf,kalman_adaptive,awgn,0.0,3,walking,0.2556894243641232
+0,rf,kalman_adaptive,awgn,0.0,4,running,0.9307692307692308
+0,rf,kalman_adaptive,awgn,0.0,5,cycling,0.9674657534246576
+0,rf,kalman_adaptive,awgn,0.0,6,nordic_walking,0.9681335356600911
+0,rf,kalman_adaptive,awgn,0.0,7,ascending_stairs,0.8393939393939394
+0,rf,kalman_adaptive,awgn,0.0,8,descending_stairs,0.8763250883392226
+0,rf,kalman_adaptive,awgn,0.0,9,vacuum_cleaning,0.43947858472998136
+0,rf,kalman_adaptive,awgn,0.0,10,ironing,0.0
+0,rf,kalman_adaptive,awgn,0.0,11,rope_jumping,0.8859649122807017
+0,rf,kalman_adaptive,drift,0.25,0,lying,0.9403254972875226
+0,rf,kalman_adaptive,drift,0.25,1,sitting,0.5885509838998211
+0,rf,kalman_adaptive,drift,0.25,2,standing,0.26773049645390073
+0,rf,kalman_adaptive,drift,0.25,3,walking,0.9571619812583668
+0,rf,kalman_adaptive,drift,0.25,4,running,0.9256410256410257
+0,rf,kalman_adaptive,drift,0.25,5,cycling,0.9041095890410958
+0,rf,kalman_adaptive,drift,0.25,6,nordic_walking,0.9059180576631259
+0,rf,kalman_adaptive,drift,0.25,7,ascending_stairs,0.896969696969697
+0,rf,kalman_adaptive,drift,0.25,8,descending_stairs,0.8515901060070671
+0,rf,kalman_adaptive,drift,0.25,9,vacuum_cleaning,0.957169459962756
+0,rf,kalman_adaptive,drift,0.25,10,ironing,0.7177747625508819
+0,rf,kalman_adaptive,drift,0.25,11,rope_jumping,0.8640350877192983
+0,rf,kalman_adaptive,drift,0.75,0,lying,0.972875226039783
+0,rf,kalman_adaptive,drift,0.75,1,sitting,0.0035778175313059034
+0,rf,kalman_adaptive,drift,0.75,2,standing,0.0
+0,rf,kalman_adaptive,drift,0.75,3,walking,0.8714859437751004
+0,rf,kalman_adaptive,drift,0.75,4,running,0.9307692307692308
+0,rf,kalman_adaptive,drift,0.75,5,cycling,0.4743150684931507
+0,rf,kalman_adaptive,drift,0.75,6,nordic_walking,0.8634294385432474
+0,rf,kalman_adaptive,drift,0.75,7,ascending_stairs,0.9303030303030303
+0,rf,kalman_adaptive,drift,0.75,8,descending_stairs,0.7809187279151943
+0,rf,kalman_adaptive,drift,0.75,9,vacuum_cleaning,0.8547486033519553
+0,rf,kalman_adaptive,drift,0.75,10,ironing,0.009497964721845319
+0,rf,kalman_adaptive,drift,0.75,11,rope_jumping,0.8728070175438597
+0,rf,kalman_adaptive,drift,1.5,0,lying,0.9475587703435805
+0,rf,kalman_adaptive,drift,1.5,1,sitting,0.0
+0,rf,kalman_adaptive,drift,1.5,2,standing,0.0
+0,rf,kalman_adaptive,drift,1.5,3,walking,0.05756358768406961
+0,rf,kalman_adaptive,drift,1.5,4,running,0.9307692307692308
+0,rf,kalman_adaptive,drift,1.5,5,cycling,0.0
+0,rf,kalman_adaptive,drift,1.5,6,nordic_walking,0.2306525037936267
+0,rf,kalman_adaptive,drift,1.5,7,ascending_stairs,0.9727272727272728
+0,rf,kalman_adaptive,drift,1.5,8,descending_stairs,0.6042402826855123
+0,rf,kalman_adaptive,drift,1.5,9,vacuum_cleaning,0.10614525139664804
+0,rf,kalman_adaptive,drift,1.5,10,ironing,0.0
+0,rf,kalman_adaptive,drift,1.5,11,rope_jumping,0.8728070175438597
+0,rf,kalman_adaptive,spikes,"(0.002, 2.0)",0,lying,0.9403254972875226
+0,rf,kalman_adaptive,spikes,"(0.002, 2.0)",1,sitting,0.8318425760286225
+0,rf,kalman_adaptive,spikes,"(0.002, 2.0)",2,standing,0.7570921985815603
+0,rf,kalman_adaptive,spikes,"(0.002, 2.0)",3,walking,0.9598393574297188
+0,rf,kalman_adaptive,spikes,"(0.002, 2.0)",4,running,0.9282051282051282
+0,rf,kalman_adaptive,spikes,"(0.002, 2.0)",5,cycling,0.9383561643835616
+0,rf,kalman_adaptive,spikes,"(0.002, 2.0)",6,nordic_walking,0.91350531107739
+0,rf,kalman_adaptive,spikes,"(0.002, 2.0)",7,ascending_stairs,0.8939393939393939
+0,rf,kalman_adaptive,spikes,"(0.002, 2.0)",8,descending_stairs,0.872791519434629
+0,rf,kalman_adaptive,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.931098696461825
+0,rf,kalman_adaptive,spikes,"(0.002, 2.0)",10,ironing,0.926729986431479
+0,rf,kalman_adaptive,spikes,"(0.002, 2.0)",11,rope_jumping,0.868421052631579
+0,rf,kalman_adaptive,spikes,"(0.01, 3.0)",0,lying,0.9403254972875226
+0,rf,kalman_adaptive,spikes,"(0.01, 3.0)",1,sitting,0.8336314847942755
+0,rf,kalman_adaptive,spikes,"(0.01, 3.0)",2,standing,0.5514184397163121
+0,rf,kalman_adaptive,spikes,"(0.01, 3.0)",3,walking,0.9585006693440429
+0,rf,kalman_adaptive,spikes,"(0.01, 3.0)",4,running,0.9282051282051282
+0,rf,kalman_adaptive,spikes,"(0.01, 3.0)",5,cycling,0.9315068493150684
+0,rf,kalman_adaptive,spikes,"(0.01, 3.0)",6,nordic_walking,0.928679817905918
+0,rf,kalman_adaptive,spikes,"(0.01, 3.0)",7,ascending_stairs,0.896969696969697
+0,rf,kalman_adaptive,spikes,"(0.01, 3.0)",8,descending_stairs,0.8763250883392226
+0,rf,kalman_adaptive,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.9292364990689013
+0,rf,kalman_adaptive,spikes,"(0.01, 3.0)",10,ironing,0.8616010854816825
+0,rf,kalman_adaptive,spikes,"(0.01, 3.0)",11,rope_jumping,0.8728070175438597
+0,rf,kalman_adaptive,spikes,"(0.03, 4.0)",0,lying,0.9421338155515371
+0,rf,kalman_adaptive,spikes,"(0.03, 4.0)",1,sitting,0.8425760286225402
+0,rf,kalman_adaptive,spikes,"(0.03, 4.0)",2,standing,0.21453900709219859
+0,rf,kalman_adaptive,spikes,"(0.03, 4.0)",3,walking,0.9477911646586346
+0,rf,kalman_adaptive,spikes,"(0.03, 4.0)",4,running,0.9307692307692308
+0,rf,kalman_adaptive,spikes,"(0.03, 4.0)",5,cycling,0.940068493150685
+0,rf,kalman_adaptive,spikes,"(0.03, 4.0)",6,nordic_walking,0.9484066767830045
+0,rf,kalman_adaptive,spikes,"(0.03, 4.0)",7,ascending_stairs,0.896969696969697
+0,rf,kalman_adaptive,spikes,"(0.03, 4.0)",8,descending_stairs,0.8904593639575972
+0,rf,kalman_adaptive,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.9348230912476723
+0,rf,kalman_adaptive,spikes,"(0.03, 4.0)",10,ironing,0.649932157394844
+0,rf,kalman_adaptive,spikes,"(0.03, 4.0)",11,rope_jumping,0.868421052631579
+0,rf,kalman_adaptive,dropout,0.05,0,lying,0.9403254972875226
+0,rf,kalman_adaptive,dropout,0.05,1,sitting,0.7119856887298748
+0,rf,kalman_adaptive,dropout,0.05,2,standing,0.7730496453900709
+0,rf,kalman_adaptive,dropout,0.05,3,walking,0.9531459170013387
+0,rf,kalman_adaptive,dropout,0.05,4,running,0.9256410256410257
+0,rf,kalman_adaptive,dropout,0.05,5,cycling,0.9315068493150684
+0,rf,kalman_adaptive,dropout,0.05,6,nordic_walking,0.9165402124430956
+0,rf,kalman_adaptive,dropout,0.05,7,ascending_stairs,0.896969696969697
+0,rf,kalman_adaptive,dropout,0.05,8,descending_stairs,0.872791519434629
+0,rf,kalman_adaptive,dropout,0.05,9,vacuum_cleaning,0.9292364990689013
+0,rf,kalman_adaptive,dropout,0.05,10,ironing,0.9335142469470827
+0,rf,kalman_adaptive,dropout,0.05,11,rope_jumping,0.868421052631579
+0,rf,kalman_adaptive,dropout,0.15,0,lying,0.9403254972875226
+0,rf,kalman_adaptive,dropout,0.15,1,sitting,0.6779964221824687
+0,rf,kalman_adaptive,dropout,0.15,2,standing,0.7907801418439716
+0,rf,kalman_adaptive,dropout,0.15,3,walking,0.9357429718875502
+0,rf,kalman_adaptive,dropout,0.15,4,running,0.9051282051282051
+0,rf,kalman_adaptive,dropout,0.15,5,cycling,0.9023972602739726
+0,rf,kalman_adaptive,dropout,0.15,6,nordic_walking,0.8968133535660091
+0,rf,kalman_adaptive,dropout,0.15,7,ascending_stairs,0.8909090909090909
+0,rf,kalman_adaptive,dropout,0.15,8,descending_stairs,0.8621908127208481
+0,rf,kalman_adaptive,dropout,0.15,9,vacuum_cleaning,0.9348230912476723
+0,rf,kalman_adaptive,dropout,0.15,10,ironing,0.9348710990502035
+0,rf,kalman_adaptive,dropout,0.15,11,rope_jumping,0.868421052631579
+0,rf,kalman_adaptive,dropout,0.3,0,lying,0.9403254972875226
+0,rf,kalman_adaptive,dropout,0.3,1,sitting,0.7853309481216458
+0,rf,kalman_adaptive,dropout,0.3,2,standing,0.7624113475177305
+0,rf,kalman_adaptive,dropout,0.3,3,walking,0.7563587684069611
+0,rf,kalman_adaptive,dropout,0.3,4,running,0.7153846153846154
+0,rf,kalman_adaptive,dropout,0.3,5,cycling,0.8835616438356164
+0,rf,kalman_adaptive,dropout,0.3,6,nordic_walking,0.8042488619119879
+0,rf,kalman_adaptive,dropout,0.3,7,ascending_stairs,0.8909090909090909
+0,rf,kalman_adaptive,dropout,0.3,8,descending_stairs,0.8197879858657244
+0,rf,kalman_adaptive,dropout,0.3,9,vacuum_cleaning,0.9050279329608939
+0,rf,kalman_adaptive,dropout,0.3,10,ironing,0.9606512890094979
+0,rf,kalman_adaptive,dropout,0.3,11,rope_jumping,0.8201754385964912
+0,cnn,kalman_adaptive,clean,0,0,lying,0.9385171790235082
+0,cnn,kalman_adaptive,clean,0,1,sitting,0.3291592128801431
+0,cnn,kalman_adaptive,clean,0,2,standing,0.7074468085106383
+0,cnn,kalman_adaptive,clean,0,3,walking,0.6465863453815262
+0,cnn,kalman_adaptive,clean,0,4,running,0.6
+0,cnn,kalman_adaptive,clean,0,5,cycling,0.7345890410958904
+0,cnn,kalman_adaptive,clean,0,6,nordic_walking,0.4006069802731411
+0,cnn,kalman_adaptive,clean,0,7,ascending_stairs,0.5757575757575758
+0,cnn,kalman_adaptive,clean,0,8,descending_stairs,0.568904593639576
+0,cnn,kalman_adaptive,clean,0,9,vacuum_cleaning,0.8324022346368715
+0,cnn,kalman_adaptive,clean,0,10,ironing,0.6648575305291723
+0,cnn,kalman_adaptive,clean,0,11,rope_jumping,0.6842105263157895
+0,cnn,kalman_adaptive,awgn,15.0,0,lying,0.9385171790235082
+0,cnn,kalman_adaptive,awgn,15.0,1,sitting,0.3220035778175313
+0,cnn,kalman_adaptive,awgn,15.0,2,standing,0.7358156028368794
+0,cnn,kalman_adaptive,awgn,15.0,3,walking,0.6465863453815262
+0,cnn,kalman_adaptive,awgn,15.0,4,running,0.6
+0,cnn,kalman_adaptive,awgn,15.0,5,cycling,0.7328767123287672
+0,cnn,kalman_adaptive,awgn,15.0,6,nordic_walking,0.40667678300455234
+0,cnn,kalman_adaptive,awgn,15.0,7,ascending_stairs,0.5787878787878787
+0,cnn,kalman_adaptive,awgn,15.0,8,descending_stairs,0.5724381625441696
+0,cnn,kalman_adaptive,awgn,15.0,9,vacuum_cleaning,0.8268156424581006
+0,cnn,kalman_adaptive,awgn,15.0,10,ironing,0.6282225237449118
+0,cnn,kalman_adaptive,awgn,15.0,11,rope_jumping,0.6842105263157895
+0,cnn,kalman_adaptive,awgn,5.0,0,lying,0.9403254972875226
+0,cnn,kalman_adaptive,awgn,5.0,1,sitting,0.31663685152057247
+0,cnn,kalman_adaptive,awgn,5.0,2,standing,0.6418439716312057
+0,cnn,kalman_adaptive,awgn,5.0,3,walking,0.6398929049531459
+0,cnn,kalman_adaptive,awgn,5.0,4,running,0.5794871794871795
+0,cnn,kalman_adaptive,awgn,5.0,5,cycling,0.726027397260274
+0,cnn,kalman_adaptive,awgn,5.0,6,nordic_walking,0.41122913505311076
+0,cnn,kalman_adaptive,awgn,5.0,7,ascending_stairs,0.5696969696969697
+0,cnn,kalman_adaptive,awgn,5.0,8,descending_stairs,0.5830388692579506
+0,cnn,kalman_adaptive,awgn,5.0,9,vacuum_cleaning,0.8230912476722533
+0,cnn,kalman_adaptive,awgn,5.0,10,ironing,0.5345997286295794
+0,cnn,kalman_adaptive,awgn,5.0,11,rope_jumping,0.6666666666666666
+0,cnn,kalman_adaptive,awgn,0.0,0,lying,0.945750452079566
+0,cnn,kalman_adaptive,awgn,0.0,1,sitting,0.3184257602862254
+0,cnn,kalman_adaptive,awgn,0.0,2,standing,0.4769503546099291
+0,cnn,kalman_adaptive,awgn,0.0,3,walking,0.6706827309236948
+0,cnn,kalman_adaptive,awgn,0.0,4,running,0.541025641025641
+0,cnn,kalman_adaptive,awgn,0.0,5,cycling,0.6883561643835616
+0,cnn,kalman_adaptive,awgn,0.0,6,nordic_walking,0.4309559939301973
+0,cnn,kalman_adaptive,awgn,0.0,7,ascending_stairs,0.5636363636363636
+0,cnn,kalman_adaptive,awgn,0.0,8,descending_stairs,0.5936395759717314
+0,cnn,kalman_adaptive,awgn,0.0,9,vacuum_cleaning,0.8044692737430168
+0,cnn,kalman_adaptive,awgn,0.0,10,ironing,0.3921302578018996
+0,cnn,kalman_adaptive,awgn,0.0,11,rope_jumping,0.6710526315789473
+0,cnn,kalman_adaptive,drift,0.25,0,lying,0.9385171790235082
+0,cnn,kalman_adaptive,drift,0.25,1,sitting,0.33094812164579607
+0,cnn,kalman_adaptive,drift,0.25,2,standing,0.6631205673758865
+0,cnn,kalman_adaptive,drift,0.25,3,walking,0.6452476572958501
+0,cnn,kalman_adaptive,drift,0.25,4,running,0.6025641025641025
+0,cnn,kalman_adaptive,drift,0.25,5,cycling,0.648972602739726
+0,cnn,kalman_adaptive,drift,0.25,6,nordic_walking,0.417298937784522
+0,cnn,kalman_adaptive,drift,0.25,7,ascending_stairs,0.5515151515151515
+0,cnn,kalman_adaptive,drift,0.25,8,descending_stairs,0.5441696113074205
+0,cnn,kalman_adaptive,drift,0.25,9,vacuum_cleaning,0.8268156424581006
+0,cnn,kalman_adaptive,drift,0.25,10,ironing,0.6105834464043419
+0,cnn,kalman_adaptive,drift,0.25,11,rope_jumping,0.6798245614035088
+0,cnn,kalman_adaptive,drift,0.75,0,lying,0.9294755877034359
+0,cnn,kalman_adaptive,drift,0.75,1,sitting,0.3810375670840787
+0,cnn,kalman_adaptive,drift,0.75,2,standing,0.16489361702127658
+0,cnn,kalman_adaptive,drift,0.75,3,walking,0.607764390896921
+0,cnn,kalman_adaptive,drift,0.75,4,running,0.5538461538461539
+0,cnn,kalman_adaptive,drift,0.75,5,cycling,0.5684931506849316
+0,cnn,kalman_adaptive,drift,0.75,6,nordic_walking,0.4294385432473445
+0,cnn,kalman_adaptive,drift,0.75,7,ascending_stairs,0.509090909090909
+0,cnn,kalman_adaptive,drift,0.75,8,descending_stairs,0.45229681978798586
+0,cnn,kalman_adaptive,drift,0.75,9,vacuum_cleaning,0.7728119180633147
+0,cnn,kalman_adaptive,drift,0.75,10,ironing,0.33649932157394846
+0,cnn,kalman_adaptive,drift,0.75,11,rope_jumping,0.6973684210526315
+0,cnn,kalman_adaptive,drift,1.5,0,lying,0.864376130198915
+0,cnn,kalman_adaptive,drift,1.5,1,sitting,0.2075134168157424
+0,cnn,kalman_adaptive,drift,1.5,2,standing,0.0
+0,cnn,kalman_adaptive,drift,1.5,3,walking,0.32396251673360105
+0,cnn,kalman_adaptive,drift,1.5,4,running,0.4205128205128205
+0,cnn,kalman_adaptive,drift,1.5,5,cycling,0.4195205479452055
+0,cnn,kalman_adaptive,drift,1.5,6,nordic_walking,0.4142640364188164
+0,cnn,kalman_adaptive,drift,1.5,7,ascending_stairs,0.3303030303030303
+0,cnn,kalman_adaptive,drift,1.5,8,descending_stairs,0.2968197879858657
+0,cnn,kalman_adaptive,drift,1.5,9,vacuum_cleaning,0.547486033519553
+0,cnn,kalman_adaptive,drift,1.5,10,ironing,0.04477611940298507
+0,cnn,kalman_adaptive,drift,1.5,11,rope_jumping,0.6842105263157895
+0,cnn,kalman_adaptive,spikes,"(0.002, 2.0)",0,lying,0.9385171790235082
+0,cnn,kalman_adaptive,spikes,"(0.002, 2.0)",1,sitting,0.33273703041144903
+0,cnn,kalman_adaptive,spikes,"(0.002, 2.0)",2,standing,0.7109929078014184
+0,cnn,kalman_adaptive,spikes,"(0.002, 2.0)",3,walking,0.6452476572958501
+0,cnn,kalman_adaptive,spikes,"(0.002, 2.0)",4,running,0.5974358974358974
+0,cnn,kalman_adaptive,spikes,"(0.002, 2.0)",5,cycling,0.7345890410958904
+0,cnn,kalman_adaptive,spikes,"(0.002, 2.0)",6,nordic_walking,0.40212443095599393
+0,cnn,kalman_adaptive,spikes,"(0.002, 2.0)",7,ascending_stairs,0.5727272727272728
+0,cnn,kalman_adaptive,spikes,"(0.002, 2.0)",8,descending_stairs,0.5653710247349824
+0,cnn,kalman_adaptive,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.8305400372439479
+0,cnn,kalman_adaptive,spikes,"(0.002, 2.0)",10,ironing,0.6594301221166893
+0,cnn,kalman_adaptive,spikes,"(0.002, 2.0)",11,rope_jumping,0.6754385964912281
+0,cnn,kalman_adaptive,spikes,"(0.01, 3.0)",0,lying,0.9367088607594937
+0,cnn,kalman_adaptive,spikes,"(0.01, 3.0)",1,sitting,0.32379248658318427
+0,cnn,kalman_adaptive,spikes,"(0.01, 3.0)",2,standing,0.7216312056737588
+0,cnn,kalman_adaptive,spikes,"(0.01, 3.0)",3,walking,0.6452476572958501
+0,cnn,kalman_adaptive,spikes,"(0.01, 3.0)",4,running,0.5948717948717949
+0,cnn,kalman_adaptive,spikes,"(0.01, 3.0)",5,cycling,0.7328767123287672
+0,cnn,kalman_adaptive,spikes,"(0.01, 3.0)",6,nordic_walking,0.40364188163884673
+0,cnn,kalman_adaptive,spikes,"(0.01, 3.0)",7,ascending_stairs,0.5787878787878787
+0,cnn,kalman_adaptive,spikes,"(0.01, 3.0)",8,descending_stairs,0.558303886925795
+0,cnn,kalman_adaptive,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.8342644320297952
+0,cnn,kalman_adaptive,spikes,"(0.01, 3.0)",10,ironing,0.6458616010854816
+0,cnn,kalman_adaptive,spikes,"(0.01, 3.0)",11,rope_jumping,0.6842105263157895
+0,cnn,kalman_adaptive,spikes,"(0.03, 4.0)",0,lying,0.9403254972875226
+0,cnn,kalman_adaptive,spikes,"(0.03, 4.0)",1,sitting,0.3184257602862254
+0,cnn,kalman_adaptive,spikes,"(0.03, 4.0)",2,standing,0.7198581560283688
+0,cnn,kalman_adaptive,spikes,"(0.03, 4.0)",3,walking,0.643908969210174
+0,cnn,kalman_adaptive,spikes,"(0.03, 4.0)",4,running,0.5897435897435898
+0,cnn,kalman_adaptive,spikes,"(0.03, 4.0)",5,cycling,0.7311643835616438
+0,cnn,kalman_adaptive,spikes,"(0.03, 4.0)",6,nordic_walking,0.4157814871016692
+0,cnn,kalman_adaptive,spikes,"(0.03, 4.0)",7,ascending_stairs,0.5757575757575758
+0,cnn,kalman_adaptive,spikes,"(0.03, 4.0)",8,descending_stairs,0.5618374558303887
+0,cnn,kalman_adaptive,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.8212290502793296
+0,cnn,kalman_adaptive,spikes,"(0.03, 4.0)",10,ironing,0.6051560379918589
+0,cnn,kalman_adaptive,spikes,"(0.03, 4.0)",11,rope_jumping,0.6929824561403509
+0,cnn,kalman_adaptive,dropout,0.05,0,lying,0.9403254972875226
+0,cnn,kalman_adaptive,dropout,0.05,1,sitting,0.33273703041144903
+0,cnn,kalman_adaptive,dropout,0.05,2,standing,0.7659574468085106
+0,cnn,kalman_adaptive,dropout,0.05,3,walking,0.6412315930388219
+0,cnn,kalman_adaptive,dropout,0.05,4,running,0.5871794871794872
+0,cnn,kalman_adaptive,dropout,0.05,5,cycling,0.7123287671232876
+0,cnn,kalman_adaptive,dropout,0.05,6,nordic_walking,0.40212443095599393
+0,cnn,kalman_adaptive,dropout,0.05,7,ascending_stairs,0.5515151515151515
+0,cnn,kalman_adaptive,dropout,0.05,8,descending_stairs,0.5512367491166078
+0,cnn,kalman_adaptive,dropout,0.05,9,vacuum_cleaning,0.8324022346368715
+0,cnn,kalman_adaptive,dropout,0.05,10,ironing,0.6811397557666214
+0,cnn,kalman_adaptive,dropout,0.05,11,rope_jumping,0.6885964912280702
+0,cnn,kalman_adaptive,dropout,0.15,0,lying,0.9439421338155516
+0,cnn,kalman_adaptive,dropout,0.15,1,sitting,0.33094812164579607
+0,cnn,kalman_adaptive,dropout,0.15,2,standing,0.799645390070922
+0,cnn,kalman_adaptive,dropout,0.15,3,walking,0.6345381526104418
+0,cnn,kalman_adaptive,dropout,0.15,4,running,0.49743589743589745
+0,cnn,kalman_adaptive,dropout,0.15,5,cycling,0.6541095890410958
+0,cnn,kalman_adaptive,dropout,0.15,6,nordic_walking,0.41122913505311076
+0,cnn,kalman_adaptive,dropout,0.15,7,ascending_stairs,0.49393939393939396
+0,cnn,kalman_adaptive,dropout,0.15,8,descending_stairs,0.5653710247349824
+0,cnn,kalman_adaptive,dropout,0.15,9,vacuum_cleaning,0.8230912476722533
+0,cnn,kalman_adaptive,dropout,0.15,10,ironing,0.7123473541383989
+0,cnn,kalman_adaptive,dropout,0.15,11,rope_jumping,0.6929824561403509
+0,cnn,kalman_adaptive,dropout,0.3,0,lying,0.9367088607594937
+0,cnn,kalman_adaptive,dropout,0.3,1,sitting,0.3291592128801431
+0,cnn,kalman_adaptive,dropout,0.3,2,standing,0.8687943262411347
+0,cnn,kalman_adaptive,dropout,0.3,3,walking,0.5903614457831325
+0,cnn,kalman_adaptive,dropout,0.3,4,running,0.3564102564102564
+0,cnn,kalman_adaptive,dropout,0.3,5,cycling,0.5924657534246576
+0,cnn,kalman_adaptive,dropout,0.3,6,nordic_walking,0.417298937784522
+0,cnn,kalman_adaptive,dropout,0.3,7,ascending_stairs,0.34545454545454546
+0,cnn,kalman_adaptive,dropout,0.3,8,descending_stairs,0.5335689045936396
+0,cnn,kalman_adaptive,dropout,0.3,9,vacuum_cleaning,0.7616387337057728
+0,cnn,kalman_adaptive,dropout,0.3,10,ironing,0.7313432835820896
+0,cnn,kalman_adaptive,dropout,0.3,11,rope_jumping,0.6754385964912281
+0,cnn_lstm,kalman_adaptive,clean,0,0,lying,0.9349005424954792
+0,cnn_lstm,kalman_adaptive,clean,0,1,sitting,0.2629695885509839
+0,cnn_lstm,kalman_adaptive,clean,0,2,standing,0.6897163120567376
+0,cnn_lstm,kalman_adaptive,clean,0,3,walking,0.7751004016064257
+0,cnn_lstm,kalman_adaptive,clean,0,4,running,0.6230769230769231
+0,cnn_lstm,kalman_adaptive,clean,0,5,cycling,0.7174657534246576
+0,cnn_lstm,kalman_adaptive,clean,0,6,nordic_walking,0.5599393019726859
+0,cnn_lstm,kalman_adaptive,clean,0,7,ascending_stairs,0.6303030303030303
+0,cnn_lstm,kalman_adaptive,clean,0,8,descending_stairs,0.6219081272084805
+0,cnn_lstm,kalman_adaptive,clean,0,9,vacuum_cleaning,0.8268156424581006
+0,cnn_lstm,kalman_adaptive,clean,0,10,ironing,0.7259158751696065
+0,cnn_lstm,kalman_adaptive,clean,0,11,rope_jumping,0.5175438596491229
+0,cnn_lstm,kalman_adaptive,awgn,15.0,0,lying,0.9330922242314648
+0,cnn_lstm,kalman_adaptive,awgn,15.0,1,sitting,0.26118067978533094
+0,cnn_lstm,kalman_adaptive,awgn,15.0,2,standing,0.26773049645390073
+0,cnn_lstm,kalman_adaptive,awgn,15.0,3,walking,0.7349397590361446
+0,cnn_lstm,kalman_adaptive,awgn,15.0,4,running,0.6205128205128205
+0,cnn_lstm,kalman_adaptive,awgn,15.0,5,cycling,0.7636986301369864
+0,cnn_lstm,kalman_adaptive,awgn,15.0,6,nordic_walking,0.5796661608497724
+0,cnn_lstm,kalman_adaptive,awgn,15.0,7,ascending_stairs,0.6606060606060606
+0,cnn_lstm,kalman_adaptive,awgn,15.0,8,descending_stairs,0.6607773851590106
+0,cnn_lstm,kalman_adaptive,awgn,15.0,9,vacuum_cleaning,0.8547486033519553
+0,cnn_lstm,kalman_adaptive,awgn,15.0,10,ironing,0.5644504748982361
+0,cnn_lstm,kalman_adaptive,awgn,15.0,11,rope_jumping,0.5263157894736842
+0,cnn_lstm,kalman_adaptive,awgn,5.0,0,lying,0.9330922242314648
+0,cnn_lstm,kalman_adaptive,awgn,5.0,1,sitting,0.0
+0,cnn_lstm,kalman_adaptive,awgn,5.0,2,standing,0.0017730496453900709
+0,cnn_lstm,kalman_adaptive,awgn,5.0,3,walking,0.4243641231593039
+0,cnn_lstm,kalman_adaptive,awgn,5.0,4,running,0.6256410256410256
+0,cnn_lstm,kalman_adaptive,awgn,5.0,5,cycling,0.797945205479452
+0,cnn_lstm,kalman_adaptive,awgn,5.0,6,nordic_walking,0.6084977238239757
+0,cnn_lstm,kalman_adaptive,awgn,5.0,7,ascending_stairs,0.6484848484848484
+0,cnn_lstm,kalman_adaptive,awgn,5.0,8,descending_stairs,0.6996466431095406
+0,cnn_lstm,kalman_adaptive,awgn,5.0,9,vacuum_cleaning,0.7951582867783985
+0,cnn_lstm,kalman_adaptive,awgn,5.0,10,ironing,0.05970149253731343
+0,cnn_lstm,kalman_adaptive,awgn,5.0,11,rope_jumping,0.5043859649122807
+0,cnn_lstm,kalman_adaptive,awgn,0.0,0,lying,0.9312839059674503
+0,cnn_lstm,kalman_adaptive,awgn,0.0,1,sitting,0.0
+0,cnn_lstm,kalman_adaptive,awgn,0.0,2,standing,0.0
+0,cnn_lstm,kalman_adaptive,awgn,0.0,3,walking,0.2463186077643909
+0,cnn_lstm,kalman_adaptive,awgn,0.0,4,running,0.6282051282051282
+0,cnn_lstm,kalman_adaptive,awgn,0.0,5,cycling,0.7945205479452054
+0,cnn_lstm,kalman_adaptive,awgn,0.0,6,nordic_walking,0.6024279210925645
+0,cnn_lstm,kalman_adaptive,awgn,0.0,7,ascending_stairs,0.5878787878787879
+0,cnn_lstm,kalman_adaptive,awgn,0.0,8,descending_stairs,0.7137809187279152
+0,cnn_lstm,kalman_adaptive,awgn,0.0,9,vacuum_cleaning,0.7430167597765364
+0,cnn_lstm,kalman_adaptive,awgn,0.0,10,ironing,0.017639077340569877
+0,cnn_lstm,kalman_adaptive,awgn,0.0,11,rope_jumping,0.4649122807017544
+0,cnn_lstm,kalman_adaptive,drift,0.25,0,lying,0.9330922242314648
+0,cnn_lstm,kalman_adaptive,drift,0.25,1,sitting,0.26118067978533094
+0,cnn_lstm,kalman_adaptive,drift,0.25,2,standing,0.5833333333333334
+0,cnn_lstm,kalman_adaptive,drift,0.25,3,walking,0.7563587684069611
+0,cnn_lstm,kalman_adaptive,drift,0.25,4,running,0.6230769230769231
+0,cnn_lstm,kalman_adaptive,drift,0.25,5,cycling,0.660958904109589
+0,cnn_lstm,kalman_adaptive,drift,0.25,6,nordic_walking,0.5493171471927162
+0,cnn_lstm,kalman_adaptive,drift,0.25,7,ascending_stairs,0.6272727272727273
+0,cnn_lstm,kalman_adaptive,drift,0.25,8,descending_stairs,0.6113074204946997
+0,cnn_lstm,kalman_adaptive,drift,0.25,9,vacuum_cleaning,0.8417132216014898
+0,cnn_lstm,kalman_adaptive,drift,0.25,10,ironing,0.7340569877883311
+0,cnn_lstm,kalman_adaptive,drift,0.25,11,rope_jumping,0.5307017543859649
+0,cnn_lstm,kalman_adaptive,drift,0.75,0,lying,0.945750452079566
+0,cnn_lstm,kalman_adaptive,drift,0.75,1,sitting,0.29695885509839
+0,cnn_lstm,kalman_adaptive,drift,0.75,2,standing,0.2978723404255319
+0,cnn_lstm,kalman_adaptive,drift,0.75,3,walking,0.6184738955823293
+0,cnn_lstm,kalman_adaptive,drift,0.75,4,running,0.5948717948717949
+0,cnn_lstm,kalman_adaptive,drift,0.75,5,cycling,0.4828767123287671
+0,cnn_lstm,kalman_adaptive,drift,0.75,6,nordic_walking,0.496206373292868
+0,cnn_lstm,kalman_adaptive,drift,0.75,7,ascending_stairs,0.5181818181818182
+0,cnn_lstm,kalman_adaptive,drift,0.75,8,descending_stairs,0.5618374558303887
+0,cnn_lstm,kalman_adaptive,drift,0.75,9,vacuum_cleaning,0.8342644320297952
+0,cnn_lstm,kalman_adaptive,drift,0.75,10,ironing,0.6445047489823609
+0,cnn_lstm,kalman_adaptive,drift,0.75,11,rope_jumping,0.5087719298245614
+0,cnn_lstm,kalman_adaptive,drift,1.5,0,lying,0.9222423146473779
+0,cnn_lstm,kalman_adaptive,drift,1.5,1,sitting,0.07155635062611806
+0,cnn_lstm,kalman_adaptive,drift,1.5,2,standing,0.031914893617021274
+0,cnn_lstm,kalman_adaptive,drift,1.5,3,walking,0.33065595716198126
+0,cnn_lstm,kalman_adaptive,drift,1.5,4,running,0.5615384615384615
+0,cnn_lstm,kalman_adaptive,drift,1.5,5,cycling,0.2482876712328767
+0,cnn_lstm,kalman_adaptive,drift,1.5,6,nordic_walking,0.4006069802731411
+0,cnn_lstm,kalman_adaptive,drift,1.5,7,ascending_stairs,0.32727272727272727
+0,cnn_lstm,kalman_adaptive,drift,1.5,8,descending_stairs,0.47703180212014135
+0,cnn_lstm,kalman_adaptive,drift,1.5,9,vacuum_cleaning,0.6890130353817505
+0,cnn_lstm,kalman_adaptive,drift,1.5,10,ironing,0.17367706919945725
+0,cnn_lstm,kalman_adaptive,drift,1.5,11,rope_jumping,0.4824561403508772
+0,cnn_lstm,kalman_adaptive,spikes,"(0.002, 2.0)",0,lying,0.9349005424954792
+0,cnn_lstm,kalman_adaptive,spikes,"(0.002, 2.0)",1,sitting,0.259391771019678
+0,cnn_lstm,kalman_adaptive,spikes,"(0.002, 2.0)",2,standing,0.6365248226950354
+0,cnn_lstm,kalman_adaptive,spikes,"(0.002, 2.0)",3,walking,0.7697456492637216
+0,cnn_lstm,kalman_adaptive,spikes,"(0.002, 2.0)",4,running,0.6230769230769231
+0,cnn_lstm,kalman_adaptive,spikes,"(0.002, 2.0)",5,cycling,0.7157534246575342
+0,cnn_lstm,kalman_adaptive,spikes,"(0.002, 2.0)",6,nordic_walking,0.5629742033383915
+0,cnn_lstm,kalman_adaptive,spikes,"(0.002, 2.0)",7,ascending_stairs,0.6272727272727273
+0,cnn_lstm,kalman_adaptive,spikes,"(0.002, 2.0)",8,descending_stairs,0.6325088339222615
+0,cnn_lstm,kalman_adaptive,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.8417132216014898
+0,cnn_lstm,kalman_adaptive,spikes,"(0.002, 2.0)",10,ironing,0.7191316146540027
+0,cnn_lstm,kalman_adaptive,spikes,"(0.002, 2.0)",11,rope_jumping,0.5087719298245614
+0,cnn_lstm,kalman_adaptive,spikes,"(0.01, 3.0)",0,lying,0.9330922242314648
+0,cnn_lstm,kalman_adaptive,spikes,"(0.01, 3.0)",1,sitting,0.25760286225402507
+0,cnn_lstm,kalman_adaptive,spikes,"(0.01, 3.0)",2,standing,0.4592198581560284
+0,cnn_lstm,kalman_adaptive,spikes,"(0.01, 3.0)",3,walking,0.7362784471218207
+0,cnn_lstm,kalman_adaptive,spikes,"(0.01, 3.0)",4,running,0.6205128205128205
+0,cnn_lstm,kalman_adaptive,spikes,"(0.01, 3.0)",5,cycling,0.738013698630137
+0,cnn_lstm,kalman_adaptive,spikes,"(0.01, 3.0)",6,nordic_walking,0.5857359635811836
+0,cnn_lstm,kalman_adaptive,spikes,"(0.01, 3.0)",7,ascending_stairs,0.6393939393939394
+0,cnn_lstm,kalman_adaptive,spikes,"(0.01, 3.0)",8,descending_stairs,0.6395759717314488
+0,cnn_lstm,kalman_adaptive,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.8547486033519553
+0,cnn_lstm,kalman_adaptive,spikes,"(0.01, 3.0)",10,ironing,0.6472184531886025
+0,cnn_lstm,kalman_adaptive,spikes,"(0.01, 3.0)",11,rope_jumping,0.5350877192982456
+0,cnn_lstm,kalman_adaptive,spikes,"(0.03, 4.0)",0,lying,0.9330922242314648
+0,cnn_lstm,kalman_adaptive,spikes,"(0.03, 4.0)",1,sitting,0.24329159212880144
+0,cnn_lstm,kalman_adaptive,spikes,"(0.03, 4.0)",2,standing,0.21631205673758866
+0,cnn_lstm,kalman_adaptive,spikes,"(0.03, 4.0)",3,walking,0.6666666666666666
+0,cnn_lstm,kalman_adaptive,spikes,"(0.03, 4.0)",4,running,0.6256410256410256
+0,cnn_lstm,kalman_adaptive,spikes,"(0.03, 4.0)",5,cycling,0.7551369863013698
+0,cnn_lstm,kalman_adaptive,spikes,"(0.03, 4.0)",6,nordic_walking,0.6024279210925645
+0,cnn_lstm,kalman_adaptive,spikes,"(0.03, 4.0)",7,ascending_stairs,0.6666666666666666
+0,cnn_lstm,kalman_adaptive,spikes,"(0.03, 4.0)",8,descending_stairs,0.6819787985865724
+0,cnn_lstm,kalman_adaptive,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.851024208566108
+0,cnn_lstm,kalman_adaptive,spikes,"(0.03, 4.0)",10,ironing,0.4735413839891452
+0,cnn_lstm,kalman_adaptive,spikes,"(0.03, 4.0)",11,rope_jumping,0.5087719298245614
+0,cnn_lstm,kalman_adaptive,dropout,0.05,0,lying,0.9330922242314648
+0,cnn_lstm,kalman_adaptive,dropout,0.05,1,sitting,0.2558139534883721
+0,cnn_lstm,kalman_adaptive,dropout,0.05,2,standing,0.6879432624113475
+0,cnn_lstm,kalman_adaptive,dropout,0.05,3,walking,0.7402945113788487
+0,cnn_lstm,kalman_adaptive,dropout,0.05,4,running,0.6205128205128205
+0,cnn_lstm,kalman_adaptive,dropout,0.05,5,cycling,0.7037671232876712
+0,cnn_lstm,kalman_adaptive,dropout,0.05,6,nordic_walking,0.543247344461305
+0,cnn_lstm,kalman_adaptive,dropout,0.05,7,ascending_stairs,0.6151515151515151
+0,cnn_lstm,kalman_adaptive,dropout,0.05,8,descending_stairs,0.6219081272084805
+0,cnn_lstm,kalman_adaptive,dropout,0.05,9,vacuum_cleaning,0.8286778398510242
+0,cnn_lstm,kalman_adaptive,dropout,0.05,10,ironing,0.7435549525101763
+0,cnn_lstm,kalman_adaptive,dropout,0.05,11,rope_jumping,0.543859649122807
+0,cnn_lstm,kalman_adaptive,dropout,0.15,0,lying,0.9349005424954792
+0,cnn_lstm,kalman_adaptive,dropout,0.15,1,sitting,0.26118067978533094
+0,cnn_lstm,kalman_adaptive,dropout,0.15,2,standing,0.7269503546099291
+0,cnn_lstm,kalman_adaptive,dropout,0.15,3,walking,0.6385542168674698
+0,cnn_lstm,kalman_adaptive,dropout,0.15,4,running,0.5666666666666667
+0,cnn_lstm,kalman_adaptive,dropout,0.15,5,cycling,0.5993150684931506
+0,cnn_lstm,kalman_adaptive,dropout,0.15,6,nordic_walking,0.4977238239757208
+0,cnn_lstm,kalman_adaptive,dropout,0.15,7,ascending_stairs,0.5969696969696969
+0,cnn_lstm,kalman_adaptive,dropout,0.15,8,descending_stairs,0.6007067137809188
+0,cnn_lstm,kalman_adaptive,dropout,0.15,9,vacuum_cleaning,0.8044692737430168
+0,cnn_lstm,kalman_adaptive,dropout,0.15,10,ironing,0.8141112618724559
+0,cnn_lstm,kalman_adaptive,dropout,0.15,11,rope_jumping,0.5526315789473685
+0,cnn_lstm,kalman_adaptive,dropout,0.3,0,lying,0.9349005424954792
+0,cnn_lstm,kalman_adaptive,dropout,0.3,1,sitting,0.27191413237924866
+0,cnn_lstm,kalman_adaptive,dropout,0.3,2,standing,0.6843971631205674
+0,cnn_lstm,kalman_adaptive,dropout,0.3,3,walking,0.47523427041499333
+0,cnn_lstm,kalman_adaptive,dropout,0.3,4,running,0.4717948717948718
+0,cnn_lstm,kalman_adaptive,dropout,0.3,5,cycling,0.4195205479452055
+0,cnn_lstm,kalman_adaptive,dropout,0.3,6,nordic_walking,0.3915022761760243
+0,cnn_lstm,kalman_adaptive,dropout,0.3,7,ascending_stairs,0.5484848484848485
+0,cnn_lstm,kalman_adaptive,dropout,0.3,8,descending_stairs,0.5547703180212014
+0,cnn_lstm,kalman_adaptive,dropout,0.3,9,vacuum_cleaning,0.7411545623836127
+0,cnn_lstm,kalman_adaptive,dropout,0.3,10,ironing,0.8941655359565808
+0,cnn_lstm,kalman_adaptive,dropout,0.3,11,rope_jumping,0.5614035087719298
+0,rf,wavelet,clean,0,0,lying,0.9403254972875226
+0,rf,wavelet,clean,0,1,sitting,0.813953488372093
+0,rf,wavelet,clean,0,2,standing,0.8226950354609929
+0,rf,wavelet,clean,0,3,walking,0.9611780455153949
+0,rf,wavelet,clean,0,4,running,0.9307692307692308
+0,rf,wavelet,clean,0,5,cycling,0.928082191780822
+0,rf,wavelet,clean,0,6,nordic_walking,0.8937784522003035
+0,rf,wavelet,clean,0,7,ascending_stairs,0.906060606060606
+0,rf,wavelet,clean,0,8,descending_stairs,0.872791519434629
+0,rf,wavelet,clean,0,9,vacuum_cleaning,0.931098696461825
+0,rf,wavelet,clean,0,10,ironing,0.9185888738127544
+0,rf,wavelet,clean,0,11,rope_jumping,0.868421052631579
+0,rf,wavelet,awgn,15.0,0,lying,0.9421338155515371
+0,rf,wavelet,awgn,15.0,1,sitting,0.6762075134168157
+0,rf,wavelet,awgn,15.0,2,standing,0.6666666666666666
+0,rf,wavelet,awgn,15.0,3,walking,0.9598393574297188
+0,rf,wavelet,awgn,15.0,4,running,0.9307692307692308
+0,rf,wavelet,awgn,15.0,5,cycling,0.9452054794520548
+0,rf,wavelet,awgn,15.0,6,nordic_walking,0.7253414264036419
+0,rf,wavelet,awgn,15.0,7,ascending_stairs,0.906060606060606
+0,rf,wavelet,awgn,15.0,8,descending_stairs,0.8692579505300353
+0,rf,wavelet,awgn,15.0,9,vacuum_cleaning,0.9459962756052142
+0,rf,wavelet,awgn,15.0,10,ironing,0.8398914518317503
+0,rf,wavelet,awgn,15.0,11,rope_jumping,0.8596491228070176
+0,rf,wavelet,awgn,5.0,0,lying,0.9403254972875226
+0,rf,wavelet,awgn,5.0,1,sitting,0.025044722719141325
+0,rf,wavelet,awgn,5.0,2,standing,0.0
+0,rf,wavelet,awgn,5.0,3,walking,0.9571619812583668
+0,rf,wavelet,awgn,5.0,4,running,0.9307692307692308
+0,rf,wavelet,awgn,5.0,5,cycling,0.958904109589041
+0,rf,wavelet,awgn,5.0,6,nordic_walking,0.3353566009104704
+0,rf,wavelet,awgn,5.0,7,ascending_stairs,0.906060606060606
+0,rf,wavelet,awgn,5.0,8,descending_stairs,0.8692579505300353
+0,rf,wavelet,awgn,5.0,9,vacuum_cleaning,0.9199255121042831
+0,rf,wavelet,awgn,5.0,10,ironing,0.0027137042062415195
+0,rf,wavelet,awgn,5.0,11,rope_jumping,0.8552631578947368
+0,rf,wavelet,awgn,0.0,0,lying,0.9349005424954792
+0,rf,wavelet,awgn,0.0,1,sitting,0.0
+0,rf,wavelet,awgn,0.0,2,standing,0.0
+0,rf,wavelet,awgn,0.0,3,walking,0.8125836680053548
+0,rf,wavelet,awgn,0.0,4,running,0.9307692307692308
+0,rf,wavelet,awgn,0.0,5,cycling,0.9006849315068494
+0,rf,wavelet,awgn,0.0,6,nordic_walking,0.13960546282245828
+0,rf,wavelet,awgn,0.0,7,ascending_stairs,0.8848484848484849
+0,rf,wavelet,awgn,0.0,8,descending_stairs,0.8763250883392226
+0,rf,wavelet,awgn,0.0,9,vacuum_cleaning,0.6629422718808193
+0,rf,wavelet,awgn,0.0,10,ironing,0.0
+0,rf,wavelet,awgn,0.0,11,rope_jumping,0.8640350877192983
+0,rf,wavelet,drift,0.25,0,lying,0.9403254972875226
+0,rf,wavelet,drift,0.25,1,sitting,0.4203935599284436
+0,rf,wavelet,drift,0.25,2,standing,0.34929078014184395
+0,rf,wavelet,drift,0.25,3,walking,0.9571619812583668
+0,rf,wavelet,drift,0.25,4,running,0.9307692307692308
+0,rf,wavelet,drift,0.25,5,cycling,0.9143835616438356
+0,rf,wavelet,drift,0.25,6,nordic_walking,0.8861911987860395
+0,rf,wavelet,drift,0.25,7,ascending_stairs,0.906060606060606
+0,rf,wavelet,drift,0.25,8,descending_stairs,0.8657243816254417
+0,rf,wavelet,drift,0.25,9,vacuum_cleaning,0.9590316573556797
+0,rf,wavelet,drift,0.25,10,ironing,0.7055630936227951
+0,rf,wavelet,drift,0.25,11,rope_jumping,0.868421052631579
+0,rf,wavelet,drift,0.75,0,lying,0.9783001808318263
+0,rf,wavelet,drift,0.75,1,sitting,0.005366726296958855
+0,rf,wavelet,drift,0.75,2,standing,0.0
+0,rf,wavelet,drift,0.75,3,walking,0.8995983935742972
+0,rf,wavelet,drift,0.75,4,running,0.9307692307692308
+0,rf,wavelet,drift,0.75,5,cycling,0.4674657534246575
+0,rf,wavelet,drift,0.75,6,nordic_walking,0.8012139605462822
+0,rf,wavelet,drift,0.75,7,ascending_stairs,0.9212121212121213
+0,rf,wavelet,drift,0.75,8,descending_stairs,0.8374558303886925
+0,rf,wavelet,drift,0.75,9,vacuum_cleaning,0.8677839851024208
+0,rf,wavelet,drift,0.75,10,ironing,0.005427408412483039
+0,rf,wavelet,drift,0.75,11,rope_jumping,0.8552631578947368
+0,rf,wavelet,drift,1.5,0,lying,0.9656419529837251
+0,rf,wavelet,drift,1.5,1,sitting,0.0
+0,rf,wavelet,drift,1.5,2,standing,0.0
+0,rf,wavelet,drift,1.5,3,walking,0.07764390896921017
+0,rf,wavelet,drift,1.5,4,running,0.9307692307692308
+0,rf,wavelet,drift,1.5,5,cycling,0.0
+0,rf,wavelet,drift,1.5,6,nordic_walking,0.23520485584218512
+0,rf,wavelet,drift,1.5,7,ascending_stairs,0.9515151515151515
+0,rf,wavelet,drift,1.5,8,descending_stairs,0.6890459363957597
+0,rf,wavelet,drift,1.5,9,vacuum_cleaning,0.17318435754189945
+0,rf,wavelet,drift,1.5,10,ironing,0.0
+0,rf,wavelet,drift,1.5,11,rope_jumping,0.8377192982456141
+0,rf,wavelet,spikes,"(0.002, 2.0)",0,lying,0.9403254972875226
+0,rf,wavelet,spikes,"(0.002, 2.0)",1,sitting,0.815742397137746
+0,rf,wavelet,spikes,"(0.002, 2.0)",2,standing,0.7624113475177305
+0,rf,wavelet,spikes,"(0.002, 2.0)",3,walking,0.9585006693440429
+0,rf,wavelet,spikes,"(0.002, 2.0)",4,running,0.9307692307692308
+0,rf,wavelet,spikes,"(0.002, 2.0)",5,cycling,0.934931506849315
+0,rf,wavelet,spikes,"(0.002, 2.0)",6,nordic_walking,0.8983308042488619
+0,rf,wavelet,spikes,"(0.002, 2.0)",7,ascending_stairs,0.9090909090909091
+0,rf,wavelet,spikes,"(0.002, 2.0)",8,descending_stairs,0.8763250883392226
+0,rf,wavelet,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.9292364990689013
+0,rf,wavelet,spikes,"(0.002, 2.0)",10,ironing,0.9172320217096337
+0,rf,wavelet,spikes,"(0.002, 2.0)",11,rope_jumping,0.868421052631579
+0,rf,wavelet,spikes,"(0.01, 3.0)",0,lying,0.9403254972875226
+0,rf,wavelet,spikes,"(0.01, 3.0)",1,sitting,0.8282647584973166
+0,rf,wavelet,spikes,"(0.01, 3.0)",2,standing,0.3049645390070922
+0,rf,wavelet,spikes,"(0.01, 3.0)",3,walking,0.8554216867469879
+0,rf,wavelet,spikes,"(0.01, 3.0)",4,running,0.9307692307692308
+0,rf,wavelet,spikes,"(0.01, 3.0)",5,cycling,0.9332191780821918
+0,rf,wavelet,spikes,"(0.01, 3.0)",6,nordic_walking,0.936267071320182
+0,rf,wavelet,spikes,"(0.01, 3.0)",7,ascending_stairs,0.896969696969697
+0,rf,wavelet,spikes,"(0.01, 3.0)",8,descending_stairs,0.8657243816254417
+0,rf,wavelet,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.9236499068901304
+0,rf,wavelet,spikes,"(0.01, 3.0)",10,ironing,0.7123473541383989
+0,rf,wavelet,spikes,"(0.01, 3.0)",11,rope_jumping,0.868421052631579
+0,rf,wavelet,spikes,"(0.03, 4.0)",0,lying,0.9547920433996383
+0,rf,wavelet,spikes,"(0.03, 4.0)",1,sitting,0.6064400715563506
+0,rf,wavelet,spikes,"(0.03, 4.0)",2,standing,0.0
+0,rf,wavelet,spikes,"(0.03, 4.0)",3,walking,0.11512717536813923
+0,rf,wavelet,spikes,"(0.03, 4.0)",4,running,0.9307692307692308
+0,rf,wavelet,spikes,"(0.03, 4.0)",5,cycling,0.9212328767123288
+0,rf,wavelet,spikes,"(0.03, 4.0)",6,nordic_walking,0.9650986342943855
+0,rf,wavelet,spikes,"(0.03, 4.0)",7,ascending_stairs,0.6727272727272727
+0,rf,wavelet,spikes,"(0.03, 4.0)",8,descending_stairs,0.773851590106007
+0,rf,wavelet,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.702048417132216
+0,rf,wavelet,spikes,"(0.03, 4.0)",10,ironing,0.06105834464043419
+0,rf,wavelet,spikes,"(0.03, 4.0)",11,rope_jumping,0.8991228070175439
+0,rf,wavelet,dropout,0.05,0,lying,0.9403254972875226
+0,rf,wavelet,dropout,0.05,1,sitting,0.8014311270125224
+0,rf,wavelet,dropout,0.05,2,standing,0.7677304964539007
+0,rf,wavelet,dropout,0.05,3,walking,0.9531459170013387
+0,rf,wavelet,dropout,0.05,4,running,0.9307692307692308
+0,rf,wavelet,dropout,0.05,5,cycling,0.9315068493150684
+0,rf,wavelet,dropout,0.05,6,nordic_walking,0.8877086494688923
+0,rf,wavelet,dropout,0.05,7,ascending_stairs,0.9030303030303031
+0,rf,wavelet,dropout,0.05,8,descending_stairs,0.8692579505300353
+0,rf,wavelet,dropout,0.05,9,vacuum_cleaning,0.9329608938547486
+0,rf,wavelet,dropout,0.05,10,ironing,0.9226594301221167
+0,rf,wavelet,dropout,0.05,11,rope_jumping,0.8640350877192983
+0,rf,wavelet,dropout,0.15,0,lying,0.9421338155515371
+0,rf,wavelet,dropout,0.15,1,sitting,0.6869409660107334
+0,rf,wavelet,dropout,0.15,2,standing,0.774822695035461
+0,rf,wavelet,dropout,0.15,3,walking,0.9303882195448461
+0,rf,wavelet,dropout,0.15,4,running,0.9282051282051282
+0,rf,wavelet,dropout,0.15,5,cycling,0.9058219178082192
+0,rf,wavelet,dropout,0.15,6,nordic_walking,0.8512898330804249
+0,rf,wavelet,dropout,0.15,7,ascending_stairs,0.9
+0,rf,wavelet,dropout,0.15,8,descending_stairs,0.8657243816254417
+0,rf,wavelet,dropout,0.15,9,vacuum_cleaning,0.9366852886405959
+0,rf,wavelet,dropout,0.15,10,ironing,0.9308005427408412
+0,rf,wavelet,dropout,0.15,11,rope_jumping,0.8640350877192983
+0,rf,wavelet,dropout,0.3,0,lying,0.9403254972875226
+0,rf,wavelet,dropout,0.3,1,sitting,0.6350626118067979
+0,rf,wavelet,dropout,0.3,2,standing,0.7695035460992907
+0,rf,wavelet,dropout,0.3,3,walking,0.7978580990629184
+0,rf,wavelet,dropout,0.3,4,running,0.8846153846153846
+0,rf,wavelet,dropout,0.3,5,cycling,0.8921232876712328
+0,rf,wavelet,dropout,0.3,6,nordic_walking,0.7860394537177542
+0,rf,wavelet,dropout,0.3,7,ascending_stairs,0.8757575757575757
+0,rf,wavelet,dropout,0.3,8,descending_stairs,0.833922261484099
+0,rf,wavelet,dropout,0.3,9,vacuum_cleaning,0.9124767225325885
+0,rf,wavelet,dropout,0.3,10,ironing,0.9416553595658074
+0,rf,wavelet,dropout,0.3,11,rope_jumping,0.8508771929824561
+0,cnn,wavelet,clean,0,0,lying,0.9403254972875226
+0,cnn,wavelet,clean,0,1,sitting,0.2701252236135957
+0,cnn,wavelet,clean,0,2,standing,0.6028368794326241
+0,cnn,wavelet,clean,0,3,walking,0.5943775100401606
+0,cnn,wavelet,clean,0,4,running,0.6282051282051282
+0,cnn,wavelet,clean,0,5,cycling,0.6232876712328768
+0,cnn,wavelet,clean,0,6,nordic_walking,0.33990895295902884
+0,cnn,wavelet,clean,0,7,ascending_stairs,0.8606060606060606
+0,cnn,wavelet,clean,0,8,descending_stairs,0.5335689045936396
+0,cnn,wavelet,clean,0,9,vacuum_cleaning,0.7299813780260708
+0,cnn,wavelet,clean,0,10,ironing,0.6648575305291723
+0,cnn,wavelet,clean,0,11,rope_jumping,0.6447368421052632
+0,cnn,wavelet,awgn,15.0,0,lying,0.9403254972875226
+0,cnn,wavelet,awgn,15.0,1,sitting,0.26654740608228983
+0,cnn,wavelet,awgn,15.0,2,standing,0.5868794326241135
+0,cnn,wavelet,awgn,15.0,3,walking,0.5823293172690763
+0,cnn,wavelet,awgn,15.0,4,running,0.6282051282051282
+0,cnn,wavelet,awgn,15.0,5,cycling,0.6284246575342466
+0,cnn,wavelet,awgn,15.0,6,nordic_walking,0.34294385432473445
+0,cnn,wavelet,awgn,15.0,7,ascending_stairs,0.8666666666666667
+0,cnn,wavelet,awgn,15.0,8,descending_stairs,0.5406360424028268
+0,cnn,wavelet,awgn,15.0,9,vacuum_cleaning,0.7299813780260708
+0,cnn,wavelet,awgn,15.0,10,ironing,0.66078697421981
+0,cnn,wavelet,awgn,15.0,11,rope_jumping,0.6447368421052632
+0,cnn,wavelet,awgn,5.0,0,lying,0.9403254972875226
+0,cnn,wavelet,awgn,5.0,1,sitting,0.24865831842576028
+0,cnn,wavelet,awgn,5.0,2,standing,0.5070921985815603
+0,cnn,wavelet,awgn,5.0,3,walking,0.5247657295850067
+0,cnn,wavelet,awgn,5.0,4,running,0.6282051282051282
+0,cnn,wavelet,awgn,5.0,5,cycling,0.6232876712328768
+0,cnn,wavelet,awgn,5.0,6,nordic_walking,0.34597875569044007
+0,cnn,wavelet,awgn,5.0,7,ascending_stairs,0.8636363636363636
+0,cnn,wavelet,awgn,5.0,8,descending_stairs,0.5477031802120141
+0,cnn,wavelet,awgn,5.0,9,vacuum_cleaning,0.7188081936685289
+0,cnn,wavelet,awgn,5.0,10,ironing,0.6322930800542741
+0,cnn,wavelet,awgn,5.0,11,rope_jumping,0.6447368421052632
+0,cnn,wavelet,awgn,0.0,0,lying,0.9385171790235082
+0,cnn,wavelet,awgn,0.0,1,sitting,0.23076923076923078
+0,cnn,wavelet,awgn,0.0,2,standing,0.24645390070921985
+0,cnn,wavelet,awgn,0.0,3,walking,0.41633199464524767
+0,cnn,wavelet,awgn,0.0,4,running,0.6282051282051282
+0,cnn,wavelet,awgn,0.0,5,cycling,0.6232876712328768
+0,cnn,wavelet,awgn,0.0,6,nordic_walking,0.34294385432473445
+0,cnn,wavelet,awgn,0.0,7,ascending_stairs,0.8666666666666667
+0,cnn,wavelet,awgn,0.0,8,descending_stairs,0.5406360424028268
+0,cnn,wavelet,awgn,0.0,9,vacuum_cleaning,0.6871508379888268
+0,cnn,wavelet,awgn,0.0,10,ironing,0.5603799185888738
+0,cnn,wavelet,awgn,0.0,11,rope_jumping,0.6403508771929824
+0,cnn,wavelet,drift,0.25,0,lying,0.9403254972875226
+0,cnn,wavelet,drift,0.25,1,sitting,0.26833631484794274
+0,cnn,wavelet,drift,0.25,2,standing,0.5656028368794326
+0,cnn,wavelet,drift,0.25,3,walking,0.5662650602409639
+0,cnn,wavelet,drift,0.25,4,running,0.6282051282051282
+0,cnn,wavelet,drift,0.25,5,cycling,0.6027397260273972
+0,cnn,wavelet,drift,0.25,6,nordic_walking,0.34749620637329287
+0,cnn,wavelet,drift,0.25,7,ascending_stairs,0.8606060606060606
+0,cnn,wavelet,drift,0.25,8,descending_stairs,0.5441696113074205
+0,cnn,wavelet,drift,0.25,9,vacuum_cleaning,0.7225325884543762
+0,cnn,wavelet,drift,0.25,10,ironing,0.6580732700135685
+0,cnn,wavelet,drift,0.25,11,rope_jumping,0.6535087719298246
+0,cnn,wavelet,drift,0.75,0,lying,0.9403254972875226
+0,cnn,wavelet,drift,0.75,1,sitting,0.22003577817531306
+0,cnn,wavelet,drift,0.75,2,standing,0.18971631205673758
+0,cnn,wavelet,drift,0.75,3,walking,0.4029451137884873
+0,cnn,wavelet,drift,0.75,4,running,0.6128205128205129
+0,cnn,wavelet,drift,0.75,5,cycling,0.5736301369863014
+0,cnn,wavelet,drift,0.75,6,nordic_walking,0.3141122913505311
+0,cnn,wavelet,drift,0.75,7,ascending_stairs,0.8121212121212121
+0,cnn,wavelet,drift,0.75,8,descending_stairs,0.4734982332155477
+0,cnn,wavelet,drift,0.75,9,vacuum_cleaning,0.6536312849162011
+0,cnn,wavelet,drift,0.75,10,ironing,0.5115332428765265
+0,cnn,wavelet,drift,0.75,11,rope_jumping,0.6491228070175439
+0,cnn,wavelet,drift,1.5,0,lying,0.9005424954792043
+0,cnn,wavelet,drift,1.5,1,sitting,0.03756708407871199
+0,cnn,wavelet,drift,1.5,2,standing,0.0035460992907801418
+0,cnn,wavelet,drift,1.5,3,walking,0.23828647925033467
+0,cnn,wavelet,drift,1.5,4,running,0.5025641025641026
+0,cnn,wavelet,drift,1.5,5,cycling,0.3664383561643836
+0,cnn,wavelet,drift,1.5,6,nordic_walking,0.24127465857359637
+0,cnn,wavelet,drift,1.5,7,ascending_stairs,0.7121212121212122
+0,cnn,wavelet,drift,1.5,8,descending_stairs,0.3674911660777385
+0,cnn,wavelet,drift,1.5,9,vacuum_cleaning,0.35940409683426444
+0,cnn,wavelet,drift,1.5,10,ironing,0.12211668928086838
+0,cnn,wavelet,drift,1.5,11,rope_jumping,0.6622807017543859
+0,cnn,wavelet,spikes,"(0.002, 2.0)",0,lying,0.9403254972875226
+0,cnn,wavelet,spikes,"(0.002, 2.0)",1,sitting,0.26475849731663686
+0,cnn,wavelet,spikes,"(0.002, 2.0)",2,standing,0.599290780141844
+0,cnn,wavelet,spikes,"(0.002, 2.0)",3,walking,0.5890227576974565
+0,cnn,wavelet,spikes,"(0.002, 2.0)",4,running,0.6282051282051282
+0,cnn,wavelet,spikes,"(0.002, 2.0)",5,cycling,0.6232876712328768
+0,cnn,wavelet,spikes,"(0.002, 2.0)",6,nordic_walking,0.33990895295902884
+0,cnn,wavelet,spikes,"(0.002, 2.0)",7,ascending_stairs,0.8636363636363636
+0,cnn,wavelet,spikes,"(0.002, 2.0)",8,descending_stairs,0.5335689045936396
+0,cnn,wavelet,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.7299813780260708
+0,cnn,wavelet,spikes,"(0.002, 2.0)",10,ironing,0.655359565807327
+0,cnn,wavelet,spikes,"(0.002, 2.0)",11,rope_jumping,0.6447368421052632
+0,cnn,wavelet,spikes,"(0.01, 3.0)",0,lying,0.9403254972875226
+0,cnn,wavelet,spikes,"(0.01, 3.0)",1,sitting,0.2504472271914132
+0,cnn,wavelet,spikes,"(0.01, 3.0)",2,standing,0.524822695035461
+0,cnn,wavelet,spikes,"(0.01, 3.0)",3,walking,0.5247657295850067
+0,cnn,wavelet,spikes,"(0.01, 3.0)",4,running,0.6282051282051282
+0,cnn,wavelet,spikes,"(0.01, 3.0)",5,cycling,0.6472602739726028
+0,cnn,wavelet,spikes,"(0.01, 3.0)",6,nordic_walking,0.34597875569044007
+0,cnn,wavelet,spikes,"(0.01, 3.0)",7,ascending_stairs,0.8787878787878788
+0,cnn,wavelet,spikes,"(0.01, 3.0)",8,descending_stairs,0.5371024734982333
+0,cnn,wavelet,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.7094972067039106
+0,cnn,wavelet,spikes,"(0.01, 3.0)",10,ironing,0.5915875169606513
+0,cnn,wavelet,spikes,"(0.01, 3.0)",11,rope_jumping,0.6403508771929824
+0,cnn,wavelet,spikes,"(0.03, 4.0)",0,lying,0.9385171790235082
+0,cnn,wavelet,spikes,"(0.03, 4.0)",1,sitting,0.2039355992844365
+0,cnn,wavelet,spikes,"(0.03, 4.0)",2,standing,0.1595744680851064
+0,cnn,wavelet,spikes,"(0.03, 4.0)",3,walking,0.29049531459170014
+0,cnn,wavelet,spikes,"(0.03, 4.0)",4,running,0.6282051282051282
+0,cnn,wavelet,spikes,"(0.03, 4.0)",5,cycling,0.684931506849315
+0,cnn,wavelet,spikes,"(0.03, 4.0)",6,nordic_walking,0.3611532625189681
+0,cnn,wavelet,spikes,"(0.03, 4.0)",7,ascending_stairs,0.906060606060606
+0,cnn,wavelet,spikes,"(0.03, 4.0)",8,descending_stairs,0.5159010600706714
+0,cnn,wavelet,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.5884543761638734
+0,cnn,wavelet,spikes,"(0.03, 4.0)",10,ironing,0.3202170963364993
+0,cnn,wavelet,spikes,"(0.03, 4.0)",11,rope_jumping,0.6535087719298246
+0,cnn,wavelet,dropout,0.05,0,lying,0.9403254972875226
+0,cnn,wavelet,dropout,0.05,1,sitting,0.2701252236135957
+0,cnn,wavelet,dropout,0.05,2,standing,0.6702127659574468
+0,cnn,wavelet,dropout,0.05,3,walking,0.5421686746987951
+0,cnn,wavelet,dropout,0.05,4,running,0.6230769230769231
+0,cnn,wavelet,dropout,0.05,5,cycling,0.6352739726027398
+0,cnn,wavelet,dropout,0.05,6,nordic_walking,0.33687405159332323
+0,cnn,wavelet,dropout,0.05,7,ascending_stairs,0.8575757575757575
+0,cnn,wavelet,dropout,0.05,8,descending_stairs,0.5300353356890459
+0,cnn,wavelet,dropout,0.05,9,vacuum_cleaning,0.7299813780260708
+0,cnn,wavelet,dropout,0.05,10,ironing,0.6689280868385346
+0,cnn,wavelet,dropout,0.05,11,rope_jumping,0.6403508771929824
+0,cnn,wavelet,dropout,0.15,0,lying,0.9403254972875226
+0,cnn,wavelet,dropout,0.15,1,sitting,0.26833631484794274
+0,cnn,wavelet,dropout,0.15,2,standing,0.8368794326241135
+0,cnn,wavelet,dropout,0.15,3,walking,0.40963855421686746
+0,cnn,wavelet,dropout,0.15,4,running,0.5769230769230769
+0,cnn,wavelet,dropout,0.15,5,cycling,0.5993150684931506
+0,cnn,wavelet,dropout,0.15,6,nordic_walking,0.34446130500758726
+0,cnn,wavelet,dropout,0.15,7,ascending_stairs,0.8090909090909091
+0,cnn,wavelet,dropout,0.15,8,descending_stairs,0.5441696113074205
+0,cnn,wavelet,dropout,0.15,9,vacuum_cleaning,0.7206703910614525
+0,cnn,wavelet,dropout,0.15,10,ironing,0.6784260515603799
+0,cnn,wavelet,dropout,0.15,11,rope_jumping,0.6359649122807017
+0,cnn,wavelet,dropout,0.3,0,lying,0.9385171790235082
+0,cnn,wavelet,dropout,0.3,1,sitting,0.38461538461538464
+0,cnn,wavelet,dropout,0.3,2,standing,0.8882978723404256
+0,cnn,wavelet,dropout,0.3,3,walking,0.19678714859437751
+0,cnn,wavelet,dropout,0.3,4,running,0.441025641025641
+0,cnn,wavelet,dropout,0.3,5,cycling,0.571917808219178
+0,cnn,wavelet,dropout,0.3,6,nordic_walking,0.3581183611532625
+0,cnn,wavelet,dropout,0.3,7,ascending_stairs,0.6818181818181818
+0,cnn,wavelet,dropout,0.3,8,descending_stairs,0.5477031802120141
+0,cnn,wavelet,dropout,0.3,9,vacuum_cleaning,0.702048417132216
+0,cnn,wavelet,dropout,0.3,10,ironing,0.7191316146540027
+0,cnn,wavelet,dropout,0.3,11,rope_jumping,0.6403508771929824
+0,cnn_lstm,wavelet,clean,0,0,lying,0.9403254972875226
+0,cnn_lstm,wavelet,clean,0,1,sitting,0.259391771019678
+0,cnn_lstm,wavelet,clean,0,2,standing,0.7340425531914894
+0,cnn_lstm,wavelet,clean,0,3,walking,0.6198125836680054
+0,cnn_lstm,wavelet,clean,0,4,running,0.5820512820512821
+0,cnn_lstm,wavelet,clean,0,5,cycling,0.4948630136986301
+0,cnn_lstm,wavelet,clean,0,6,nordic_walking,0.4264036418816389
+0,cnn_lstm,wavelet,clean,0,7,ascending_stairs,0.6181818181818182
+0,cnn_lstm,wavelet,clean,0,8,descending_stairs,0.734982332155477
+0,cnn_lstm,wavelet,clean,0,9,vacuum_cleaning,0.7802607076350093
+0,cnn_lstm,wavelet,clean,0,10,ironing,0.8141112618724559
+0,cnn_lstm,wavelet,clean,0,11,rope_jumping,0.8289473684210527
+0,cnn_lstm,wavelet,awgn,15.0,0,lying,0.9403254972875226
+0,cnn_lstm,wavelet,awgn,15.0,1,sitting,0.2558139534883721
+0,cnn_lstm,wavelet,awgn,15.0,2,standing,0.7695035460992907
+0,cnn_lstm,wavelet,awgn,15.0,3,walking,0.6184738955823293
+0,cnn_lstm,wavelet,awgn,15.0,4,running,0.5692307692307692
+0,cnn_lstm,wavelet,awgn,15.0,5,cycling,0.4914383561643836
+0,cnn_lstm,wavelet,awgn,15.0,6,nordic_walking,0.40515933232169954
+0,cnn_lstm,wavelet,awgn,15.0,7,ascending_stairs,0.6090909090909091
+0,cnn_lstm,wavelet,awgn,15.0,8,descending_stairs,0.7561837455830389
+0,cnn_lstm,wavelet,awgn,15.0,9,vacuum_cleaning,0.7802607076350093
+0,cnn_lstm,wavelet,awgn,15.0,10,ironing,0.8046132971506106
+0,cnn_lstm,wavelet,awgn,15.0,11,rope_jumping,0.8245614035087719
+0,cnn_lstm,wavelet,awgn,5.0,0,lying,0.9403254972875226
+0,cnn_lstm,wavelet,awgn,5.0,1,sitting,0.24150268336314848
+0,cnn_lstm,wavelet,awgn,5.0,2,standing,0.599290780141844
+0,cnn_lstm,wavelet,awgn,5.0,3,walking,0.6010709504685409
+0,cnn_lstm,wavelet,awgn,5.0,4,running,0.5333333333333333
+0,cnn_lstm,wavelet,awgn,5.0,5,cycling,0.4469178082191781
+0,cnn_lstm,wavelet,awgn,5.0,6,nordic_walking,0.4157814871016692
+0,cnn_lstm,wavelet,awgn,5.0,7,ascending_stairs,0.6
+0,cnn_lstm,wavelet,awgn,5.0,8,descending_stairs,0.7561837455830389
+0,cnn_lstm,wavelet,awgn,5.0,9,vacuum_cleaning,0.8007448789571695
+0,cnn_lstm,wavelet,awgn,5.0,10,ironing,0.7991858887381276
+0,cnn_lstm,wavelet,awgn,5.0,11,rope_jumping,0.8201754385964912
+0,cnn_lstm,wavelet,awgn,0.0,0,lying,0.9367088607594937
+0,cnn_lstm,wavelet,awgn,0.0,1,sitting,0.2003577817531306
+0,cnn_lstm,wavelet,awgn,0.0,2,standing,0.23581560283687944
+0,cnn_lstm,wavelet,awgn,0.0,3,walking,0.5220883534136547
+0,cnn_lstm,wavelet,awgn,0.0,4,running,0.48205128205128206
+0,cnn_lstm,wavelet,awgn,0.0,5,cycling,0.3818493150684932
+0,cnn_lstm,wavelet,awgn,0.0,6,nordic_walking,0.47192716236722304
+0,cnn_lstm,wavelet,awgn,0.0,7,ascending_stairs,0.6272727272727273
+0,cnn_lstm,wavelet,awgn,0.0,8,descending_stairs,0.7208480565371025
+0,cnn_lstm,wavelet,awgn,0.0,9,vacuum_cleaning,0.7914338919925512
+0,cnn_lstm,wavelet,awgn,0.0,10,ironing,0.7096336499321574
+0,cnn_lstm,wavelet,awgn,0.0,11,rope_jumping,0.8245614035087719
+0,cnn_lstm,wavelet,drift,0.25,0,lying,0.9421338155515371
+0,cnn_lstm,wavelet,drift,0.25,1,sitting,0.25760286225402507
+0,cnn_lstm,wavelet,drift,0.25,2,standing,0.6702127659574468
+0,cnn_lstm,wavelet,drift,0.25,3,walking,0.6144578313253012
+0,cnn_lstm,wavelet,drift,0.25,4,running,0.5615384615384615
+0,cnn_lstm,wavelet,drift,0.25,5,cycling,0.4315068493150685
+0,cnn_lstm,wavelet,drift,0.25,6,nordic_walking,0.45068285280728376
+0,cnn_lstm,wavelet,drift,0.25,7,ascending_stairs,0.6121212121212121
+0,cnn_lstm,wavelet,drift,0.25,8,descending_stairs,0.7173144876325088
+0,cnn_lstm,wavelet,drift,0.25,9,vacuum_cleaning,0.7821229050279329
+0,cnn_lstm,wavelet,drift,0.25,10,ironing,0.7951153324287653
+0,cnn_lstm,wavelet,drift,0.25,11,rope_jumping,0.8377192982456141
+0,cnn_lstm,wavelet,drift,0.75,0,lying,0.9403254972875226
+0,cnn_lstm,wavelet,drift,0.75,1,sitting,0.22898032200357782
+0,cnn_lstm,wavelet,drift,0.75,2,standing,0.2695035460992908
+0,cnn_lstm,wavelet,drift,0.75,3,walking,0.5876840696117804
+0,cnn_lstm,wavelet,drift,0.75,4,running,0.5384615384615384
+0,cnn_lstm,wavelet,drift,0.75,5,cycling,0.2808219178082192
+0,cnn_lstm,wavelet,drift,0.75,6,nordic_walking,0.46889226100151743
+0,cnn_lstm,wavelet,drift,0.75,7,ascending_stairs,0.5060606060606061
+0,cnn_lstm,wavelet,drift,0.75,8,descending_stairs,0.6395759717314488
+0,cnn_lstm,wavelet,drift,0.75,9,vacuum_cleaning,0.7839851024208566
+0,cnn_lstm,wavelet,drift,0.75,10,ironing,0.6282225237449118
+0,cnn_lstm,wavelet,drift,0.75,11,rope_jumping,0.8377192982456141
+0,cnn_lstm,wavelet,drift,1.5,0,lying,0.8987341772151899
+0,cnn_lstm,wavelet,drift,1.5,1,sitting,0.07513416815742398
+0,cnn_lstm,wavelet,drift,1.5,2,standing,0.02127659574468085
+0,cnn_lstm,wavelet,drift,1.5,3,walking,0.41231593038821956
+0,cnn_lstm,wavelet,drift,1.5,4,running,0.382051282051282
+0,cnn_lstm,wavelet,drift,1.5,5,cycling,0.11815068493150685
+0,cnn_lstm,wavelet,drift,1.5,6,nordic_walking,0.4355083459787557
+0,cnn_lstm,wavelet,drift,1.5,7,ascending_stairs,0.28484848484848485
+0,cnn_lstm,wavelet,drift,1.5,8,descending_stairs,0.33568904593639576
+0,cnn_lstm,wavelet,drift,1.5,9,vacuum_cleaning,0.5679702048417132
+0,cnn_lstm,wavelet,drift,1.5,10,ironing,0.14654002713704206
+0,cnn_lstm,wavelet,drift,1.5,11,rope_jumping,0.7543859649122807
+0,cnn_lstm,wavelet,spikes,"(0.002, 2.0)",0,lying,0.9403254972875226
+0,cnn_lstm,wavelet,spikes,"(0.002, 2.0)",1,sitting,0.25760286225402507
+0,cnn_lstm,wavelet,spikes,"(0.002, 2.0)",2,standing,0.7358156028368794
+0,cnn_lstm,wavelet,spikes,"(0.002, 2.0)",3,walking,0.6144578313253012
+0,cnn_lstm,wavelet,spikes,"(0.002, 2.0)",4,running,0.5846153846153846
+0,cnn_lstm,wavelet,spikes,"(0.002, 2.0)",5,cycling,0.5051369863013698
+0,cnn_lstm,wavelet,spikes,"(0.002, 2.0)",6,nordic_walking,0.4264036418816389
+0,cnn_lstm,wavelet,spikes,"(0.002, 2.0)",7,ascending_stairs,0.6242424242424243
+0,cnn_lstm,wavelet,spikes,"(0.002, 2.0)",8,descending_stairs,0.7314487632508834
+0,cnn_lstm,wavelet,spikes,"(0.002, 2.0)",9,vacuum_cleaning,0.7821229050279329
+0,cnn_lstm,wavelet,spikes,"(0.002, 2.0)",10,ironing,0.8113975576662144
+0,cnn_lstm,wavelet,spikes,"(0.002, 2.0)",11,rope_jumping,0.8289473684210527
+0,cnn_lstm,wavelet,spikes,"(0.01, 3.0)",0,lying,0.9385171790235082
+0,cnn_lstm,wavelet,spikes,"(0.01, 3.0)",1,sitting,0.24329159212880144
+0,cnn_lstm,wavelet,spikes,"(0.01, 3.0)",2,standing,0.5407801418439716
+0,cnn_lstm,wavelet,spikes,"(0.01, 3.0)",3,walking,0.5742971887550201
+0,cnn_lstm,wavelet,spikes,"(0.01, 3.0)",4,running,0.5794871794871795
+0,cnn_lstm,wavelet,spikes,"(0.01, 3.0)",5,cycling,0.5513698630136986
+0,cnn_lstm,wavelet,spikes,"(0.01, 3.0)",6,nordic_walking,0.48254931714719274
+0,cnn_lstm,wavelet,spikes,"(0.01, 3.0)",7,ascending_stairs,0.6575757575757576
+0,cnn_lstm,wavelet,spikes,"(0.01, 3.0)",8,descending_stairs,0.7491166077738516
+0,cnn_lstm,wavelet,spikes,"(0.01, 3.0)",9,vacuum_cleaning,0.7895716945996276
+0,cnn_lstm,wavelet,spikes,"(0.01, 3.0)",10,ironing,0.7503392130257802
+0,cnn_lstm,wavelet,spikes,"(0.01, 3.0)",11,rope_jumping,0.8377192982456141
+0,cnn_lstm,wavelet,spikes,"(0.03, 4.0)",0,lying,0.9349005424954792
+0,cnn_lstm,wavelet,spikes,"(0.03, 4.0)",1,sitting,0.06440071556350627
+0,cnn_lstm,wavelet,spikes,"(0.03, 4.0)",2,standing,0.0975177304964539
+0,cnn_lstm,wavelet,spikes,"(0.03, 4.0)",3,walking,0.18607764390896922
+0,cnn_lstm,wavelet,spikes,"(0.03, 4.0)",4,running,0.5435897435897435
+0,cnn_lstm,wavelet,spikes,"(0.03, 4.0)",5,cycling,0.6678082191780822
+0,cnn_lstm,wavelet,spikes,"(0.03, 4.0)",6,nordic_walking,0.464339908952959
+0,cnn_lstm,wavelet,spikes,"(0.03, 4.0)",7,ascending_stairs,0.5696969696969697
+0,cnn_lstm,wavelet,spikes,"(0.03, 4.0)",8,descending_stairs,0.607773851590106
+0,cnn_lstm,wavelet,spikes,"(0.03, 4.0)",9,vacuum_cleaning,0.5456238361266295
+0,cnn_lstm,wavelet,spikes,"(0.03, 4.0)",10,ironing,0.3704206241519674
+0,cnn_lstm,wavelet,spikes,"(0.03, 4.0)",11,rope_jumping,0.8640350877192983
+0,cnn_lstm,wavelet,dropout,0.05,0,lying,0.9403254972875226
+0,cnn_lstm,wavelet,dropout,0.05,1,sitting,0.25760286225402507
+0,cnn_lstm,wavelet,dropout,0.05,2,standing,0.725177304964539
+0,cnn_lstm,wavelet,dropout,0.05,3,walking,0.6024096385542169
+0,cnn_lstm,wavelet,dropout,0.05,4,running,0.5205128205128206
+0,cnn_lstm,wavelet,dropout,0.05,5,cycling,0.4708904109589041
+0,cnn_lstm,wavelet,dropout,0.05,6,nordic_walking,0.4218512898330804
+0,cnn_lstm,wavelet,dropout,0.05,7,ascending_stairs,0.6272727272727273
+0,cnn_lstm,wavelet,dropout,0.05,8,descending_stairs,0.7385159010600707
+0,cnn_lstm,wavelet,dropout,0.05,9,vacuum_cleaning,0.7746741154562383
+0,cnn_lstm,wavelet,dropout,0.05,10,ironing,0.8371777476255088
+0,cnn_lstm,wavelet,dropout,0.05,11,rope_jumping,0.8333333333333334
+0,cnn_lstm,wavelet,dropout,0.15,0,lying,0.9421338155515371
+0,cnn_lstm,wavelet,dropout,0.15,1,sitting,0.2558139534883721
+0,cnn_lstm,wavelet,dropout,0.15,2,standing,0.700354609929078
+0,cnn_lstm,wavelet,dropout,0.15,3,walking,0.5515394912985274
+0,cnn_lstm,wavelet,dropout,0.15,4,running,0.37948717948717947
+0,cnn_lstm,wavelet,dropout,0.15,5,cycling,0.3921232876712329
+0,cnn_lstm,wavelet,dropout,0.15,6,nordic_walking,0.4188163884673748
+0,cnn_lstm,wavelet,dropout,0.15,7,ascending_stairs,0.6181818181818182
+0,cnn_lstm,wavelet,dropout,0.15,8,descending_stairs,0.7597173144876325
+0,cnn_lstm,wavelet,dropout,0.15,9,vacuum_cleaning,0.7653631284916201
+0,cnn_lstm,wavelet,dropout,0.15,10,ironing,0.864314789687924
+0,cnn_lstm,wavelet,dropout,0.15,11,rope_jumping,0.8245614035087719
+0,cnn_lstm,wavelet,dropout,0.3,0,lying,0.9403254972875226
+0,cnn_lstm,wavelet,dropout,0.3,1,sitting,0.25760286225402507
+0,cnn_lstm,wavelet,dropout,0.3,2,standing,0.5797872340425532
+0,cnn_lstm,wavelet,dropout,0.3,3,walking,0.44712182061579653
+0,cnn_lstm,wavelet,dropout,0.3,4,running,0.14615384615384616
+0,cnn_lstm,wavelet,dropout,0.3,5,cycling,0.261986301369863
+0,cnn_lstm,wavelet,dropout,0.3,6,nordic_walking,0.37784522003034904
+0,cnn_lstm,wavelet,dropout,0.3,7,ascending_stairs,0.6121212121212121
+0,cnn_lstm,wavelet,dropout,0.3,8,descending_stairs,0.7314487632508834
+0,cnn_lstm,wavelet,dropout,0.3,9,vacuum_cleaning,0.6908752327746741
+0,cnn_lstm,wavelet,dropout,0.3,10,ironing,0.9063772048846676
+0,cnn_lstm,wavelet,dropout,0.3,11,rope_jumping,0.8070175438596491

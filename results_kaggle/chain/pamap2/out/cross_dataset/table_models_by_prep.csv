@@ -1,0 +1,16 @@
+dataset,model,prep,clean,mean_corrupted,worst_condition
+pamap2,cnn,butterworth,56.93,52.12,29.39
+pamap2,cnn,kalman_adaptive,60.81,56.19,33.41
+pamap2,cnn,kalman_fixed,58.1,53.24,27.98
+pamap2,cnn,none,59.9,52.9,31.44
+pamap2,cnn,wavelet,57.84,51.29,29.12
+pamap2,cnn_lstm,butterworth,56.12,51.04,29.94
+pamap2,cnn_lstm,kalman_adaptive,61.91,55.39,34.3
+pamap2,cnn_lstm,kalman_fixed,56.76,51.24,29.6
+pamap2,cnn_lstm,none,58.06,49.85,31.25
+pamap2,cnn_lstm,wavelet,57.56,50.85,30.39
+pamap2,rf,butterworth,88.8,72.0,28.07
+pamap2,rf,kalman_adaptive,90.34,72.76,28.69
+pamap2,rf,kalman_fixed,88.78,71.79,27.3
+pamap2,rf,none,90.2,67.62,29.69
+pamap2,rf,wavelet,90.35,72.11,30.63

@@ -1,0 +1,235 @@
+tuned: {'despike': {'k': 6.0}, 'savgol': {'window': 21, 'order': 3}, 'als': {'lam': 10000.0, 'p': 0.01}, 'kf_fixed': {'q': 0.001, 'r': 0.01}, 'kf_adaptive': {'q': 0.0001, 'alpha': 1.0}, 'kf_rts': {'q': 0.001, 'alpha': 1.0}}
+    s0 vit none            epoch  1/40 val_acc=0.9638 best=0.9638
+    s0 vit none            epoch  5/40 val_acc=0.9849 best=0.9849
+    s0 vit none            epoch 10/40 val_acc=0.9886 best=0.9893
+    s0 vit none            epoch 15/40 val_acc=0.9938 best=0.9940
+    s0 vit none            epoch 20/40 val_acc=0.9938 best=0.9942
+    s0 vit none            epoch 25/40 val_acc=0.9937 best=0.9946
+    s0 vit none            epoch 30/40 val_acc=0.9939 best=0.9946
+    s0 vit none            epoch 35/40 val_acc=0.9951 best=0.9959
+    s0 vit none            epoch 40/40 val_acc=0.9932 best=0.9961
+  seed 0 vit         none           val=0.9961 clean=0.8563 dusty=0.5002 (2513s)
+    s0 ramanformer none    epoch  1/40 val_acc=0.9693 best=0.9693
+    s0 ramanformer none    epoch  5/40 val_acc=0.9937 best=0.9937
+    s0 ramanformer none    epoch 10/40 val_acc=0.9950 best=0.9971
+    s0 ramanformer none    epoch 15/40 val_acc=0.9971 best=0.9982
+    s0 ramanformer none    epoch 20/40 val_acc=0.9949 best=0.9982
+    s0 ramanformer none    early stop at epoch 23 (best 13)
+  seed 0 ramanformer none           val=0.9982 clean=0.9595 dusty=0.5288 (3315s)
+    s0 vit als             epoch  1/40 val_acc=0.9740 best=0.9740
+    s0 vit als             epoch  5/40 val_acc=0.9805 best=0.9805
+    s0 vit als             epoch 10/40 val_acc=0.9780 best=0.9835
+    s0 vit als             epoch 15/40 val_acc=0.9927 best=0.9927
+    s0 vit als             epoch 20/40 val_acc=0.9929 best=0.9957
+    s0 vit als             epoch 25/40 val_acc=0.9962 best=0.9962
+    s0 vit als             epoch 30/40 val_acc=0.9978 best=0.9978
+    s0 vit als             epoch 35/40 val_acc=0.9972 best=0.9978
+    s0 vit als             epoch 40/40 val_acc=0.9951 best=0.9978
+    s0 vit als             early stop at epoch 40 (best 30)
+  seed 0 vit         als            val=0.9978 clean=0.9666 dusty=0.6085 (5972s)
+    s0 ramanformer als     epoch  1/40 val_acc=0.9736 best=0.9736
+    s0 ramanformer als     epoch  5/40 val_acc=0.9946 best=0.9946
+    s0 ramanformer als     epoch 10/40 val_acc=0.9972 best=0.9972
+    s0 ramanformer als     epoch 15/40 val_acc=0.9966 best=0.9980
+    s0 ramanformer als     epoch 20/40 val_acc=0.9942 best=0.9987
+    s0 ramanformer als     epoch 25/40 val_acc=0.9983 best=0.9987
+    s0 ramanformer als     epoch 30/40 val_acc=0.9986 best=0.9990
+    s0 ramanformer als     epoch 35/40 val_acc=0.9982 best=0.9990
+    s0 ramanformer als     epoch 40/40 val_acc=0.9984 best=0.9993
+  seed 0 ramanformer als            val=0.9993 clean=0.9905 dusty=0.6168 (7367s)
+    s0 vit aug_full        epoch  1/40 val_acc=0.9638 best=0.9638
+    s0 vit aug_full        epoch  5/40 val_acc=0.9852 best=0.9852
+    s0 vit aug_full        epoch 10/40 val_acc=0.9895 best=0.9918
+    s0 vit aug_full        epoch 15/40 val_acc=0.9931 best=0.9931
+    s0 vit aug_full        epoch 20/40 val_acc=0.9937 best=0.9937
+    s0 vit aug_full        epoch 25/40 val_acc=0.9966 best=0.9969
+    s0 vit aug_full        epoch 30/40 val_acc=0.9937 best=0.9969
+    s0 vit aug_full        epoch 35/40 val_acc=0.9956 best=0.9979
+    s0 vit aug_full        epoch 40/40 val_acc=0.9949 best=0.9982
+  seed 0 vit         aug_full       val=0.9982 clean=0.9881 dusty=0.6203 (9900s)
+    s0 ramanformer aug_full epoch  1/40 val_acc=0.9693 best=0.9693
+    s0 ramanformer aug_full epoch  5/40 val_acc=0.9956 best=0.9956
+    s0 ramanformer aug_full epoch 10/40 val_acc=0.9914 best=0.9958
+    s0 ramanformer aug_full epoch 15/40 val_acc=0.9989 best=0.9989
+    s0 ramanformer aug_full epoch 20/40 val_acc=0.9980 best=0.9989
+    s0 ramanformer aug_full epoch 25/40 val_acc=0.9989 best=0.9989
+    s0 ramanformer aug_full early stop at epoch 25 (best 15)
+  seed 0 ramanformer aug_full       val=0.9989 clean=0.9924 dusty=0.6522 (10778s)
+    s0 vit aug_wobg        epoch  1/40 val_acc=0.9638 best=0.9638
+    s0 vit aug_wobg        epoch  5/40 val_acc=0.9839 best=0.9865
+    s0 vit aug_wobg        epoch 10/40 val_acc=0.9894 best=0.9914
+    s0 vit aug_wobg        epoch 15/40 val_acc=0.9873 best=0.9949
+    s0 vit aug_wobg        epoch 20/40 val_acc=0.9929 best=0.9949
+    s0 vit aug_wobg        epoch 25/40 val_acc=0.9959 best=0.9975
+    s0 vit aug_wobg        epoch 30/40 val_acc=0.9919 best=0.9975
+    s0 vit aug_wobg        early stop at epoch 31 (best 21)
+  seed 0 vit         aug_wobg       val=0.9975 clean=0.9166 dusty=0.5366 (12748s)
+    s0 ramanformer aug_wobg epoch  1/40 val_acc=0.9693 best=0.9693
+    s0 ramanformer aug_wobg epoch  5/40 val_acc=0.9903 best=0.9947
+    s0 ramanformer aug_wobg epoch 10/40 val_acc=0.9958 best=0.9968
+    s0 ramanformer aug_wobg epoch 15/40 val_acc=0.9973 best=0.9983
+    s0 ramanformer aug_wobg epoch 20/40 val_acc=0.9991 best=0.9991
+    s0 ramanformer aug_wobg epoch 25/40 val_acc=0.9993 best=0.9993
+    s0 ramanformer aug_wobg epoch 30/40 val_acc=0.9992 best=0.9993
+    s0 ramanformer aug_wobg epoch 35/40 val_acc=0.9992 best=0.9993
+    s0 ramanformer aug_wobg early stop at epoch 35 (best 25)
+  seed 0 ramanformer aug_wobg       val=0.9993 clean=0.8543 dusty=0.6584 (14012s)
+seed 0: wrote /kaggle/working/results_raman_r10/pred_vit_seed0.npz
+seed 0: wrote /kaggle/working/results_raman_r10/pred_ramanformer_seed0.npz
+    s1 vit none            epoch  1/40 val_acc=0.9720 best=0.9720
+    s1 vit none            epoch  5/40 val_acc=0.9823 best=0.9823
+    s1 vit none            epoch 10/40 val_acc=0.9939 best=0.9939
+    s1 vit none            epoch 15/40 val_acc=0.9876 best=0.9939
+    s1 vit none            epoch 20/40 val_acc=0.9946 best=0.9963
+    s1 vit none            epoch 25/40 val_acc=0.9935 best=0.9963
+    s1 vit none            epoch 30/40 val_acc=0.9907 best=0.9980
+    s1 vit none            epoch 35/40 val_acc=0.9961 best=0.9980
+    s1 vit none            early stop at epoch 38 (best 28)
+  seed 1 vit         none           val=0.9980 clean=0.8468 dusty=0.5384 (16376s)
+    s1 ramanformer none    epoch  1/40 val_acc=0.9588 best=0.9588
+    s1 ramanformer none    epoch  5/40 val_acc=0.9956 best=0.9956
+    s1 ramanformer none    epoch 10/40 val_acc=0.9951 best=0.9968
+    s1 ramanformer none    epoch 15/40 val_acc=0.9979 best=0.9980
+    s1 ramanformer none    epoch 20/40 val_acc=0.9983 best=0.9983
+    s1 ramanformer none    epoch 25/40 val_acc=0.9982 best=0.9983
+    s1 ramanformer none    epoch 30/40 val_acc=0.9993 best=0.9993
+    s1 ramanformer none    epoch 35/40 val_acc=0.9956 best=0.9993
+    s1 ramanformer none    epoch 40/40 val_acc=0.9991 best=0.9993
+    s1 ramanformer none    early stop at epoch 40 (best 30)
+  seed 1 ramanformer none           val=0.9993 clean=0.9220 dusty=0.5662 (17811s)
+    s1 vit als             epoch  1/40 val_acc=0.9457 best=0.9457
+    s1 vit als             epoch  5/40 val_acc=0.9762 best=0.9762
+    s1 vit als             epoch 10/40 val_acc=0.9884 best=0.9918
+    s1 vit als             epoch 15/40 val_acc=0.9930 best=0.9930
+    s1 vit als             epoch 20/40 val_acc=0.9911 best=0.9937
+    s1 vit als             epoch 25/40 val_acc=0.9913 best=0.9950
+    s1 vit als             epoch 30/40 val_acc=0.9950 best=0.9951
+    s1 vit als             epoch 35/40 val_acc=0.9959 best=0.9959
+    s1 vit als             epoch 40/40 val_acc=0.9960 best=0.9962
+  seed 1 vit         als            val=0.9962 clean=0.9576 dusty=0.6115 (20494s)
+    s1 ramanformer als     epoch  1/40 val_acc=0.9430 best=0.9430
+    s1 ramanformer als     epoch  5/40 val_acc=0.9922 best=0.9940
+    s1 ramanformer als     epoch 10/40 val_acc=0.9957 best=0.9957
+    s1 ramanformer als     epoch 15/40 val_acc=0.9904 best=0.9978
+    s1 ramanformer als     epoch 20/40 val_acc=0.9983 best=0.9983
+    s1 ramanformer als     epoch 25/40 val_acc=0.9981 best=0.9983
+    s1 ramanformer als     epoch 30/40 val_acc=0.9987 best=0.9988
+    s1 ramanformer als     epoch 35/40 val_acc=0.9982 best=0.9989
+    s1 ramanformer als     epoch 40/40 val_acc=0.9978 best=0.9989
+  seed 1 ramanformer als            val=0.9989 clean=0.9736 dusty=0.6288 (21856s)
+    s1 vit aug_full        epoch  1/40 val_acc=0.9720 best=0.9720
+    s1 vit aug_full        epoch  5/40 val_acc=0.9877 best=0.9877
+    s1 vit aug_full        epoch 10/40 val_acc=0.9904 best=0.9910
+    s1 vit aug_full        epoch 15/40 val_acc=0.9904 best=0.9936
+    s1 vit aug_full        epoch 20/40 val_acc=0.9966 best=0.9966
+    s1 vit aug_full        epoch 25/40 val_acc=0.9958 best=0.9967
+    s1 vit aug_full        epoch 30/40 val_acc=0.9931 best=0.9971
+    s1 vit aug_full        epoch 35/40 val_acc=0.9977 best=0.9978
+    s1 vit aug_full        epoch 40/40 val_acc=0.9950 best=0.9978
+  seed 1 vit         aug_full       val=0.9978 clean=0.9897 dusty=0.6532 (24387s)
+    s1 ramanformer aug_full epoch  1/40 val_acc=0.9588 best=0.9588
+    s1 ramanformer aug_full epoch  5/40 val_acc=0.9842 best=0.9921
+    s1 ramanformer aug_full epoch 10/40 val_acc=0.9952 best=0.9975
+    s1 ramanformer aug_full epoch 15/40 val_acc=0.9969 best=0.9978
+    s1 ramanformer aug_full epoch 20/40 val_acc=0.9966 best=0.9997
+    s1 ramanformer aug_full epoch 25/40 val_acc=0.9994 best=0.9997
+    s1 ramanformer aug_full epoch 30/40 val_acc=0.9994 best=0.9998
+    s1 ramanformer aug_full epoch 35/40 val_acc=0.9997 best=0.9998
+    s1 ramanformer aug_full early stop at epoch 36 (best 26)
+  seed 1 ramanformer aug_full       val=0.9998 clean=0.9890 dusty=0.6593 (25582s)
+    s1 vit aug_wobg        epoch  1/40 val_acc=0.9720 best=0.9720
+    s1 vit aug_wobg        epoch  5/40 val_acc=0.9872 best=0.9872
+    s1 vit aug_wobg        epoch 10/40 val_acc=0.9915 best=0.9915
+    s1 vit aug_wobg        epoch 15/40 val_acc=0.9967 best=0.9967
+    s1 vit aug_wobg        epoch 20/40 val_acc=0.9975 best=0.9975
+    s1 vit aug_wobg        epoch 25/40 val_acc=0.9969 best=0.9975
+    s1 vit aug_wobg        epoch 30/40 val_acc=0.9962 best=0.9982
+    s1 vit aug_wobg        epoch 35/40 val_acc=0.9975 best=0.9982
+    s1 vit aug_wobg        epoch 40/40 val_acc=0.9991 best=0.9991
+  seed 1 vit         aug_wobg       val=0.9991 clean=0.8106 dusty=0.6541 (28097s)
+    s1 ramanformer aug_wobg epoch  1/40 val_acc=0.9588 best=0.9588
+    s1 ramanformer aug_wobg epoch  5/40 val_acc=0.9971 best=0.9971
+    s1 ramanformer aug_wobg epoch 10/40 val_acc=0.9986 best=0.9988
+    s1 ramanformer aug_wobg epoch 15/40 val_acc=0.9983 best=0.9994
+    s1 ramanformer aug_wobg epoch 20/40 val_acc=0.9996 best=0.9996
+    s1 ramanformer aug_wobg epoch 25/40 val_acc=0.9998 best=0.9998
+    s1 ramanformer aug_wobg epoch 30/40 val_acc=0.9988 best=0.9998
+    s1 ramanformer aug_wobg epoch 35/40 val_acc=0.9997 best=0.9998
+    s1 ramanformer aug_wobg early stop at epoch 35 (best 25)
+  seed 1 ramanformer aug_wobg       val=0.9998 clean=0.8692 dusty=0.7342 (29269s)
+seed 1: wrote /kaggle/working/results_raman_r10/pred_vit_seed1.npz
+seed 1: wrote /kaggle/working/results_raman_r10/pred_ramanformer_seed1.npz
+    s2 vit none            epoch  1/40 val_acc=0.9707 best=0.9707
+    s2 vit none            epoch  5/40 val_acc=0.9891 best=0.9891
+    s2 vit none            epoch 10/40 val_acc=0.9812 best=0.9916
+    s2 vit none            epoch 15/40 val_acc=0.9878 best=0.9928
+    s2 vit none            epoch 20/40 val_acc=0.9914 best=0.9928
+    s2 vit none            epoch 25/40 val_acc=0.9940 best=0.9951
+    s2 vit none            epoch 30/40 val_acc=0.9961 best=0.9961
+    s2 vit none            epoch 35/40 val_acc=0.9957 best=0.9975
+    s2 vit none            epoch 40/40 val_acc=0.9970 best=0.9975
+  seed 2 vit         none           val=0.9975 clean=0.8420 dusty=0.5206 (31765s)
+    s2 ramanformer none    epoch  1/40 val_acc=0.9822 best=0.9822
+    s2 ramanformer none    epoch  5/40 val_acc=0.9937 best=0.9937
+    s2 ramanformer none    epoch 10/40 val_acc=0.9972 best=0.9976
+    s2 ramanformer none    epoch 15/40 val_acc=0.9968 best=0.9976
+    s2 ramanformer none    epoch 20/40 val_acc=0.9972 best=0.9981
+    s2 ramanformer none    epoch 25/40 val_acc=0.9987 best=0.9987
+    s2 ramanformer none    epoch 30/40 val_acc=0.9992 best=0.9992
+    s2 ramanformer none    epoch 35/40 val_acc=0.9980 best=0.9992
+    s2 ramanformer none    epoch 40/40 val_acc=0.9982 best=0.9992
+    s2 ramanformer none    early stop at epoch 40 (best 30)
+  seed 2 ramanformer none           val=0.9992 clean=0.9717 dusty=0.5666 (33102s)
+    s2 vit als             epoch  1/40 val_acc=0.9566 best=0.9566
+    s2 vit als             epoch  5/40 val_acc=0.9816 best=0.9816
+    s2 vit als             epoch 10/40 val_acc=0.9779 best=0.9816
+    s2 vit als             epoch 15/40 val_acc=0.9919 best=0.9929
+    s2 vit als             epoch 20/40 val_acc=0.9924 best=0.9938
+    s2 vit als             epoch 25/40 val_acc=0.9944 best=0.9944
+    s2 vit als             epoch 30/40 val_acc=0.9930 best=0.9955
+    s2 vit als             epoch 35/40 val_acc=0.9949 best=0.9967
+    s2 vit als             epoch 40/40 val_acc=0.9969 best=0.9969
+  seed 2 vit         als            val=0.9969 clean=0.9437 dusty=0.6363 (35727s)
+    s2 ramanformer als     epoch  1/40 val_acc=0.9606 best=0.9606
+    s2 ramanformer als     epoch  5/40 val_acc=0.9909 best=0.9909
+    s2 ramanformer als     epoch 10/40 val_acc=0.9968 best=0.9971
+    s2 ramanformer als     epoch 15/40 val_acc=0.9966 best=0.9979
+    s2 ramanformer als     epoch 20/40 val_acc=0.9990 best=0.9990
+    s2 ramanformer als     epoch 25/40 val_acc=0.9992 best=0.9992
+    s2 ramanformer als     epoch 30/40 val_acc=0.9983 best=0.9992
+    s2 ramanformer als     early stop at epoch 34 (best 24)
+  seed 2 ramanformer als            val=0.9992 clean=0.9783 dusty=0.6190 (36866s)
+    s2 vit aug_full        epoch  1/40 val_acc=0.9707 best=0.9707
+    s2 vit aug_full        epoch  5/40 val_acc=0.9828 best=0.9874
+    s2 vit aug_full        epoch 10/40 val_acc=0.9854 best=0.9898
+    s2 vit aug_full        epoch 15/40 val_acc=0.9946 best=0.9946
+    s2 vit aug_full        epoch 20/40 val_acc=0.9937 best=0.9946
+    s2 vit aug_full        epoch 25/40 val_acc=0.9966 best=0.9980
+    s2 vit aug_full        epoch 30/40 val_acc=0.9948 best=0.9980
+    s2 vit aug_full        early stop at epoch 34 (best 24)
+  seed 2 vit         aug_full       val=0.9980 clean=0.9803 dusty=0.6282 (39031s)
+    s2 ramanformer aug_full epoch  1/40 val_acc=0.9822 best=0.9822
+    s2 ramanformer aug_full epoch  5/40 val_acc=0.9909 best=0.9916
+    s2 ramanformer aug_full epoch 10/40 val_acc=0.9977 best=0.9977
+    s2 ramanformer aug_full epoch 15/40 val_acc=0.9984 best=0.9984
+    s2 ramanformer aug_full epoch 20/40 val_acc=0.9986 best=0.9992
+    s2 ramanformer aug_full epoch 25/40 val_acc=0.9987 best=0.9993
+    s2 ramanformer aug_full epoch 30/40 val_acc=0.9979 best=0.9993
+    s2 ramanformer aug_full early stop at epoch 33 (best 23)
+  seed 2 ramanformer aug_full       val=0.9993 clean=0.9920 dusty=0.6328 (40143s)
+    s2 vit aug_wobg        epoch  1/40 val_acc=0.9707 best=0.9707
+    s2 vit aug_wobg        epoch  5/40 val_acc=0.9841 best=0.9841
+    s2 vit aug_wobg        epoch 10/40 val_acc=0.9914 best=0.9944
+    s2 vit aug_wobg        epoch 15/40 val_acc=0.9959 best=0.9959
+    s2 vit aug_wobg        epoch 20/40 val_acc=0.9978 best=0.9978
+    s2 vit aug_wobg        epoch 25/40 val_acc=0.9957 best=0.9978
+    s2 vit aug_wobg        epoch 30/40 val_acc=0.9978 best=0.9978
+    s2 vit aug_wobg        early stop at epoch 30 (best 20)
+  seed 2 vit         aug_wobg       val=0.9978 clean=0.8312 dusty=0.5896 (42052s)
+    s2 ramanformer aug_wobg epoch  1/40 val_acc=0.9822 best=0.9822
+    s2 ramanformer aug_wobg epoch  5/40 val_acc=0.9949 best=0.9949
+    s2 ramanformer aug_wobg epoch 10/40 val_acc=0.9978 best=0.9987
+    s2 ramanformer aug_wobg epoch 15/40 val_acc=0.9988 best=0.9991
+    s2 ramanformer aug_wobg epoch 20/40 val_acc=0.9996 best=0.9996
+    s2 ramanformer aug_wobg epoch 25/40 val_acc=0.9994 best=0.9996
+    s2 ramanformer aug_wobg epoch 30/40 val_acc=0.9996 best=0.9999

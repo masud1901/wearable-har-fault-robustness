@@ -1,0 +1,12 @@
+date: 2026-11-27 17:07:55
+python: 3.14.4
+platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+torch: 2.14.1+cu130
+cuda: True
+gpu: NVIDIA GeForce GTX 1650 Ti
+numpy: 2.5.3
+scipy: 1.18.1
+sklearn: 1.9.1
+pandas: 3.1.0
+pywt: 1.8.0
+git commit: a2d34fe29bc5b8c2563b24d3f4236d8e2cc8cec3

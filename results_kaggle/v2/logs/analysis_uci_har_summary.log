@@ -1,0 +1,3 @@
+
+$ /usr/bin/python3 -m analysis.summary --results-dir /home/masud1901/research/kalman-har-robustness/results_kaggle/v2/uci_har
+wrote /home/masud1901/research/kalman-har-robustness/results_kaggle/v2/uci_har/results_summary.md

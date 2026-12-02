@@ -1,0 +1,100 @@
+
+$ /usr/bin/python3 -m experiments.run_heldout --out-dir /kaggle/working/out/motionsense --seeds 0
+tuned parameters: /kaggle/working/out/motionsense/tuned_params.json
+      clean                  epoch  1/15 loss=0.5191 val_acc=0.8815 best=0.8815
+      clean                  epoch  5/15 loss=0.0270 val_acc=0.8466 best=0.9098
+      clean                  epoch 10/15 loss=0.0102 val_acc=0.8800 best=0.9098
+      clean                  epoch 15/15 loss=0.0017 val_acc=0.9055 best=0.9098
+      clean+sigkf            epoch  1/15 loss=0.5987 val_acc=0.9111 best=0.9111
+      clean+sigkf            epoch  5/15 loss=0.0303 val_acc=0.8595 best=0.9415
+      clean+sigkf            epoch 10/15 loss=0.0074 val_acc=0.9467 best=0.9467
+      clean+sigkf            epoch 15/15 loss=0.0019 val_acc=0.9387 best=0.9467
+      clean+chain            epoch  1/15 loss=0.8572 val_acc=0.7372 best=0.7372
+      clean+chain            epoch  5/15 loss=0.2369 val_acc=0.6483 best=0.7974
+      clean+chain            epoch 10/15 loss=0.1140 val_acc=0.7281 best=0.8809
+      clean+chain            epoch 15/15 loss=0.0719 val_acc=0.8440 best=0.8809
+  [seed 0] clean models done (72s)
+      dae_all                epoch  1/15 val_mse=0.1411 best=0.1411
+      dae_all                epoch  5/15 val_mse=0.1155 best=0.1155
+      dae_all                epoch 10/15 val_mse=0.0991 best=0.0991
+      dae_all                epoch 15/15 val_mse=0.0924 best=0.0924
+      aug_all                epoch  1/15 loss=0.6161 val_acc=0.8921 best=0.8921
+      aug_all                epoch  5/15 loss=0.0615 val_acc=0.9101 best=0.9352
+      aug_all                epoch 10/15 loss=0.0304 val_acc=0.9118 best=0.9366
+      aug_all                epoch 15/15 loss=0.0255 val_acc=0.9303 best=0.9366
+      aug_all_chain          epoch  1/15 loss=0.9114 val_acc=0.6311 best=0.6311
+      aug_all_chain          epoch  5/15 loss=0.3256 val_acc=0.7647 best=0.7647
+      aug_all_chain          epoch 10/15 loss=0.3362 val_acc=0.6967 best=0.8125
+      aug_all_chain          epoch 15/15 loss=0.2443 val_acc=0.7571 best=0.8125
+  [seed 0] all: dae mse=0.0924 aug val=0.9366 aug+chain val=0.8125 (148s)
+      dae_wo_awgn            epoch  1/15 val_mse=0.1302 best=0.1302
+      dae_wo_awgn            epoch  5/15 val_mse=0.1141 best=0.1141
+      dae_wo_awgn            epoch 10/15 val_mse=0.1110 best=0.1102
+      dae_wo_awgn            epoch 15/15 val_mse=0.1062 best=0.1055
+      aug_wo_awgn            epoch  1/15 loss=0.6240 val_acc=0.8850 best=0.8850
+      aug_wo_awgn            epoch  5/15 loss=0.0533 val_acc=0.8986 best=0.9391
+      aug_wo_awgn            epoch 10/15 loss=0.0288 val_acc=0.8848 best=0.9446
+      aug_wo_awgn            epoch 15/15 loss=0.0239 val_acc=0.9271 best=0.9446
+      aug_wo_awgn_chain      epoch  1/15 loss=0.8731 val_acc=0.7264 best=0.7264
+      aug_wo_awgn_chain      epoch  5/15 loss=0.3160 val_acc=0.8287 best=0.8287
+      aug_wo_awgn_chain      epoch 10/15 loss=0.2652 val_acc=0.7891 best=0.8287
+      aug_wo_awgn_chain      epoch 15/15 loss=0.2080 val_acc=0.6429 best=0.8642
+  [seed 0] wo_awgn: dae mse=0.1055 aug val=0.9446 aug+chain val=0.8642 (226s)
+      dae_wo_drift           epoch  1/15 val_mse=0.1332 best=0.1332
+      dae_wo_drift           epoch  5/15 val_mse=0.0962 best=0.0962
+      dae_wo_drift           epoch 10/15 val_mse=0.0886 best=0.0886
+      dae_wo_drift           epoch 15/15 val_mse=0.0829 best=0.0829
+      aug_wo_drift           epoch  1/15 loss=0.5823 val_acc=0.8919 best=0.8919
+      aug_wo_drift           epoch  5/15 loss=0.0504 val_acc=0.9482 best=0.9540
+      aug_wo_drift           epoch 10/15 loss=0.0374 val_acc=0.9055 best=0.9540
+      aug_wo_drift           epoch 15/15 loss=0.0168 val_acc=0.8962 best=0.9540
+      aug_wo_drift_chain     epoch  1/15 loss=0.9220 val_acc=0.6996 best=0.6996
+      aug_wo_drift_chain     epoch  5/15 loss=0.3269 val_acc=0.7593 best=0.7956
+      aug_wo_drift_chain     epoch 10/15 loss=0.2977 val_acc=0.7902 best=0.8168
+      aug_wo_drift_chain     epoch 15/15 loss=0.2312 val_acc=0.6432 best=0.8168
+  [seed 0] wo_drift: dae mse=0.0829 aug val=0.9540 aug+chain val=0.8168 (306s)
+      dae_wo_spikes          epoch  1/15 val_mse=0.1651 best=0.1651
+      dae_wo_spikes          epoch  5/15 val_mse=0.1261 best=0.1261
+      dae_wo_spikes          epoch 10/15 val_mse=0.1104 best=0.1104
+      dae_wo_spikes          epoch 15/15 val_mse=0.1056 best=0.1022
+      aug_wo_spikes          epoch  1/15 loss=0.6391 val_acc=0.8517 best=0.8517
+      aug_wo_spikes          epoch  5/15 loss=0.0736 val_acc=0.9239 best=0.9372
+      aug_wo_spikes          epoch 10/15 loss=0.0425 val_acc=0.8977 best=0.9372
+      aug_wo_spikes          epoch 15/15 loss=0.0400 val_acc=0.8904 best=0.9372
+      aug_wo_spikes_chain    epoch  1/15 loss=0.9190 val_acc=0.5316 best=0.5316
+      aug_wo_spikes_chain    epoch  5/15 loss=0.3886 val_acc=0.8030 best=0.8128
+      aug_wo_spikes_chain    epoch 10/15 loss=0.3223 val_acc=0.7788 best=0.8220
+      aug_wo_spikes_chain    epoch 15/15 loss=0.2807 val_acc=0.7978 best=0.8220
+  [seed 0] wo_spikes: dae mse=0.1022 aug val=0.9372 aug+chain val=0.8220 (377s)
+      dae_wo_dropout         epoch  1/15 val_mse=0.1408 best=0.1408
+      dae_wo_dropout         epoch  5/15 val_mse=0.1056 best=0.1056
+      dae_wo_dropout         epoch 10/15 val_mse=0.0797 best=0.0797
+      dae_wo_dropout         epoch 15/15 val_mse=0.0750 best=0.0718
+      aug_wo_dropout         epoch  1/15 loss=0.6538 val_acc=0.8311 best=0.8311
+      aug_wo_dropout         epoch  5/15 loss=0.0604 val_acc=0.9017 best=0.9185
+      aug_wo_dropout         epoch 10/15 loss=0.0353 val_acc=0.8756 best=0.9185
+      aug_wo_dropout         epoch 15/15 loss=0.0279 val_acc=0.8889 best=0.9185
+      aug_wo_dropout_chain   epoch  1/15 loss=0.9089 val_acc=0.7611 best=0.7611
+      aug_wo_dropout_chain   epoch  5/15 loss=0.3622 val_acc=0.5283 best=0.7981
+      aug_wo_dropout_chain   epoch 10/15 loss=0.3524 val_acc=0.7018 best=0.8232
+      aug_wo_dropout_chain   epoch 15/15 loss=0.3038 val_acc=0.7764 best=0.8232
+  [seed 0] wo_dropout: dae mse=0.0718 aug val=0.9185 aug+chain val=0.8232 (433s)
+    clean                clean=0.880 awgn=0.345 drift=0.313 spikes=0.612 dropout=0.856
+    clean_sigkf          clean=0.886 awgn=0.611 drift=0.315 spikes=0.886 dropout=0.828
+    clean_chain          clean=0.874 awgn=0.283 drift=0.548 spikes=0.867 dropout=0.788
+    dae_all              clean=0.882 awgn=0.514 drift=0.687 spikes=0.707 dropout=0.843
+    aug_all              clean=0.877 awgn=0.707 drift=0.662 spikes=0.845 dropout=0.834
+    aug_all_chain        clean=0.857 awgn=0.577 drift=0.647 spikes=0.855 dropout=0.814
+    dae_wo_awgn          clean=0.883 awgn=0.371 drift=0.684 spikes=0.614 dropout=0.853
+    aug_wo_awgn          clean=0.889 awgn=0.434 drift=0.750 spikes=0.851 dropout=0.852
+    aug_wo_awgn_chain    clean=0.841 awgn=0.176 drift=0.572 spikes=0.836 dropout=0.797
+    dae_wo_drift         clean=0.874 awgn=0.660 drift=0.374 spikes=0.830 dropout=0.844
+    aug_wo_drift         clean=0.925 awgn=0.803 drift=0.389 spikes=0.909 dropout=0.861
+    aug_wo_drift_chain   clean=0.798 awgn=0.557 drift=0.545 spikes=0.793 dropout=0.746
+    dae_wo_spikes        clean=0.878 awgn=0.506 drift=0.660 spikes=0.699 dropout=0.842
+    aug_wo_spikes        clean=0.911 awgn=0.843 drift=0.706 spikes=0.898 dropout=0.863
+    aug_wo_spikes_chain  clean=0.783 awgn=0.526 drift=0.600 spikes=0.776 dropout=0.727
+    dae_wo_dropout       clean=0.863 awgn=0.595 drift=0.691 spikes=0.787 dropout=0.824
+    aug_wo_dropout       clean=0.918 awgn=0.746 drift=0.631 spikes=0.884 dropout=0.850
+    aug_wo_dropout_chain clean=0.822 awgn=0.570 drift=0.678 spikes=0.818 dropout=0.708
+seed 0: wrote 1872 rows

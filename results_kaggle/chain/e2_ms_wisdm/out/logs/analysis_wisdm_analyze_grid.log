@@ -1,0 +1,55 @@
+
+$ /usr/bin/python3 -m analysis.analyze_grid --results-dir /kaggle/working/out/wisdm
+loaded seeds=[np.int64(0), np.int64(1), np.int64(2)] rows=22464 preps=['none', 'butterworth', 'kalman_fixed', 'kalman_adaptive', 'wavelet', 'highpass', 'bandpass', 'detrend', 'baseline', 'hampel', 'interpolate', 'dsp_chain', 'kalman_bias', 'kalman_cv', 'kalman_gap', 'kalman_rts']
+col                       clean  awgn_L3  drift_L3  spikes_L3  dropout_L3
+rf       none              77.0     34.4      37.8       61.8        52.7
+         butterworth       75.1     37.7      37.2       64.7        51.4
+         kalman_fixed      76.5     35.8      36.5       65.7        50.3
+         kalman_adaptive   75.5     45.5      36.0       69.9        55.9
+         wavelet           75.6     41.0      37.1       63.7        53.1
+         highpass          73.8     34.6      68.8       58.3        53.3
+         bandpass          71.4     38.9      67.8       59.6        50.9
+         detrend           77.6     34.4      64.3       60.5        51.9
+         baseline          75.0     34.5      62.6       65.9        53.6
+         hampel            78.8     34.3      36.6       77.6        55.5
+         interpolate       77.0     34.4      37.8       61.8        63.0
+         dsp_chain         73.7     35.9      69.9       73.8        60.3
+         kalman_bias       73.6     38.4      36.4       69.5        57.2
+         kalman_cv         74.8     39.6      37.9       69.6        54.1
+         kalman_gap        74.9     45.6      36.1       69.9        63.2
+         kalman_rts        77.2     34.5      37.4       67.7        62.2
+cnn      none              81.1     35.4      52.5       68.7        65.7
+         butterworth       77.6     43.6      48.5       70.6        62.2
+         kalman_fixed      78.1     38.5      47.6       68.7        61.6
+         kalman_adaptive   76.2     46.5      38.7       74.0        67.2
+         wavelet           76.8     48.4      46.5       66.9        65.5
+         highpass          75.8     34.5      70.5       64.1        61.0
+         bandpass          74.8     41.3      72.3       67.6        60.4
+         detrend           80.4     35.4      62.3       67.0        66.3
+         baseline          81.0     39.0      69.0       68.5        64.8
+         hampel            80.1     36.1      48.4       80.6        60.7
+         interpolate       80.2     35.7      53.1       69.3        67.5
+         dsp_chain         72.6     37.5      70.1       72.8        61.0
+         kalman_bias       70.5     32.7      60.6       66.5        60.5
+         kalman_cv         78.6     46.1      53.3       67.0        55.9
+         kalman_gap        75.3     47.2      42.8       73.3        67.5
+         kalman_rts        79.9     36.0      50.8       74.7        64.3
+cnn_lstm none              78.6     38.6      55.0       66.4        61.7
+         butterworth       75.9     44.1      52.3       65.3        58.1
+         kalman_fixed      80.4     37.5      46.9       67.2        58.8
+         kalman_adaptive   75.7     45.7      42.5       71.6        63.6
+         wavelet           78.6     45.2      48.7       66.3        61.0
+         highpass          74.9     35.2      70.5       61.8        55.7
+         bandpass          73.0     38.8      70.6       59.8        55.1
+         detrend           79.4     36.0      65.4       65.6        63.2
+         baseline          75.2     38.2      63.3       64.8        57.0
+         hampel            79.7     35.1      51.1       79.7        57.4
+         interpolate       77.9     36.0      52.6       65.3        62.5
+         dsp_chain         75.5     37.7      73.0       75.3        61.1
+         kalman_bias       68.5     30.3      60.3       64.0        51.8
+         kalman_cv         77.7     46.0      53.5       68.2        56.2
+         kalman_gap        75.3     39.9      41.5       71.0        60.4
+         kalman_rts        79.8     35.7      53.7       71.9        62.9
+
+significant paired changes (95% bootstrap CI excludes 0): 266 of 585; helps=85 hurts=181
+after Benjamini-Hochberg (FDR 5%): 234 significant; helps=72 hurts=162

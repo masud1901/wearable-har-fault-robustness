@@ -1,0 +1,12 @@
+date: 2026-11-27 20:14:31
+python: 3.13.16
+platform: Linux-6.18.55+-x86_64-with-glibc2.39
+torch: 2.11.0+cu130
+cuda: True
+gpu: Tesla T4
+numpy: 2.1.3
+scipy: 1.16.3
+sklearn: 1.6.1
+pandas: 2.3.3
+pywt: 1.8.0
+git commit: e090241d19089f4e5d5244d16fcbd1bb5ac3f78d

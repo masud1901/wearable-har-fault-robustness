@@ -1,0 +1,11 @@
+,awgn,drift,dropout,spikes
+"V1 signal, fixed",8.2,-0.9,1.3,4.3
+"V1 signal, adaptive",7.0,2.6,1.1,5.8
+"V2 pre-pool plug-in, fixed",0.1,-0.0,-0.1,0.1
+"V2 pre-pool plug-in, adaptive",0.2,-0.0,-0.1,0.4
+"V2 pre-pool trained, fixed",-2.7,1.5,-1.8,-1.2
+"V2 pre-pool trained, adaptive",-3.3,0.7,-0.1,-2.2
+"V3 post-pool plug-in, fixed",0.0,8.3,1.7,-0.2
+"V3 post-pool plug-in, adaptive",0.1,9.1,0.8,0.7
+"V3 post-pool trained, fixed",-5.3,5.0,2.5,-2.0
+"V3 post-pool trained, adaptive",-3.9,5.6,2.6,-1.3

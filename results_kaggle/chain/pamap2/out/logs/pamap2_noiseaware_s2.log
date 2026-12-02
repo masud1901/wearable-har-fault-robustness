@@ -1,0 +1,39 @@
+
+$ /usr/bin/python3 -m experiments.run_noiseaware --out-dir /kaggle/working/out/pamap2 --seeds 2
+      aug v0 cnn             epoch  1/15 loss=1.0489 val_acc=0.8232 best=0.8232
+      aug v0 cnn             epoch  5/15 loss=0.2220 val_acc=0.8711 best=0.8963
+      aug v0 cnn             epoch 10/15 loss=0.1826 val_acc=0.8512 best=0.9031
+      aug v0 cnn             epoch 15/15 loss=0.1713 val_acc=0.8756 best=0.9031
+  [seed 2] aug v0 val=0.9031 (10s)
+      aug v1 signal          epoch  1/15 loss=0.9764 val_acc=0.8123 best=0.8123
+      aug v1 signal          epoch  5/15 loss=0.2249 val_acc=0.8605 best=0.8605
+      aug v1 signal          epoch 10/15 loss=0.1848 val_acc=0.8547 best=0.8605
+      aug v1 signal          epoch 15/15 loss=0.1636 val_acc=0.8645 best=0.8645
+  [seed 2] aug v1 signal-level kalman_adaptive val=0.8645 (34s)
+      aug pre/fixed          epoch  1/15 loss=0.9791 val_acc=0.8088 best=0.8088 q=0.310 alpha=1.000
+      aug pre/fixed          epoch  5/15 loss=0.2239 val_acc=0.8575 best=0.8701 q=0.331 alpha=1.000
+      aug pre/fixed          epoch 10/15 loss=0.1853 val_acc=0.8436 best=0.8807 q=0.349 alpha=1.000
+      aug pre/fixed          epoch 15/15 loss=0.1654 val_acc=0.8479 best=0.8807 q=0.371 alpha=1.000
+  [seed 2] aug pre/fixed val=0.8807 (54s)
+      aug pre/adaptive       epoch  1/15 loss=0.9773 val_acc=0.8105 best=0.8105 q=0.308 alpha=0.974
+      aug pre/adaptive       epoch  5/15 loss=0.2216 val_acc=0.8507 best=0.8691 q=0.345 alpha=0.876
+      aug pre/adaptive       epoch 10/15 loss=0.1852 val_acc=0.8436 best=0.8761 q=0.367 alpha=0.828
+      aug pre/adaptive       epoch 15/15 loss=0.1651 val_acc=0.8491 best=0.8761 q=0.388 alpha=0.789
+  [seed 2] aug pre/adaptive val=0.8761 (76s)
+      aug post/fixed         epoch  1/15 loss=1.8935 val_acc=0.5959 best=0.5959 q=0.299 alpha=1.000
+      aug post/fixed         epoch  5/15 loss=0.5264 val_acc=0.8554 best=0.8554 q=0.280 alpha=1.000
+      aug post/fixed         epoch 10/15 loss=0.3649 val_acc=0.8042 best=0.8840 q=0.253 alpha=1.000
+      aug post/fixed         epoch 15/15 loss=0.2460 val_acc=0.9072 best=0.9072 q=0.228 alpha=1.000
+  [seed 2] aug post/fixed val=0.9072 (90s)
+      aug post/adaptive      epoch  1/15 loss=1.8999 val_acc=0.5578 best=0.5578 q=0.300 alpha=1.000
+      aug post/adaptive      epoch  5/15 loss=0.5613 val_acc=0.8365 best=0.8365 q=0.292 alpha=1.029
+      aug post/adaptive      epoch 10/15 loss=0.3725 val_acc=0.8083 best=0.8696 q=0.278 alpha=1.091
+      aug post/adaptive      epoch 15/15 loss=0.2560 val_acc=0.9115 best=0.9115 q=0.265 alpha=1.161
+  [seed 2] aug post/adaptive val=0.9115 (105s)
+    aug_v0_cnn                       clean=0.735 severe: awgn=0.587 drift=0.476 spikes=0.654 dropout=0.691
+    aug_v1_signal_kalman_adaptive    clean=0.673 severe: awgn=0.556 drift=0.392 spikes=0.638 dropout=0.624
+    aug_v2_pre_fixed_e2e             clean=0.650 severe: awgn=0.465 drift=0.391 spikes=0.546 dropout=0.619
+    aug_v2_pre_adaptive_e2e          clean=0.630 severe: awgn=0.436 drift=0.381 spikes=0.515 dropout=0.593
+    aug_v3_post_fixed_e2e            clean=0.634 severe: awgn=0.575 drift=0.456 spikes=0.618 dropout=0.597
+    aug_v3_post_adaptive_e2e         clean=0.646 severe: awgn=0.590 drift=0.473 spikes=0.618 dropout=0.596
+seed 2: wrote 234 rows

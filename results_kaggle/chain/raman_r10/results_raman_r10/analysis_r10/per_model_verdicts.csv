@@ -1,0 +1,15 @@
+model,counted,measure,R1,R2,R3,delta_none,delta_wobg,delta_full,delta_als,dusty_als_minus_wobg
+deepcnn,True,Delta,True,False,False,40.37,35.36,29.87,24.3,-1.93
+deepcnn,True,Delta_m,True,False,False,27.28,23.6,24.31,24.83,-1.93
+sanet,True,Delta,True,False,False,34.94,24.95,19.81,30.21,-0.26
+sanet,True,Delta_m,True,False,False,24.14,22.4,22.28,22.27,-0.26
+ramannet,True,Delta,False,False,False,40.46,23.58,20.75,28.38,-1.26
+ramannet,True,Delta_m,True,False,False,26.08,24.67,23.41,25.51,-1.26
+vit,True,Delta,True,False,False,33.23,26.83,35.22,35.21,1.47
+vit,True,Delta_m,True,False,False,25.34,22.43,22.23,22.28,1.47
+ramanformer,True,Delta,False,False,False,39.32,16.54,33.5,35.92,-7.35
+ramanformer,True,Delta_m,True,False,False,20.97,18.71,20.38,22.87,-7.35
+resnet,False,Delta,True,False,False,27.53,30.36,19.15,26.84,2.59
+resnet,False,Delta_m,True,False,False,21.56,20.35,22.49,18.58,2.59
+spec_cnn,False,Delta,True,False,False,25.64,31.68,24.9,29.08,-8.39
+spec_cnn,False,Delta_m,True,False,False,27.45,27.68,24.54,27.08,-8.39

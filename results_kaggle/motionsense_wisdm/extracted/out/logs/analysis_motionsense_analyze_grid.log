@@ -1,0 +1,21 @@
+
+$ /usr/bin/python3 -m analysis.analyze_grid --results-dir /kaggle/working/out/motionsense
+loaded seeds=[np.int64(0), np.int64(1), np.int64(2)] rows=4680
+col                       clean  awgn_L3  drift_L3  spikes_L3  dropout_L3
+rf       none              96.6     26.5      20.4       69.7        87.2
+         butterworth       96.7     32.2      20.8       73.4        86.9
+         kalman_fixed      96.7     29.5      20.5       71.5        86.9
+         kalman_adaptive   96.8     39.5      19.9       91.5        87.7
+         wavelet           96.9     32.4      20.6       70.4        86.4
+cnn      none              87.8     28.8      28.4       61.2        84.1
+         butterworth       88.5     54.4      33.9       74.2        86.3
+         kalman_fixed      88.8     43.4      31.5       71.0        85.3
+         kalman_adaptive   91.4     68.9      31.2       90.6        87.8
+         wavelet           88.8     54.4      29.6       66.2        85.5
+cnn_lstm none              88.2     27.7      27.2       51.1        82.6
+         butterworth       88.4     32.4      25.5       52.3        82.2
+         kalman_fixed      89.0     33.1      29.8       55.8        83.4
+         kalman_adaptive   91.3     55.4      26.7       90.3        83.8
+         wavelet           90.0     44.5      31.0       54.1        81.7
+
+significant paired changes (95% bootstrap CI excludes 0): 84 of 156; helps=81 hurts=3

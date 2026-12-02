@@ -1,0 +1,9 @@
+
+$ /usr/bin/python3 scripts/download_data.py --dest /kaggle/working/data --datasets wisdm
+wisdm: already present
+
+$ /usr/bin/python3 scripts/download_data.py --dest /kaggle/working/data --datasets uci_har
+uci_har: already present
+
+$ /usr/bin/python3 scripts/download_data.py --dest /kaggle/working/data --datasets motionsense
+motionsense: already present

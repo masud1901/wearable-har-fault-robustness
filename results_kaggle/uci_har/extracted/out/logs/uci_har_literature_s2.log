@@ -1,0 +1,15 @@
+
+$ /usr/bin/python3 -m experiments.run_literature --out-dir /kaggle/working/out/uci_har --seeds 2 --skip-svm
+  [seed 2] rf pooled=0.9352 subject-avg=0.9317
+  [seed 2] cnn: step 1/2 find the best epoch count on the validation split
+      lit s2 cnn                     epoch  5/15 val_acc=0.9300 best=0.9300@5
+      lit s2 cnn                     epoch 10/15 val_acc=0.9122 best=0.9368@6
+      lit s2 cnn                     epoch 15/15 val_acc=0.9077 best=0.9368@6
+  [seed 2] cnn: step 2/2 refit on all 21 training subjects
+  [seed 2] cnn epochs=10 pooled=0.9481 subject-avg=0.9440
+  [seed 2] cnn_lstm: step 1/2 find the best epoch count on the validation split
+      lit s2 cnn_lstm                epoch  5/15 val_acc=0.9268 best=0.9268@5
+      lit s2 cnn_lstm                epoch 10/15 val_acc=0.9104 best=0.9286@9
+      lit s2 cnn_lstm                epoch 15/15 val_acc=0.8977 best=0.9418@13
+  [seed 2] cnn_lstm: step 2/2 refit on all 21 training subjects
+  [seed 2] cnn_lstm epochs=13 pooled=0.9284 subject-avg=0.9217

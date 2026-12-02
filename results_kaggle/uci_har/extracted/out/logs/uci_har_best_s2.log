@@ -1,0 +1,123 @@
+
+$ /usr/bin/python3 -m experiments.run_best --out-dir /kaggle/working/out/uci_har --seeds 2
+      best cnn/clean         epoch  1/15 loss=0.6533 val_acc=0.9059 best=0.9059
+      best cnn/clean         epoch  5/15 loss=0.1104 val_acc=0.9268 best=0.9332
+      best cnn/clean         epoch 10/15 loss=0.0923 val_acc=0.9259 best=0.9459
+      best cnn/clean         epoch 15/15 loss=0.0839 val_acc=0.9145 best=0.9459
+    cnn|clean|none                     val=0.9059 test clean=0.9342
+    cnn|clean|ema                      val=0.9079 test clean=0.9359
+    cnn|clean|ma                       val=0.8909 test clean=0.9162
+    cnn|clean|hmm                      val=0.9043 test clean=0.9369
+    cnn|clean|kalman_logit             val=0.9081 test clean=0.9342
+      best cnn/clean         epoch  1/15 loss=0.5720 val_acc=0.8790 best=0.8790
+      best cnn/clean         epoch  5/15 loss=0.1129 val_acc=0.9050 best=0.9291
+      best cnn/clean         epoch 10/15 loss=0.0958 val_acc=0.8909 best=0.9291
+      best cnn/clean         epoch 15/15 loss=0.0802 val_acc=0.9109 best=0.9291
+    cnn|clean|sigkf                    val=0.9156 test clean=0.9196
+      best cnn/clean         epoch  1/15 loss=1.2692 val_acc=0.3956 best=0.3956 q=0.301 alpha=0.998
+      best cnn/clean         epoch  5/15 loss=0.1992 val_acc=0.8918 best=0.8918 q=0.312 alpha=0.965
+      best cnn/clean         epoch 10/15 loss=0.1472 val_acc=0.9086 best=0.9086 q=0.329 alpha=0.918
+      best cnn/clean         epoch 15/15 loss=0.1301 val_acc=0.9131 best=0.9131 q=0.347 alpha=0.875
+    cnn|clean|kf_post                  val=0.8968 test clean=0.9209
+  [seed 2] cnn/clean done (28s elapsed)
+      best cnn/aug           epoch  1/15 loss=0.6595 val_acc=0.8759 best=0.8759
+      best cnn/aug           epoch  5/15 loss=0.1418 val_acc=0.9154 best=0.9206
+      best cnn/aug           epoch 10/15 loss=0.1304 val_acc=0.9018 best=0.9206
+      best cnn/aug           epoch 15/15 loss=0.1308 val_acc=0.9061 best=0.9363
+    cnn|aug|none                       val=0.9363 test clean=0.9152
+    cnn|aug|ema                        val=0.9386 test clean=0.9165
+    cnn|aug|ma                         val=0.9222 test clean=0.9009
+    cnn|aug|hmm                        val=0.9400 test clean=0.9226
+    cnn|aug|kalman_logit               val=0.9386 test clean=0.9162
+      best cnn/aug           epoch  1/15 loss=0.6325 val_acc=0.8834 best=0.8834
+      best cnn/aug           epoch  5/15 loss=0.1418 val_acc=0.9211 best=0.9211
+      best cnn/aug           epoch 10/15 loss=0.1284 val_acc=0.8947 best=0.9432
+      best cnn/aug           epoch 15/15 loss=0.1327 val_acc=0.9138 best=0.9432
+    cnn|aug|sigkf                      val=0.9432 test clean=0.9291
+      best cnn/aug           epoch  1/15 loss=1.3740 val_acc=0.3956 best=0.3956 q=0.301 alpha=0.998
+      best cnn/aug           epoch  5/15 loss=0.2852 val_acc=0.8845 best=0.8845 q=0.310 alpha=0.971
+      best cnn/aug           epoch 10/15 loss=0.1816 val_acc=0.8772 best=0.9006 q=0.324 alpha=0.934
+      best cnn/aug           epoch 15/15 loss=0.1608 val_acc=0.8981 best=0.9036 q=0.338 alpha=0.903
+    cnn|aug|kf_post                    val=0.9036 test clean=0.9209
+  [seed 2] cnn/aug done (60s elapsed)
+      best cnn_lstm/clean    epoch  1/15 loss=1.0047 val_acc=0.8463 best=0.8463
+      best cnn_lstm/clean    epoch  5/15 loss=0.1345 val_acc=0.9327 best=0.9327
+      best cnn_lstm/clean    epoch 10/15 loss=0.1168 val_acc=0.9127 best=0.9363
+      best cnn_lstm/clean    epoch 15/15 loss=0.1239 val_acc=0.9209 best=0.9363
+    cnn_lstm|clean|none                val=0.8731 test clean=0.9077
+    cnn_lstm|clean|ema                 val=0.8788 test clean=0.9101
+    cnn_lstm|clean|ma                  val=0.8618 test clean=0.8972
+    cnn_lstm|clean|hmm                 val=0.8840 test clean=0.9206
+    cnn_lstm|clean|kalman_logit        val=0.8797 test clean=0.9091
+      best cnn_lstm/clean    epoch  1/15 loss=0.9813 val_acc=0.8722 best=0.8722
+      best cnn_lstm/clean    epoch  5/15 loss=0.1397 val_acc=0.9177 best=0.9482
+      best cnn_lstm/clean    epoch 10/15 loss=0.1335 val_acc=0.8968 best=0.9482
+      best cnn_lstm/clean    epoch 15/15 loss=0.1138 val_acc=0.9513 best=0.9513
+    cnn_lstm|clean|sigkf               val=0.9325 test clean=0.9158
+      best cnn_lstm/clean    epoch  1/15 loss=1.6257 val_acc=0.1942 best=0.1942 q=0.301 alpha=0.997
+      best cnn_lstm/clean    epoch  5/15 loss=0.5172 val_acc=0.8527 best=0.8527 q=0.310 alpha=0.970
+      best cnn_lstm/clean    epoch 10/15 loss=0.2465 val_acc=0.9313 best=0.9313 q=0.328 alpha=0.926
+      best cnn_lstm/clean    epoch 15/15 loss=0.1716 val_acc=0.9309 best=0.9354 q=0.346 alpha=0.884
+    cnn_lstm|clean|kf_post             val=0.8847 test clean=0.9070
+  [seed 2] cnn_lstm/clean done (84s elapsed)
+      best cnn_lstm/aug      epoch  1/15 loss=1.0731 val_acc=0.8697 best=0.8697
+      best cnn_lstm/aug      epoch  5/15 loss=0.1927 val_acc=0.9029 best=0.9118
+      best cnn_lstm/aug      epoch 10/15 loss=0.1606 val_acc=0.8981 best=0.9118
+      best cnn_lstm/aug      epoch 15/15 loss=0.1495 val_acc=0.9143 best=0.9297
+    cnn_lstm|aug|none                  val=0.9297 test clean=0.9070
+    cnn_lstm|aug|ema                   val=0.9304 test clean=0.9077
+    cnn_lstm|aug|ma                    val=0.9156 test clean=0.8904
+    cnn_lstm|aug|hmm                   val=0.9309 test clean=0.9182
+    cnn_lstm|aug|kalman_logit          val=0.9309 test clean=0.9091
+      best cnn_lstm/aug      epoch  1/15 loss=1.0546 val_acc=0.7210 best=0.7210
+      best cnn_lstm/aug      epoch  5/15 loss=0.1768 val_acc=0.9186 best=0.9186
+      best cnn_lstm/aug      epoch 10/15 loss=0.1539 val_acc=0.8879 best=0.9186
+      best cnn_lstm/aug      epoch 15/15 loss=0.1520 val_acc=0.8997 best=0.9291
+    cnn_lstm|aug|sigkf                 val=0.9291 test clean=0.9209
+      best cnn_lstm/aug      epoch  1/15 loss=1.6665 val_acc=0.3879 best=0.3879 q=0.300 alpha=0.999
+      best cnn_lstm/aug      epoch  5/15 loss=0.6665 val_acc=0.8172 best=0.8172 q=0.305 alpha=0.988
+      best cnn_lstm/aug      epoch 10/15 loss=0.3473 val_acc=0.8865 best=0.8865 q=0.315 alpha=0.967
+      best cnn_lstm/aug      epoch 15/15 loss=0.1988 val_acc=0.9100 best=0.9238 q=0.327 alpha=0.947
+    cnn_lstm|aug|kf_post               val=0.9238 test clean=0.9091
+  [seed 2] cnn_lstm/aug done (112s elapsed)
+      best transformer/clean epoch  1/15 loss=0.6251 val_acc=0.8918 best=0.8918
+      best transformer/clean epoch  5/15 loss=0.1207 val_acc=0.9104 best=0.9163
+      best transformer/clean epoch 10/15 loss=0.1110 val_acc=0.9109 best=0.9195
+      best transformer/clean epoch 15/15 loss=0.1097 val_acc=0.8927 best=0.9495
+    transformer|clean|none             val=0.9054 test clean=0.9158
+    transformer|clean|ema              val=0.9068 test clean=0.9226
+    transformer|clean|ma               val=0.8934 test clean=0.9101
+    transformer|clean|hmm              val=0.9241 test clean=0.9399
+    transformer|clean|kalman_logit     val=0.9065 test clean=0.9206
+      best transformer/clean epoch  1/15 loss=0.6254 val_acc=0.8581 best=0.8581
+      best transformer/clean epoch  5/15 loss=0.1248 val_acc=0.9263 best=0.9263
+      best transformer/clean epoch 10/15 loss=0.1087 val_acc=0.9186 best=0.9263
+      best transformer/clean epoch 15/15 loss=0.0875 val_acc=0.9382 best=0.9477
+    transformer|clean|sigkf            val=0.9081 test clean=0.9121
+      best transformer/clean epoch  1/15 loss=1.4011 val_acc=0.2005 best=0.2005 q=0.300 alpha=1.001
+      best transformer/clean epoch  5/15 loss=0.2332 val_acc=0.9131 best=0.9131 q=0.309 alpha=0.976
+      best transformer/clean epoch 10/15 loss=0.1348 val_acc=0.9150 best=0.9150 q=0.327 alpha=0.925
+      best transformer/clean epoch 15/15 loss=0.1265 val_acc=0.9000 best=0.9345 q=0.338 alpha=0.897
+    transformer|clean|kf_post          val=0.8965 test clean=0.9094
+  [seed 2] transformer/clean done (137s elapsed)
+      best transformer/aug   epoch  1/15 loss=0.7218 val_acc=0.8938 best=0.8938
+      best transformer/aug   epoch  5/15 loss=0.1573 val_acc=0.9195 best=0.9213
+      best transformer/aug   epoch 10/15 loss=0.1348 val_acc=0.9118 best=0.9320
+      best transformer/aug   epoch 15/15 loss=0.1445 val_acc=0.9088 best=0.9372
+    transformer|aug|none               val=0.9372 test clean=0.9026
+    transformer|aug|ema                val=0.9391 test clean=0.9030
+    transformer|aug|ma                 val=0.9236 test clean=0.8907
+    transformer|aug|hmm                val=0.9416 test clean=0.9162
+    transformer|aug|kalman_logit       val=0.9372 test clean=0.9023
+      best transformer/aug   epoch  1/15 loss=0.6667 val_acc=0.8656 best=0.8656
+      best transformer/aug   epoch  5/15 loss=0.1538 val_acc=0.9384 best=0.9384
+      best transformer/aug   epoch 10/15 loss=0.1340 val_acc=0.9150 best=0.9447
+      best transformer/aug   epoch 15/15 loss=0.1571 val_acc=0.9191 best=0.9479
+    transformer|aug|sigkf              val=0.9479 test clean=0.9141
+      best transformer/aug   epoch  1/15 loss=1.5145 val_acc=0.2469 best=0.2469 q=0.299 alpha=1.002
+      best transformer/aug   epoch  5/15 loss=0.3643 val_acc=0.8795 best=0.8795 q=0.306 alpha=0.982
+      best transformer/aug   epoch 10/15 loss=0.1907 val_acc=0.9150 best=0.9150 q=0.321 alpha=0.943
+      best transformer/aug   epoch 15/15 loss=0.1505 val_acc=0.9181 best=0.9241 q=0.329 alpha=0.925
+    transformer|aug|kf_post            val=0.9241 test clean=0.8999
+  [seed 2] transformer/aug done (169s elapsed)
+seed 2: wrote 4914 rows

@@ -1,0 +1,116 @@
+{
+  "best": {
+    "butterworth": {
+      "cutoff": 6.4
+    },
+    "kalman_fixed": {
+      "q": 0.5,
+      "r": 0.5
+    },
+    "kalman_adaptive": {
+      "q": 0.5,
+      "alpha": 1.0
+    },
+    "wavelet": {
+      "level": 1,
+      "thr_scale": 1.0
+    },
+    "kalman_rts": {
+      "q": 2.0,
+      "alpha": 1.0
+    }
+  },
+  "trials": [
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 0.2,
+        "alpha": 0.25
+      },
+      "val_clean": 0.8675090252707581,
+      "val_mixed_corrupt": 0.7090252707581227,
+      "score": 0.7882671480144404
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 0.2,
+        "alpha": 0.5
+      },
+      "val_clean": 0.8684115523465704,
+      "val_mixed_corrupt": 0.7577617328519856,
+      "score": 0.813086642599278
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 0.2,
+        "alpha": 1.0
+      },
+      "val_clean": 0.8700361010830325,
+      "val_mixed_corrupt": 0.6929602888086642,
+      "score": 0.7814981949458484
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 0.5,
+        "alpha": 0.25
+      },
+      "val_clean": 0.9102888086642599,
+      "val_mixed_corrupt": 0.7754512635379062,
+      "score": 0.842870036101083
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 0.5,
+        "alpha": 0.5
+      },
+      "val_clean": 0.890072202166065,
+      "val_mixed_corrupt": 0.7929602888086643,
+      "score": 0.8415162454873646
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 0.5,
+        "alpha": 1.0
+      },
+      "val_clean": 0.8790613718411552,
+      "val_mixed_corrupt": 0.7629963898916967,
+      "score": 0.8210288808664259
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 2.0,
+        "alpha": 0.25
+      },
+      "val_clean": 0.9135379061371841,
+      "val_mixed_corrupt": 0.7536101083032491,
+      "score": 0.8335740072202167
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 2.0,
+        "alpha": 0.5
+      },
+      "val_clean": 0.9045126353790613,
+      "val_mixed_corrupt": 0.7792418772563177,
+      "score": 0.8418772563176895
+    },
+    {
+      "prep": "kalman_rts",
+      "params": {
+        "q": 2.0,
+        "alpha": 1.0
+      },
+      "val_clean": 0.8924187725631769,
+      "val_mixed_corrupt": 0.814259927797834,
+      "score": 0.8533393501805054
+    }
+  ],
+  "seeded_from": "/kaggle/working/repo/configs/tuned/wisdm.json"
+}

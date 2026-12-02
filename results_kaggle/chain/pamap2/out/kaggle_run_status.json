@@ -1,0 +1,25 @@
+{
+  "start": "2026-11-27 19:38:53",
+  "datasets": [
+    "pamap2"
+  ],
+  "budget_min": 480.0,
+  "data_dir": "/kaggle/working/data",
+  "out_dir": "/kaggle/working/out",
+  "zip": "/kaggle/working/results_bundle.zip",
+  "download_failed": [],
+  "processes": [
+    {
+      "datasets": [
+        "pamap2"
+      ],
+      "returncode": 0
+    }
+  ],
+  "parallel": false,
+  "bundle_returncode": 0,
+  "end": "2026-11-27 20:14:34",
+  "seconds": 2145.814481973648,
+  "zip_bytes": 1680227,
+  "zip_url": "https://tmpfiles.org/dl/wSAsve2gRfuc/results_bundle.zip"
+}

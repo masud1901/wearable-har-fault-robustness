@@ -1,0 +1,210 @@
+
+$ /usr/bin/python3 -m experiments.run_grid --out-dir /kaggle/working/out/pamap2 --seeds 0
+tuned params from: /kaggle/working/out/pamap2/tuned_params.json
+device=cuda params={'butterworth': {'cutoff': 3.0, 'order': 4}, 'kalman_fixed': {'q': 0.2, 'r': 2.0}, 'kalman_adaptive': {'q': 0.5, 'alpha': 1.0, 'gate': 4.0}, 'wavelet': {'wavelet': 'db4', 'level': 2, 'thr_scale': 1.0}, 'highpass': {'cutoff': 0.5, 'order': 2}, 'bandpass': {'low': 0.3, 'order': 2}, 'detrend': {'order': 1, 'keep_mean': True}, 'baseline': {'size': 65, 'keep_mean': True}, 'hampel': {'k': 2, 'n_sigmas': 3.0}, 'interpolate': {}, 'dsp_chain': {}, 'kalman_bias': {'q_d': 0.0001, 'rho': 0.95, 'alpha': 1.0, 'gate': 4.0, 'keep_mean': True}, 'kalman_cv': {'q': 0.1, 'alpha': 0.5, 'gate': 4.0}, 'kalman_gap': {'q': 2.0, 'alpha': 1.0, 'gate': 4.0}, 'kalman_rts': {'q': 2.0, 'alpha': 1.0, 'gate': 4.0}}
+[grid seed 0] 16 preprocessing x 3 models: train each model on P(clean train), test on P(corrupted test) for 13 conditions
+  [grid seed 0] preprocessing = none: preparing train/val/test sets ...
+  seed=0 prep=none             model=rf        clean subj-acc=0.9018
+      grid s0 none/cnn               epoch  5/15 val_acc=0.8170 best=0.8540@3
+      grid s0 none/cnn               epoch 10/15 val_acc=0.7823 best=0.8540@3
+      grid s0 none/cnn               epoch 15/15 val_acc=0.8009 best=0.8540@3
+  seed=0 prep=none             model=cnn       clean subj-acc=0.5871
+      grid s0 none/cnn_lstm          epoch  5/15 val_acc=0.6618 best=0.7534@3
+      grid s0 none/cnn_lstm          epoch 10/15 val_acc=0.7740 best=0.7778@9
+      grid s0 none/cnn_lstm          epoch 15/15 val_acc=0.8124 best=0.8124@15
+  seed=0 prep=none             model=cnn_lstm  clean subj-acc=0.5983
+[seed 0] prep=none done in 65s
+  [grid seed 0] preprocessing = butterworth: preparing train/val/test sets ...
+  seed=0 prep=butterworth      model=rf        clean subj-acc=0.8617
+      grid s0 butterworth/cnn        epoch  5/15 val_acc=0.8596 best=0.8596@5
+      grid s0 butterworth/cnn        epoch 10/15 val_acc=0.7627 best=0.8596@5
+      grid s0 butterworth/cnn        epoch 15/15 val_acc=0.8121 best=0.8596@5
+  seed=0 prep=butterworth      model=cnn       clean subj-acc=0.6065
+      grid s0 butterworth/cnn_lstm   epoch  5/15 val_acc=0.8003 best=0.8003@5
+      grid s0 butterworth/cnn_lstm   epoch 10/15 val_acc=0.7984 best=0.8229@8
+      grid s0 butterworth/cnn_lstm   epoch 15/15 val_acc=0.7426 best=0.8229@8
+  seed=0 prep=butterworth      model=cnn_lstm  clean subj-acc=0.6164
+[seed 0] prep=butterworth done in 70s
+  [grid seed 0] preprocessing = kalman_fixed: preparing train/val/test sets ...
+  seed=0 prep=kalman_fixed     model=rf        clean subj-acc=0.8811
+      grid s0 kalman_fixed/cnn       epoch  5/15 val_acc=0.8006 best=0.8349@3
+      grid s0 kalman_fixed/cnn       epoch 10/15 val_acc=0.7563 best=0.8349@3
+      grid s0 kalman_fixed/cnn       epoch 15/15 val_acc=0.8078 best=0.8349@3
+  seed=0 prep=kalman_fixed     model=cnn       clean subj-acc=0.5756
+      grid s0 kalman_fixed/cnn_lstm  epoch  5/15 val_acc=0.6723 best=0.7627@4
+      grid s0 kalman_fixed/cnn_lstm  epoch 10/15 val_acc=0.6787 best=0.7920@6
+      grid s0 kalman_fixed/cnn_lstm  epoch 15/15 val_acc=0.7297 best=0.7920@6
+  seed=0 prep=kalman_fixed     model=cnn_lstm  clean subj-acc=0.5895
+[seed 0] prep=kalman_fixed done in 66s
+  [grid seed 0] preprocessing = kalman_adaptive: preparing train/val/test sets ...
+  seed=0 prep=kalman_adaptive  model=rf        clean subj-acc=0.9032
+      grid s0 kalman_adaptive/cnn    epoch  5/15 val_acc=0.8006 best=0.8159@2
+      grid s0 kalman_adaptive/cnn    epoch 10/15 val_acc=0.7456 best=0.8159@2
+      grid s0 kalman_adaptive/cnn    epoch 15/15 val_acc=0.7925 best=0.8349@13
+  seed=0 prep=kalman_adaptive  model=cnn       clean subj-acc=0.6030
+      grid s0 kalman_adaptive/cnn_lstm epoch  5/15 val_acc=0.7324 best=0.7528@2
+      grid s0 kalman_adaptive/cnn_lstm epoch 10/15 val_acc=0.7729 best=0.7850@8
+      grid s0 kalman_adaptive/cnn_lstm epoch 15/15 val_acc=0.7211 best=0.7982@12
+  seed=0 prep=kalman_adaptive  model=cnn_lstm  clean subj-acc=0.6374
+[seed 0] prep=kalman_adaptive done in 76s
+  [grid seed 0] preprocessing = wavelet: preparing train/val/test sets ...
+  seed=0 prep=wavelet          model=rf        clean subj-acc=0.9030
+      grid s0 wavelet/cnn            epoch  5/15 val_acc=0.8312 best=0.8500@3
+      grid s0 wavelet/cnn            epoch 10/15 val_acc=0.7941 best=0.8500@3
+      grid s0 wavelet/cnn            epoch 15/15 val_acc=0.8183 best=0.8500@3
+  seed=0 prep=wavelet          model=cnn       clean subj-acc=0.6053
+      grid s0 wavelet/cnn_lstm       epoch  5/15 val_acc=0.7383 best=0.7684@3
+      grid s0 wavelet/cnn_lstm       epoch 10/15 val_acc=0.8154 best=0.8154@10
+      grid s0 wavelet/cnn_lstm       epoch 15/15 val_acc=0.8213 best=0.8213@15
+  seed=0 prep=wavelet          model=cnn_lstm  clean subj-acc=0.5894
+[seed 0] prep=wavelet done in 75s
+  [grid seed 0] preprocessing = highpass: preparing train/val/test sets ...
+  seed=0 prep=highpass         model=rf        clean subj-acc=0.8043
+      grid s0 highpass/cnn           epoch  5/15 val_acc=0.7228 best=0.7297@4
+      grid s0 highpass/cnn           epoch 10/15 val_acc=0.6994 best=0.7456@9
+      grid s0 highpass/cnn           epoch 15/15 val_acc=0.7249 best=0.7456@9
+  seed=0 prep=highpass         model=cnn       clean subj-acc=0.6381
+      grid s0 highpass/cnn_lstm      epoch  5/15 val_acc=0.5287 best=0.6396@4
+      grid s0 highpass/cnn_lstm      epoch 10/15 val_acc=0.6948 best=0.6948@10
+      grid s0 highpass/cnn_lstm      epoch 15/15 val_acc=0.6981 best=0.6981@15
+  seed=0 prep=highpass         model=cnn_lstm  clean subj-acc=0.6130
+[seed 0] prep=highpass done in 72s
+  [grid seed 0] preprocessing = bandpass: preparing train/val/test sets ...
+  seed=0 prep=bandpass         model=rf        clean subj-acc=0.7650
+      grid s0 bandpass/cnn           epoch  5/15 val_acc=0.6978 best=0.6978@5
+      grid s0 bandpass/cnn           epoch 10/15 val_acc=0.6691 best=0.7059@9
+      grid s0 bandpass/cnn           epoch 15/15 val_acc=0.6994 best=0.7166@13
+  seed=0 prep=bandpass         model=cnn       clean subj-acc=0.6709
+      grid s0 bandpass/cnn_lstm      epoch  5/15 val_acc=0.5872 best=0.5872@5
+      grid s0 bandpass/cnn_lstm      epoch 10/15 val_acc=0.5969 best=0.6184@9
+      grid s0 bandpass/cnn_lstm      epoch 15/15 val_acc=0.6420 best=0.6465@13
+  seed=0 prep=bandpass         model=cnn_lstm  clean subj-acc=0.5990
+[seed 0] prep=bandpass done in 77s
+  [grid seed 0] preprocessing = detrend: preparing train/val/test sets ...
+  seed=0 prep=detrend          model=rf        clean subj-acc=0.8925
+      grid s0 detrend/cnn            epoch  5/15 val_acc=0.8331 best=0.8331@5
+      grid s0 detrend/cnn            epoch 10/15 val_acc=0.7507 best=0.8331@5
+      grid s0 detrend/cnn            epoch 15/15 val_acc=0.7748 best=0.8331@5
+  seed=0 prep=detrend          model=cnn       clean subj-acc=0.6165
+      grid s0 detrend/cnn_lstm       epoch  5/15 val_acc=0.7461 best=0.7625@4
+      grid s0 detrend/cnn_lstm       epoch 10/15 val_acc=0.7359 best=0.7974@9
+      grid s0 detrend/cnn_lstm       epoch 15/15 val_acc=0.7856 best=0.8494@12
+  seed=0 prep=detrend          model=cnn_lstm  clean subj-acc=0.6022
+[seed 0] prep=detrend done in 72s
+  [grid seed 0] preprocessing = baseline: preparing train/val/test sets ...
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+  seed=0 prep=baseline         model=rf        clean subj-acc=0.8918
+      grid s0 baseline/cnn           epoch  5/15 val_acc=0.8264 best=0.8264@5
+      grid s0 baseline/cnn           epoch 10/15 val_acc=0.7383 best=0.8264@5
+      grid s0 baseline/cnn           epoch 15/15 val_acc=0.7356 best=0.8264@5
+  seed=0 prep=baseline         model=cnn       clean subj-acc=0.6332
+      grid s0 baseline/cnn_lstm      epoch  5/15 val_acc=0.7826 best=0.7826@5
+      grid s0 baseline/cnn_lstm      epoch 10/15 val_acc=0.7456 best=0.7826@5
+      grid s0 baseline/cnn_lstm      epoch 15/15 val_acc=0.7652 best=0.7826@5
+  seed=0 prep=baseline         model=cnn_lstm  clean subj-acc=0.5638
+[seed 0] prep=baseline done in 255s
+  [grid seed 0] preprocessing = hampel: preparing train/val/test sets ...
+  seed=0 prep=hampel           model=rf        clean subj-acc=0.9027
+      grid s0 hampel/cnn             epoch  5/15 val_acc=0.8137 best=0.8427@3
+      grid s0 hampel/cnn             epoch 10/15 val_acc=0.7501 best=0.8459@6
+      grid s0 hampel/cnn             epoch 15/15 val_acc=0.8076 best=0.8459@6
+  seed=0 prep=hampel           model=cnn       clean subj-acc=0.6327
+      grid s0 hampel/cnn_lstm        epoch  5/15 val_acc=0.7437 best=0.7477@4
+      grid s0 hampel/cnn_lstm        epoch 10/15 val_acc=0.8001 best=0.8017@9
+      grid s0 hampel/cnn_lstm        epoch 15/15 val_acc=0.7888 best=0.8419@14
+  seed=0 prep=hampel           model=cnn_lstm  clean subj-acc=0.6967
+[seed 0] prep=hampel done in 96s
+  [grid seed 0] preprocessing = interpolate: preparing train/val/test sets ...
+  seed=0 prep=interpolate      model=rf        clean subj-acc=0.9018
+      grid s0 interpolate/cnn        epoch  5/15 val_acc=0.8167 best=0.8510@3
+      grid s0 interpolate/cnn        epoch 10/15 val_acc=0.7834 best=0.8510@3
+      grid s0 interpolate/cnn        epoch 15/15 val_acc=0.8272 best=0.8510@3
+  seed=0 prep=interpolate      model=cnn       clean subj-acc=0.5857
+      grid s0 interpolate/cnn_lstm   epoch  5/15 val_acc=0.7330 best=0.7579@4
+      grid s0 interpolate/cnn_lstm   epoch 10/15 val_acc=0.7966 best=0.7979@9
+      grid s0 interpolate/cnn_lstm   epoch 15/15 val_acc=0.7802 best=0.7979@9
+  seed=0 prep=interpolate      model=cnn_lstm  clean subj-acc=0.6119
+[seed 0] prep=interpolate done in 76s
+  [grid seed 0] preprocessing = dsp_chain: preparing train/val/test sets ...
+  seed=0 prep=dsp_chain        model=rf        clean subj-acc=0.7694
+      grid s0 dsp_chain/cnn          epoch  5/15 val_acc=0.6801 best=0.6801@5
+      grid s0 dsp_chain/cnn          epoch 10/15 val_acc=0.6543 best=0.6991@8
+      grid s0 dsp_chain/cnn          epoch 15/15 val_acc=0.6731 best=0.7166@12
+  seed=0 prep=dsp_chain        model=cnn       clean subj-acc=0.6302
+      grid s0 dsp_chain/cnn_lstm     epoch  5/15 val_acc=0.5612 best=0.5660@4
+      grid s0 dsp_chain/cnn_lstm     epoch 10/15 val_acc=0.5985 best=0.6573@9
+      grid s0 dsp_chain/cnn_lstm     epoch 15/15 val_acc=0.6283 best=0.6573@9
+  seed=0 prep=dsp_chain        model=cnn_lstm  clean subj-acc=0.5716
+[seed 0] prep=dsp_chain done in 127s
+  [grid seed 0] preprocessing = kalman_bias: preparing train/val/test sets ...
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+/kaggle/working/repo/kalmanhar/features.py:26: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  skew(X, axis=1), kurtosis(X, axis=1)]
+  seed=0 prep=kalman_bias      model=rf        clean subj-acc=0.8939
+      grid s0 kalman_bias/cnn        epoch  5/15 val_acc=0.8033 best=0.8186@2
+      grid s0 kalman_bias/cnn        epoch 10/15 val_acc=0.7464 best=0.8186@2
+      grid s0 kalman_bias/cnn        epoch 15/15 val_acc=0.8014 best=0.8344@13
+  seed=0 prep=kalman_bias      model=cnn       clean subj-acc=0.5531
+      grid s0 kalman_bias/cnn_lstm   epoch  5/15 val_acc=0.7415 best=0.7831@3
+      grid s0 kalman_bias/cnn_lstm   epoch 10/15 val_acc=0.7670 best=0.8078@6
+      grid s0 kalman_bias/cnn_lstm   epoch 15/15 val_acc=0.8035 best=0.8119@12
+  seed=0 prep=kalman_bias      model=cnn_lstm  clean subj-acc=0.6125
+[seed 0] prep=kalman_bias done in 92s
+  [grid seed 0] preprocessing = kalman_cv: preparing train/val/test sets ...
+  seed=0 prep=kalman_cv        model=rf        clean subj-acc=0.8941
+      grid s0 kalman_cv/cnn          epoch  5/15 val_acc=0.8003 best=0.8003@5
+      grid s0 kalman_cv/cnn          epoch 10/15 val_acc=0.7703 best=0.8341@7
+      grid s0 kalman_cv/cnn          epoch 15/15 val_acc=0.8003 best=0.8398@13
+  seed=0 prep=kalman_cv        model=cnn       clean subj-acc=0.6457
+      grid s0 kalman_cv/cnn_lstm     epoch  5/15 val_acc=0.6739 best=0.6986@3
+      grid s0 kalman_cv/cnn_lstm     epoch 10/15 val_acc=0.7110 best=0.7630@9
+      grid s0 kalman_cv/cnn_lstm     epoch 15/15 val_acc=0.7295 best=0.7630@9
+  seed=0 prep=kalman_cv        model=cnn_lstm  clean subj-acc=0.6128
+[seed 0] prep=kalman_cv done in 92s
+  [grid seed 0] preprocessing = kalman_gap: preparing train/val/test sets ...
+  seed=0 prep=kalman_gap       model=rf        clean subj-acc=0.9066
+      grid s0 kalman_gap/cnn         epoch  5/15 val_acc=0.8092 best=0.8231@2
+      grid s0 kalman_gap/cnn         epoch 10/15 val_acc=0.7789 best=0.8231@2
+      grid s0 kalman_gap/cnn         epoch 15/15 val_acc=0.8129 best=0.8231@2
+  seed=0 prep=kalman_gap       model=cnn       clean subj-acc=0.6071
+      grid s0 kalman_gap/cnn_lstm    epoch  5/15 val_acc=0.7633 best=0.7633@5
+      grid s0 kalman_gap/cnn_lstm    epoch 10/15 val_acc=0.7869 best=0.7925@7
+      grid s0 kalman_gap/cnn_lstm    epoch 15/15 val_acc=0.8237 best=0.8237@15
+  seed=0 prep=kalman_gap       model=cnn_lstm  clean subj-acc=0.6193
+[seed 0] prep=kalman_gap done in 88s
+  [grid seed 0] preprocessing = kalman_rts: preparing train/val/test sets ...
+  seed=0 prep=kalman_rts       model=rf        clean subj-acc=0.9043
+      grid s0 kalman_rts/cnn         epoch  5/15 val_acc=0.8256 best=0.8256@5
+      grid s0 kalman_rts/cnn         epoch 10/15 val_acc=0.7544 best=0.8256@5
+      grid s0 kalman_rts/cnn         epoch 15/15 val_acc=0.7979 best=0.8336@13
+  seed=0 prep=kalman_rts       model=cnn       clean subj-acc=0.5692
+      grid s0 kalman_rts/cnn_lstm    epoch  5/15 val_acc=0.7552 best=0.7920@4
+      grid s0 kalman_rts/cnn_lstm    epoch 10/15 val_acc=0.8068 best=0.8156@9
+      grid s0 kalman_rts/cnn_lstm    epoch 15/15 val_acc=0.7848 best=0.8183@12
+  seed=0 prep=kalman_rts       model=cnn_lstm  clean subj-acc=0.6391
+[seed 0] prep=kalman_rts done in 83s
+seed 0: wrote 1872 subject rows

@@ -1,0 +1,6 @@
+prediction,verdict,detail
+H1,not supported,subject 108: mag_hand 36.4 vs none 38.5 (+10 needed)
+H2,supported,right-handed: mag_hand 74.7 vs none 69.6 (at most -3)
+H3,supported,subject 108: aug_flip 51.3 vs none 38.5 (+10 needed)
+H4,supported,subject 108: aug_rot 37.5 vs none 38.5 (below +5 predicted)
+H5,not supported,gap right - 108: mag_hand 38.3 vs none 31.1

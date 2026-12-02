@@ -1,0 +1,31 @@
+
+$ /usr/bin/python3 -m analysis.analyze_combo --results-dir /kaggle/working/out/motionsense
+seeds=[np.int64(0), np.int64(1), np.int64(2)]. Accuracy (%) on the held-out type (level 0 = clean, 3 = severe):
+held_out  level  clean  aug_without  aug_with  clean_rts  aug_without_rts  clean_base  aug_without_base  clean_both  aug_without_both
+    awgn      0   89.1         88.7      88.1       89.3             88.8        89.8              88.5        89.1              89.1
+    awgn      3   28.2         53.9      81.5       77.0             65.3        36.6              58.2        64.6              60.3
+   drift      0   89.1         90.6      88.1       89.3             90.8        89.8              90.2        89.1              91.0
+   drift      3   28.3         31.0      67.7       30.9             35.9        59.1              55.3        59.0              62.7
+  spikes      0   89.1         88.6      88.1       89.3             89.5        89.8              89.2        89.1              90.2
+  spikes      3   60.3         86.8      86.6       88.6             89.0        66.1              86.9        86.8              89.8
+ dropout      0   89.1         89.2      88.1       89.3             89.2        89.8              87.5        89.1              89.7
+ dropout      3   85.2         84.0      86.7       82.9             81.2        81.5              80.9        77.5              80.0
+
+Augmentation without h + front end, minus reference, on h at the severe level (last rows: clean-data cost; * = significant after BH-FDR)
+ref                                   aug_all           aug_without                 clean            clean_base         clean_both            clean_rts
+held_out          front                                                                                                                                
+awgn              base   -23.4 [-25.9,-21.0]*     +4.3 [+1.1,+7.5]*  +30.0 [+22.9,+36.9]*  +21.5 [+18.7,+24.5]*                NaN                  NaN
+                  both   -21.2 [-25.0,-16.9]*     +6.4 [+0.2,+12.4]  +32.2 [+27.4,+37.7]*                   NaN  -4.2 [-7.4,-1.2]*                  NaN
+                  rts    -16.2 [-22.3,-10.0]*   +11.4 [+3.1,+19.0]*  +37.1 [+30.8,+44.9]*                   NaN                NaN  -11.6 [-15.6,-7.6]*
+drift             base    -12.3 [-15.1,-9.9]*  +24.3 [+21.5,+27.2]*  +27.0 [+21.7,+32.5]*     -3.8 [-6.0,-1.7]*                NaN                  NaN
+                  both      -4.9 [-8.7,-1.6]*  +31.7 [+29.0,+34.8]*  +34.4 [+30.5,+38.4]*                   NaN  +3.8 [+2.2,+5.3]*                  NaN
+                  rts    -31.8 [-37.1,-26.7]*     +4.8 [+1.6,+7.8]*     +7.5 [+6.1,+9.0]*                   NaN                NaN    +5.0 [+4.0,+6.1]*
+dropout           base      -5.7 [-8.8,-2.9]*     -3.1 [-4.7,-1.5]*     -4.3 [-7.6,-1.4]*      -0.5 [-3.4,+2.0]                NaN                  NaN
+                  both     -6.7 [-10.0,-3.4]*     -4.0 [-7.2,-0.5]*     -5.2 [-8.7,-1.8]*                   NaN  +2.5 [+0.1,+5.0]*                  NaN
+                  rts       -5.5 [-8.5,-2.7]*      -2.8 [-5.8,+0.3]     -4.1 [-6.9,-1.4]*                   NaN                NaN    -1.7 [-3.1,-0.3]*
+none (clean data) base       +2.3 [-0.4,+5.4]                   NaN                   NaN                   NaN                NaN                  NaN
+                  both       +0.6 [-0.7,+2.1]                   NaN                   NaN                   NaN                NaN                  NaN
+                  rts        +2.2 [+0.0,+4.3]                   NaN                   NaN                   NaN                NaN                  NaN
+spikes            base       +0.3 [-1.4,+2.3]      +0.1 [-1.3,+1.3]  +26.6 [+23.7,+30.3]*  +20.8 [+18.3,+23.4]*                NaN                  NaN
+                  both       +3.2 [+0.0,+6.9]     +3.0 [+0.8,+5.7]*  +29.5 [+26.7,+34.2]*                   NaN  +3.0 [+1.5,+4.6]*                  NaN
+                  rts        +2.4 [+0.0,+5.1]     +2.2 [+0.4,+4.3]*  +28.7 [+25.4,+33.1]*                   NaN                NaN     +0.5 [-0.7,+1.9]

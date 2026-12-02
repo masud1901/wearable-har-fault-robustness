@@ -1,0 +1,64 @@
+
+$ /usr/bin/python3 -m experiments.tune_preprocess --out-dir /kaggle/working/out/pamap2
+      tune butterworth               epoch 10/10 val_acc=0.7568 best=0.8454@5
+butterworth      {'cutoff': 3.0} clean=0.8454 mixed=0.7697 score=0.8076 (12s)
+      tune butterworth               epoch 10/10 val_acc=0.8298 best=0.8355@3
+butterworth      {'cutoff': 5.0} clean=0.8355 mixed=0.7689 score=0.8022 (3s)
+      tune butterworth               epoch 10/10 val_acc=0.7633 best=0.8548@3
+butterworth      {'cutoff': 8.0} clean=0.8548 mixed=0.7778 score=0.8163 (3s)
+      tune butterworth               epoch 10/10 val_acc=0.7453 best=0.8357@3
+butterworth      {'cutoff': 12.0} clean=0.8357 mixed=0.7598 score=0.7978 (3s)
+      tune butterworth               epoch 10/10 val_acc=0.7848 best=0.8341@3
+butterworth      {'cutoff': 16.0} clean=0.8341 mixed=0.7598 score=0.7970 (3s)
+==> butterworth best: {'cutoff': 8.0} score=0.8163
+      tune kalman_fixed              epoch 10/10 val_acc=0.7665 best=0.8419@3
+kalman_fixed     {'q': 0.2, 'r': 0.1} clean=0.8419 mixed=0.7563 score=0.7991 (2s)
+      tune kalman_fixed              epoch 10/10 val_acc=0.7780 best=0.8328@3
+kalman_fixed     {'q': 0.2, 'r': 0.5} clean=0.8328 mixed=0.7662 score=0.7995 (2s)
+      tune kalman_fixed              epoch 10/10 val_acc=0.7654 best=0.8363@3
+kalman_fixed     {'q': 0.2, 'r': 2.0} clean=0.8363 mixed=0.7751 score=0.8057 (2s)
+      tune kalman_fixed              epoch 10/10 val_acc=0.7743 best=0.8400@3
+kalman_fixed     {'q': 0.5, 'r': 0.1} clean=0.8400 mixed=0.7429 score=0.7915 (2s)
+      tune kalman_fixed              epoch 10/10 val_acc=0.7837 best=0.8376@3
+kalman_fixed     {'q': 0.5, 'r': 0.5} clean=0.8376 mixed=0.7668 score=0.8022 (3s)
+      tune kalman_fixed              epoch 10/10 val_acc=0.7568 best=0.8261@3
+kalman_fixed     {'q': 0.5, 'r': 2.0} clean=0.8261 mixed=0.7646 score=0.7954 (2s)
+      tune kalman_fixed              epoch 10/10 val_acc=0.8025 best=0.8556@3
+kalman_fixed     {'q': 2.0, 'r': 0.1} clean=0.8556 mixed=0.7346 score=0.7951 (2s)
+      tune kalman_fixed              epoch 10/10 val_acc=0.7713 best=0.8331@3
+kalman_fixed     {'q': 2.0, 'r': 0.5} clean=0.8331 mixed=0.7440 score=0.7885 (2s)
+      tune kalman_fixed              epoch 10/10 val_acc=0.7821 best=0.8371@3
+kalman_fixed     {'q': 2.0, 'r': 2.0} clean=0.8371 mixed=0.7668 score=0.8019 (2s)
+==> kalman_fixed best: {'q': 0.2, 'r': 2.0} score=0.8057
+      tune kalman_adaptive           epoch 10/10 val_acc=0.7432 best=0.8309@5
+kalman_adaptive  {'q': 0.2, 'alpha': 0.25} clean=0.8309 mixed=0.7485 score=0.7897 (4s)
+      tune kalman_adaptive           epoch 10/10 val_acc=0.7775 best=0.7966@2
+kalman_adaptive  {'q': 0.2, 'alpha': 0.5} clean=0.7966 mixed=0.7582 score=0.7774 (4s)
+      tune kalman_adaptive           epoch 10/10 val_acc=0.7101 best=0.7944@2
+kalman_adaptive  {'q': 0.2, 'alpha': 1.0} clean=0.7944 mixed=0.7547 score=0.7746 (4s)
+      tune kalman_adaptive           epoch 10/10 val_acc=0.7332 best=0.7971@2
+kalman_adaptive  {'q': 0.5, 'alpha': 0.25} clean=0.7971 mixed=0.7512 score=0.7742 (4s)
+      tune kalman_adaptive           epoch 10/10 val_acc=0.7354 best=0.8127@8
+kalman_adaptive  {'q': 0.5, 'alpha': 0.5} clean=0.8127 mixed=0.7206 score=0.7666 (4s)
+      tune kalman_adaptive           epoch 10/10 val_acc=0.7550 best=0.8159@4
+kalman_adaptive  {'q': 0.5, 'alpha': 1.0} clean=0.8159 mixed=0.7743 score=0.7951 (4s)
+      tune kalman_adaptive           epoch 10/10 val_acc=0.7915 best=0.8180@2
+kalman_adaptive  {'q': 2.0, 'alpha': 0.25} clean=0.8180 mixed=0.7525 score=0.7853 (4s)
+      tune kalman_adaptive           epoch 10/10 val_acc=0.7850 best=0.8180@3
+kalman_adaptive  {'q': 2.0, 'alpha': 0.5} clean=0.8180 mixed=0.7297 score=0.7739 (4s)
+      tune kalman_adaptive           epoch 10/10 val_acc=0.7729 best=0.8234@2
+kalman_adaptive  {'q': 2.0, 'alpha': 1.0} clean=0.8234 mixed=0.7595 score=0.7915 (4s)
+==> kalman_adaptive best: {'q': 0.5, 'alpha': 1.0} score=0.7951
+      tune wavelet                   epoch 10/10 val_acc=0.7853 best=0.8355@5
+wavelet          {'level': 1, 'thr_scale': 0.5} clean=0.8355 mixed=0.7746 score=0.8050 (3s)
+      tune wavelet                   epoch 10/10 val_acc=0.7907 best=0.8315@5
+wavelet          {'level': 1, 'thr_scale': 1.0} clean=0.8315 mixed=0.7678 score=0.7997 (3s)
+      tune wavelet                   epoch 10/10 val_acc=0.7821 best=0.8315@5
+wavelet          {'level': 1, 'thr_scale': 1.5} clean=0.8315 mixed=0.7662 score=0.7988 (3s)
+      tune wavelet                   epoch 10/10 val_acc=0.7802 best=0.8486@3
+wavelet          {'level': 2, 'thr_scale': 0.5} clean=0.8486 mixed=0.7746 score=0.8116 (3s)
+      tune wavelet                   epoch 10/10 val_acc=0.7888 best=0.8513@3
+wavelet          {'level': 2, 'thr_scale': 1.0} clean=0.8513 mixed=0.7786 score=0.8149 (3s)
+      tune wavelet                   epoch 10/10 val_acc=0.7638 best=0.8317@2
+wavelet          {'level': 2, 'thr_scale': 1.5} clean=0.8317 mixed=0.7780 score=0.8049 (3s)
+==> wavelet best: {'level': 2, 'thr_scale': 1.0} score=0.8149

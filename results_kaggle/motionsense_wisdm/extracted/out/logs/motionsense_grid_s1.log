@@ -1,0 +1,61 @@
+
+$ /usr/bin/python3 -m experiments.run_grid --out-dir /kaggle/working/out/motionsense --seeds 1
+tuned params from: /kaggle/working/out/motionsense/tuned_params.json
+device=cpu params={'butterworth': {'cutoff': 16.0, 'order': 4}, 'kalman_fixed': {'q': 0.5, 'r': 0.1}, 'kalman_adaptive': {'q': 0.2, 'alpha': 1.0, 'gate': 4.0}, 'wavelet': {'wavelet': 'db4', 'level': 1, 'thr_scale': 1.0}}
+[grid seed 1] 5 preprocessing x 3 models: train each model on P(clean train), test on P(corrupted test) for 13 conditions
+  [grid seed 1] preprocessing = none: preparing train/val/test sets ...
+  seed=1 prep=none             model=rf        clean subj-acc=0.9600
+      grid s1 none/cnn               epoch  5/15 val_acc=0.9044 best=0.9326@1
+      grid s1 none/cnn               epoch 10/15 val_acc=0.8599 best=0.9326@1
+      grid s1 none/cnn               epoch 15/15 val_acc=0.8652 best=0.9326@1
+  seed=1 prep=none             model=cnn       clean subj-acc=0.8870
+      grid s1 none/cnn_lstm          epoch  5/15 val_acc=0.8635 best=0.8834@3
+      grid s1 none/cnn_lstm          epoch 10/15 val_acc=0.8784 best=0.9106@7
+      grid s1 none/cnn_lstm          epoch 15/15 val_acc=0.8993 best=0.9127@12
+  seed=1 prep=none             model=cnn_lstm  clean subj-acc=0.8591
+[seed 1] prep=none done in 259s
+  [grid seed 1] preprocessing = butterworth: preparing train/val/test sets ...
+  seed=1 prep=butterworth      model=rf        clean subj-acc=0.9581
+      grid s1 butterworth/cnn        epoch  5/15 val_acc=0.9127 best=0.9271@1
+      grid s1 butterworth/cnn        epoch 10/15 val_acc=0.8476 best=0.9271@1
+      grid s1 butterworth/cnn        epoch 15/15 val_acc=0.8762 best=0.9271@1
+  seed=1 prep=butterworth      model=cnn       clean subj-acc=0.8792
+      grid s1 butterworth/cnn_lstm   epoch  5/15 val_acc=0.9087 best=0.9087@5
+      grid s1 butterworth/cnn_lstm   epoch 10/15 val_acc=0.9059 best=0.9152@7
+      grid s1 butterworth/cnn_lstm   epoch 15/15 val_acc=0.9087 best=0.9152@7
+  seed=1 prep=butterworth      model=cnn_lstm  clean subj-acc=0.8741
+[seed 1] prep=butterworth done in 192s
+  [grid seed 1] preprocessing = kalman_fixed: preparing train/val/test sets ...
+  seed=1 prep=kalman_fixed     model=rf        clean subj-acc=0.9597
+      grid s1 kalman_fixed/cnn       epoch  5/15 val_acc=0.9072 best=0.9330@1
+      grid s1 kalman_fixed/cnn       epoch 10/15 val_acc=0.8525 best=0.9330@1
+      grid s1 kalman_fixed/cnn       epoch 15/15 val_acc=0.8122 best=0.9330@1
+  seed=1 prep=kalman_fixed     model=cnn       clean subj-acc=0.8859
+      grid s1 kalman_fixed/cnn_lstm  epoch  5/15 val_acc=0.8472 best=0.9002@4
+      grid s1 kalman_fixed/cnn_lstm  epoch 10/15 val_acc=0.9093 best=0.9108@6
+      grid s1 kalman_fixed/cnn_lstm  epoch 15/15 val_acc=0.8987 best=0.9114@12
+  seed=1 prep=kalman_fixed     model=cnn_lstm  clean subj-acc=0.8525
+[seed 1] prep=kalman_fixed done in 193s
+  [grid seed 1] preprocessing = kalman_adaptive: preparing train/val/test sets ...
+  seed=1 prep=kalman_adaptive  model=rf        clean subj-acc=0.9580
+      grid s1 kalman_adaptive/cnn    epoch  5/15 val_acc=0.8548 best=0.9394@1
+      grid s1 kalman_adaptive/cnn    epoch 10/15 val_acc=0.8877 best=0.9394@1
+      grid s1 kalman_adaptive/cnn    epoch 15/15 val_acc=0.8629 best=0.9394@1
+  seed=1 prep=kalman_adaptive  model=cnn       clean subj-acc=0.9063
+      grid s1 kalman_adaptive/cnn_lstm epoch  5/15 val_acc=0.8989 best=0.9121@3
+      grid s1 kalman_adaptive/cnn_lstm epoch 10/15 val_acc=0.8934 best=0.9121@3
+      grid s1 kalman_adaptive/cnn_lstm epoch 15/15 val_acc=0.8966 best=0.9121@3
+  seed=1 prep=kalman_adaptive  model=cnn_lstm  clean subj-acc=0.9104
+[seed 1] prep=kalman_adaptive done in 194s
+  [grid seed 1] preprocessing = wavelet: preparing train/val/test sets ...
+  seed=1 prep=wavelet          model=rf        clean subj-acc=0.9615
+      grid s1 wavelet/cnn            epoch  5/15 val_acc=0.9044 best=0.9419@1
+      grid s1 wavelet/cnn            epoch 10/15 val_acc=0.8858 best=0.9419@1
+      grid s1 wavelet/cnn            epoch 15/15 val_acc=0.9129 best=0.9419@1
+  seed=1 prep=wavelet          model=cnn       clean subj-acc=0.8961
+      grid s1 wavelet/cnn_lstm       epoch  5/15 val_acc=0.8470 best=0.9140@2
+      grid s1 wavelet/cnn_lstm       epoch 10/15 val_acc=0.8951 best=0.9140@2
+      grid s1 wavelet/cnn_lstm       epoch 15/15 val_acc=0.8934 best=0.9140@2
+  seed=1 prep=wavelet          model=cnn_lstm  clean subj-acc=0.8971
+[seed 1] prep=wavelet done in 194s
+seed 1: wrote 1560 subject rows

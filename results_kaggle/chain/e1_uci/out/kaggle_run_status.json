@@ -1,0 +1,25 @@
+{
+  "start": "2026-11-27 06:59:25",
+  "datasets": [
+    "uci_har"
+  ],
+  "budget_min": 600.0,
+  "data_dir": "/kaggle/working/data",
+  "out_dir": "/kaggle/working/out",
+  "zip": "/kaggle/working/results_bundle.zip",
+  "download_failed": [],
+  "processes": [
+    {
+      "datasets": [
+        "uci_har"
+      ],
+      "returncode": 0
+    }
+  ],
+  "parallel": false,
+  "bundle_returncode": 0,
+  "end": "2026-11-27 07:35:35",
+  "seconds": 2172.0660548210144,
+  "zip_bytes": 2417296,
+  "zip_url": "https://tmpfiles.org/dl/w6Amvubzu4NU/results_bundle.zip"
+}

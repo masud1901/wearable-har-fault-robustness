@@ -1,0 +1,47 @@
+
+$ /usr/bin/python3 -m analysis.analyze_feature_kalman --results-dir /kaggle/working/out/pamap2
+seeds=[np.int64(0), np.int64(1), np.int64(2)]  V0 baseline severe acc (%):
+corruption  level
+awgn        3        49.2
+clean       0        62.5
+drift       3        32.8
+dropout     3        56.3
+spikes      3        56.0
+
+Paired delta vs V0 at severe level (accuracy points; clean column = clean data):
+corruption                      clean  awgn  drift  dropout  spikes
+V1 signal, fixed                 -4.4   3.9   -5.3     -3.0    -0.1
+V1 signal, adaptive              -2.3   4.7    0.3     -1.2     3.6
+V2 pre-pool plug-in, fixed       -0.0   0.0   -0.0     -0.1     0.1
+V2 pre-pool plug-in, adaptive    -0.3  -0.1   -0.3     -0.4     0.1
+V2 pre-pool trained, fixed       -0.4  -3.2    1.0     -2.3    -1.7
+V2 pre-pool trained, adaptive    -2.6  -5.9   -2.0     -2.8    -4.8
+V3 post-pool plug-in, fixed       3.2   3.3   11.5      5.0     3.0
+V3 post-pool plug-in, adaptive    1.9   2.0   11.0      2.7     2.6
+V3 post-pool trained, fixed       0.0  -5.3    5.1      2.5    -2.0
+V3 post-pool trained, adaptive    4.1   0.2    9.7      6.7     2.8
+
+Same, minus the variant's own clean-data delta (context control):
+corruption                      awgn  drift  dropout  spikes
+V1 signal, fixed                 8.2   -0.9      1.3     4.3
+V1 signal, adaptive              7.0    2.6      1.1     5.8
+V2 pre-pool plug-in, fixed       0.1   -0.0     -0.1     0.1
+V2 pre-pool plug-in, adaptive    0.2   -0.0     -0.1     0.4
+V2 pre-pool trained, fixed      -2.7    1.5     -1.8    -1.2
+V2 pre-pool trained, adaptive   -3.3    0.7     -0.1    -2.2
+V3 post-pool plug-in, fixed      0.0    8.3      1.7    -0.2
+V3 post-pool plug-in, adaptive   0.1    9.1      0.8     0.7
+V3 post-pool trained, fixed     -5.3    5.0      2.5    -2.0
+V3 post-pool trained, adaptive  -3.9    5.6      2.6    -1.3
+
+significant (95% CI excludes 0) over all 12 corrupted conditions per variant: [helps/hurts]
+  V1 signal, fixed                   helps= 0 hurts= 9   after context control: helps= 5 hurts= 1
+  V1 signal, adaptive                helps= 2 hurts= 0   after context control: helps= 5 hurts= 0
+  V2 pre-pool plug-in, fixed         helps= 3 hurts= 1   after context control: helps= 0 hurts= 0
+  V2 pre-pool plug-in, adaptive      helps= 0 hurts= 6   after context control: helps= 4 hurts= 0
+  V2 pre-pool trained, fixed         helps= 1 hurts= 1   after context control: helps= 0 hurts= 1
+  V2 pre-pool trained, adaptive      helps= 0 hurts=11   after context control: helps= 1 hurts= 4
+  V3 post-pool plug-in, fixed        helps= 9 hurts= 0   after context control: helps= 6 hurts= 0
+  V3 post-pool plug-in, adaptive     helps=10 hurts= 0   after context control: helps= 6 hurts= 0
+  V3 post-pool trained, fixed        helps= 2 hurts= 0   after context control: helps= 5 hurts= 1
+  V3 post-pool trained, adaptive     helps= 8 hurts= 0   after context control: helps= 6 hurts= 0

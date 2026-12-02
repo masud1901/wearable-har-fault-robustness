@@ -1,0 +1,469 @@
+seed,model,prep,corruption,severity,class_id,class_name,accuracy
+1,rf,none,clean,0,0,walking,0.9576612903225806
+1,rf,none,clean,0,1,walking_up,0.9851380042462845
+1,rf,none,clean,0,2,walking_down,0.7833333333333333
+1,rf,none,clean,0,3,sitting,0.835030549898167
+1,rf,none,clean,0,4,standing,0.924812030075188
+1,rf,none,clean,0,5,laying,1.0
+1,rf,none,awgn,15.0,0,walking,0.9576612903225806
+1,rf,none,awgn,15.0,1,walking_up,0.921443736730361
+1,rf,none,awgn,15.0,2,walking_down,0.8333333333333334
+1,rf,none,awgn,15.0,3,sitting,0.8757637474541752
+1,rf,none,awgn,15.0,4,standing,0.8139097744360902
+1,rf,none,awgn,15.0,5,laying,1.0
+1,rf,none,awgn,5.0,0,walking,0.7862903225806451
+1,rf,none,awgn,5.0,1,walking_up,0.5902335456475584
+1,rf,none,awgn,5.0,2,walking_down,0.9547619047619048
+1,rf,none,awgn,5.0,3,sitting,0.0
+1,rf,none,awgn,5.0,4,standing,0.0
+1,rf,none,awgn,5.0,5,laying,0.9981378026070763
+1,rf,none,awgn,0.0,0,walking,0.14112903225806453
+1,rf,none,awgn,0.0,1,walking_up,0.10191082802547771
+1,rf,none,awgn,0.0,2,walking_down,1.0
+1,rf,none,awgn,0.0,3,sitting,0.0
+1,rf,none,awgn,0.0,4,standing,0.0
+1,rf,none,awgn,0.0,5,laying,0.0
+1,rf,none,drift,0.25,0,walking,0.9495967741935484
+1,rf,none,drift,0.25,1,walking_up,0.9915074309978769
+1,rf,none,drift,0.25,2,walking_down,0.7761904761904762
+1,rf,none,drift,0.25,3,sitting,0.9266802443991853
+1,rf,none,drift,0.25,4,standing,0.6541353383458647
+1,rf,none,drift,0.25,5,laying,1.0
+1,rf,none,drift,0.75,0,walking,0.37298387096774194
+1,rf,none,drift,0.75,1,walking_up,0.9978768577494692
+1,rf,none,drift,0.75,2,walking_down,0.669047619047619
+1,rf,none,drift,0.75,3,sitting,0.9755600814663951
+1,rf,none,drift,0.75,4,standing,0.011278195488721804
+1,rf,none,drift,0.75,5,laying,0.9981378026070763
+1,rf,none,drift,1.5,0,walking,0.0
+1,rf,none,drift,1.5,1,walking_up,0.9936305732484076
+1,rf,none,drift,1.5,2,walking_down,0.4119047619047619
+1,rf,none,drift,1.5,3,sitting,0.02240325865580448
+1,rf,none,drift,1.5,4,standing,0.0
+1,rf,none,drift,1.5,5,laying,0.9013035381750466
+1,rf,none,spikes,"(0.002, 2.0)",0,walking,0.9556451612903226
+1,rf,none,spikes,"(0.002, 2.0)",1,walking_up,0.9851380042462845
+1,rf,none,spikes,"(0.002, 2.0)",2,walking_down,0.8047619047619048
+1,rf,none,spikes,"(0.002, 2.0)",3,sitting,0.835030549898167
+1,rf,none,spikes,"(0.002, 2.0)",4,standing,0.9022556390977443
+1,rf,none,spikes,"(0.002, 2.0)",5,laying,1.0
+1,rf,none,spikes,"(0.01, 3.0)",0,walking,0.905241935483871
+1,rf,none,spikes,"(0.01, 3.0)",1,walking_up,0.9532908704883227
+1,rf,none,spikes,"(0.01, 3.0)",2,walking_down,0.8714285714285714
+1,rf,none,spikes,"(0.01, 3.0)",3,sitting,0.8961303462321792
+1,rf,none,spikes,"(0.01, 3.0)",4,standing,0.7236842105263158
+1,rf,none,spikes,"(0.01, 3.0)",5,laying,1.0
+1,rf,none,spikes,"(0.03, 4.0)",0,walking,0.5866935483870968
+1,rf,none,spikes,"(0.03, 4.0)",1,walking_up,0.5902335456475584
+1,rf,none,spikes,"(0.03, 4.0)",2,walking_down,0.9619047619047619
+1,rf,none,spikes,"(0.03, 4.0)",3,sitting,0.9389002036659878
+1,rf,none,spikes,"(0.03, 4.0)",4,standing,0.17481203007518797
+1,rf,none,spikes,"(0.03, 4.0)",5,laying,1.0
+1,rf,none,dropout,0.05,0,walking,0.967741935483871
+1,rf,none,dropout,0.05,1,walking_up,0.9681528662420382
+1,rf,none,dropout,0.05,2,walking_down,0.780952380952381
+1,rf,none,dropout,0.05,3,sitting,0.8920570264765784
+1,rf,none,dropout,0.05,4,standing,0.900375939849624
+1,rf,none,dropout,0.05,5,laying,1.0
+1,rf,none,dropout,0.15,0,walking,0.967741935483871
+1,rf,none,dropout,0.15,1,walking_up,0.9532908704883227
+1,rf,none,dropout,0.15,2,walking_down,0.7547619047619047
+1,rf,none,dropout,0.15,3,sitting,0.9164969450101833
+1,rf,none,dropout,0.15,4,standing,0.8609022556390977
+1,rf,none,dropout,0.15,5,laying,1.0
+1,rf,none,dropout,0.3,0,walking,0.9798387096774194
+1,rf,none,dropout,0.3,1,walking_up,0.9256900212314225
+1,rf,none,dropout,0.3,2,walking_down,0.6571428571428571
+1,rf,none,dropout,0.3,3,sitting,0.9572301425661914
+1,rf,none,dropout,0.3,4,standing,0.7575187969924813
+1,rf,none,dropout,0.3,5,laying,0.9441340782122905
+1,cnn,none,clean,0,0,walking,1.0
+1,cnn,none,clean,0,1,walking_up,0.9256900212314225
+1,cnn,none,clean,0,2,walking_down,0.9976190476190476
+1,cnn,none,clean,0,3,sitting,0.6578411405295316
+1,cnn,none,clean,0,4,standing,0.9210526315789473
+1,cnn,none,clean,0,5,laying,1.0
+1,cnn,none,awgn,15.0,0,walking,0.9979838709677419
+1,cnn,none,awgn,15.0,1,walking_up,0.9193205944798302
+1,cnn,none,awgn,15.0,2,walking_down,0.9976190476190476
+1,cnn,none,awgn,15.0,3,sitting,0.5661914460285132
+1,cnn,none,awgn,15.0,4,standing,0.9530075187969925
+1,cnn,none,awgn,15.0,5,laying,1.0
+1,cnn,none,awgn,5.0,0,walking,0.9959677419354839
+1,cnn,none,awgn,5.0,1,walking_up,0.8938428874734607
+1,cnn,none,awgn,5.0,2,walking_down,0.9857142857142858
+1,cnn,none,awgn,5.0,3,sitting,0.010183299389002037
+1,cnn,none,awgn,5.0,4,standing,0.05639097744360902
+1,cnn,none,awgn,5.0,5,laying,1.0
+1,cnn,none,awgn,0.0,0,walking,0.9435483870967742
+1,cnn,none,awgn,0.0,1,walking_up,0.6539278131634819
+1,cnn,none,awgn,0.0,2,walking_down,0.9880952380952381
+1,cnn,none,awgn,0.0,3,sitting,0.0
+1,cnn,none,awgn,0.0,4,standing,0.0
+1,cnn,none,awgn,0.0,5,laying,1.0
+1,cnn,none,drift,0.25,0,walking,0.9959677419354839
+1,cnn,none,drift,0.25,1,walking_up,0.910828025477707
+1,cnn,none,drift,0.25,2,walking_down,0.9952380952380953
+1,cnn,none,drift,0.25,3,sitting,0.6802443991853361
+1,cnn,none,drift,0.25,4,standing,0.8872180451127819
+1,cnn,none,drift,0.25,5,laying,1.0
+1,cnn,none,drift,0.75,0,walking,0.9657258064516129
+1,cnn,none,drift,0.75,1,walking_up,0.8874734607218684
+1,cnn,none,drift,0.75,2,walking_down,0.9928571428571429
+1,cnn,none,drift,0.75,3,sitting,0.8961303462321792
+1,cnn,none,drift,0.75,4,standing,0.20112781954887218
+1,cnn,none,drift,0.75,5,laying,0.9795158286778398
+1,cnn,none,drift,1.5,0,walking,0.5020161290322581
+1,cnn,none,drift,1.5,1,walking_up,0.7112526539278131
+1,cnn,none,drift,1.5,2,walking_down,0.9547619047619048
+1,cnn,none,drift,1.5,3,sitting,0.37474541751527496
+1,cnn,none,drift,1.5,4,standing,0.0
+1,cnn,none,drift,1.5,5,laying,0.8212290502793296
+1,cnn,none,spikes,"(0.002, 2.0)",0,walking,1.0
+1,cnn,none,spikes,"(0.002, 2.0)",1,walking_up,0.9235668789808917
+1,cnn,none,spikes,"(0.002, 2.0)",2,walking_down,0.9976190476190476
+1,cnn,none,spikes,"(0.002, 2.0)",3,sitting,0.639511201629328
+1,cnn,none,spikes,"(0.002, 2.0)",4,standing,0.9304511278195489
+1,cnn,none,spikes,"(0.002, 2.0)",5,laying,1.0
+1,cnn,none,spikes,"(0.01, 3.0)",0,walking,1.0
+1,cnn,none,spikes,"(0.01, 3.0)",1,walking_up,0.9129511677282378
+1,cnn,none,spikes,"(0.01, 3.0)",2,walking_down,0.9928571428571429
+1,cnn,none,spikes,"(0.01, 3.0)",3,sitting,0.615071283095723
+1,cnn,none,spikes,"(0.01, 3.0)",4,standing,0.9172932330827067
+1,cnn,none,spikes,"(0.01, 3.0)",5,laying,1.0
+1,cnn,none,spikes,"(0.03, 4.0)",0,walking,0.9858870967741935
+1,cnn,none,spikes,"(0.03, 4.0)",1,walking_up,0.8641188959660298
+1,cnn,none,spikes,"(0.03, 4.0)",2,walking_down,0.9928571428571429
+1,cnn,none,spikes,"(0.03, 4.0)",3,sitting,0.06517311608961303
+1,cnn,none,spikes,"(0.03, 4.0)",4,standing,0.15225563909774437
+1,cnn,none,spikes,"(0.03, 4.0)",5,laying,1.0
+1,cnn,none,dropout,0.05,0,walking,0.9979838709677419
+1,cnn,none,dropout,0.05,1,walking_up,0.9150743099787686
+1,cnn,none,dropout,0.05,2,walking_down,0.9904761904761905
+1,cnn,none,dropout,0.05,3,sitting,0.6069246435845214
+1,cnn,none,dropout,0.05,4,standing,0.9454887218045113
+1,cnn,none,dropout,0.05,5,laying,1.0
+1,cnn,none,dropout,0.15,0,walking,1.0
+1,cnn,none,dropout,0.15,1,walking_up,0.921443736730361
+1,cnn,none,dropout,0.15,2,walking_down,0.9761904761904762
+1,cnn,none,dropout,0.15,3,sitting,0.560081466395112
+1,cnn,none,dropout,0.15,4,standing,0.9548872180451128
+1,cnn,none,dropout,0.15,5,laying,1.0
+1,cnn,none,dropout,0.3,0,walking,0.9979838709677419
+1,cnn,none,dropout,0.3,1,walking_up,0.861995753715499
+1,cnn,none,dropout,0.3,2,walking_down,0.8904761904761904
+1,cnn,none,dropout,0.3,3,sitting,0.48268839103869654
+1,cnn,none,dropout,0.3,4,standing,0.9661654135338346
+1,cnn,none,dropout,0.3,5,laying,0.9348230912476723
+1,cnn_lstm,none,clean,0,0,walking,0.9495967741935484
+1,cnn_lstm,none,clean,0,1,walking_up,0.8938428874734607
+1,cnn_lstm,none,clean,0,2,walking_down,0.9595238095238096
+1,cnn_lstm,none,clean,0,3,sitting,0.714867617107943
+1,cnn_lstm,none,clean,0,4,standing,0.8515037593984962
+1,cnn_lstm,none,clean,0,5,laying,1.0
+1,cnn_lstm,none,awgn,15.0,0,walking,0.9354838709677419
+1,cnn_lstm,none,awgn,15.0,1,walking_up,0.8895966029723992
+1,cnn_lstm,none,awgn,15.0,2,walking_down,0.9666666666666667
+1,cnn_lstm,none,awgn,15.0,3,sitting,0.7270875763747454
+1,cnn_lstm,none,awgn,15.0,4,standing,0.8590225563909775
+1,cnn_lstm,none,awgn,15.0,5,laying,1.0
+1,cnn_lstm,none,awgn,5.0,0,walking,0.8387096774193549
+1,cnn_lstm,none,awgn,5.0,1,walking_up,0.8004246284501062
+1,cnn_lstm,none,awgn,5.0,2,walking_down,0.9880952380952381
+1,cnn_lstm,none,awgn,5.0,3,sitting,0.0
+1,cnn_lstm,none,awgn,5.0,4,standing,0.0037593984962406013
+1,cnn_lstm,none,awgn,5.0,5,laying,1.0
+1,cnn_lstm,none,awgn,0.0,0,walking,0.3790322580645161
+1,cnn_lstm,none,awgn,0.0,1,walking_up,0.3099787685774947
+1,cnn_lstm,none,awgn,0.0,2,walking_down,0.9976190476190476
+1,cnn_lstm,none,awgn,0.0,3,sitting,0.0
+1,cnn_lstm,none,awgn,0.0,4,standing,0.0
+1,cnn_lstm,none,awgn,0.0,5,laying,0.6927374301675978
+1,cnn_lstm,none,drift,0.25,0,walking,0.9455645161290323
+1,cnn_lstm,none,drift,0.25,1,walking_up,0.8895966029723992
+1,cnn_lstm,none,drift,0.25,2,walking_down,0.9619047619047619
+1,cnn_lstm,none,drift,0.25,3,sitting,0.7556008146639511
+1,cnn_lstm,none,drift,0.25,4,standing,0.806390977443609
+1,cnn_lstm,none,drift,0.25,5,laying,1.0
+1,cnn_lstm,none,drift,0.75,0,walking,0.8467741935483871
+1,cnn_lstm,none,drift,0.75,1,walking_up,0.821656050955414
+1,cnn_lstm,none,drift,0.75,2,walking_down,0.9357142857142857
+1,cnn_lstm,none,drift,0.75,3,sitting,0.6496945010183299
+1,cnn_lstm,none,drift,0.75,4,standing,0.2669172932330827
+1,cnn_lstm,none,drift,0.75,5,laying,0.9832402234636871
+1,cnn_lstm,none,drift,1.5,0,walking,0.4254032258064516
+1,cnn_lstm,none,drift,1.5,1,walking_up,0.5201698513800425
+1,cnn_lstm,none,drift,1.5,2,walking_down,0.9261904761904762
+1,cnn_lstm,none,drift,1.5,3,sitting,0.05702647657841141
+1,cnn_lstm,none,drift,1.5,4,standing,0.018796992481203006
+1,cnn_lstm,none,drift,1.5,5,laying,0.8156424581005587
+1,cnn_lstm,none,spikes,"(0.002, 2.0)",0,walking,0.9516129032258065
+1,cnn_lstm,none,spikes,"(0.002, 2.0)",1,walking_up,0.8938428874734607
+1,cnn_lstm,none,spikes,"(0.002, 2.0)",2,walking_down,0.9595238095238096
+1,cnn_lstm,none,spikes,"(0.002, 2.0)",3,sitting,0.7169042769857433
+1,cnn_lstm,none,spikes,"(0.002, 2.0)",4,standing,0.8439849624060151
+1,cnn_lstm,none,spikes,"(0.002, 2.0)",5,laying,1.0
+1,cnn_lstm,none,spikes,"(0.01, 3.0)",0,walking,0.9314516129032258
+1,cnn_lstm,none,spikes,"(0.01, 3.0)",1,walking_up,0.8768577494692145
+1,cnn_lstm,none,spikes,"(0.01, 3.0)",2,walking_down,0.9642857142857143
+1,cnn_lstm,none,spikes,"(0.01, 3.0)",3,sitting,0.8004073319755601
+1,cnn_lstm,none,spikes,"(0.01, 3.0)",4,standing,0.7725563909774437
+1,cnn_lstm,none,spikes,"(0.01, 3.0)",5,laying,1.0
+1,cnn_lstm,none,spikes,"(0.03, 4.0)",0,walking,0.8044354838709677
+1,cnn_lstm,none,spikes,"(0.03, 4.0)",1,walking_up,0.6900212314225053
+1,cnn_lstm,none,spikes,"(0.03, 4.0)",2,walking_down,0.9904761904761905
+1,cnn_lstm,none,spikes,"(0.03, 4.0)",3,sitting,0.059063136456211814
+1,cnn_lstm,none,spikes,"(0.03, 4.0)",4,standing,0.03195488721804511
+1,cnn_lstm,none,spikes,"(0.03, 4.0)",5,laying,0.9981378026070763
+1,cnn_lstm,none,dropout,0.05,0,walking,0.967741935483871
+1,cnn_lstm,none,dropout,0.05,1,walking_up,0.8938428874734607
+1,cnn_lstm,none,dropout,0.05,2,walking_down,0.9404761904761905
+1,cnn_lstm,none,dropout,0.05,3,sitting,0.7006109979633401
+1,cnn_lstm,none,dropout,0.05,4,standing,0.868421052631579
+1,cnn_lstm,none,dropout,0.05,5,laying,1.0
+1,cnn_lstm,none,dropout,0.15,0,walking,0.9737903225806451
+1,cnn_lstm,none,dropout,0.15,1,walking_up,0.8535031847133758
+1,cnn_lstm,none,dropout,0.15,2,walking_down,0.8785714285714286
+1,cnn_lstm,none,dropout,0.15,3,sitting,0.6843177189409368
+1,cnn_lstm,none,dropout,0.15,4,standing,0.8571428571428571
+1,cnn_lstm,none,dropout,0.15,5,laying,0.9981378026070763
+1,cnn_lstm,none,dropout,0.3,0,walking,0.969758064516129
+1,cnn_lstm,none,dropout,0.3,1,walking_up,0.732484076433121
+1,cnn_lstm,none,dropout,0.3,2,walking_down,0.6523809523809524
+1,cnn_lstm,none,dropout,0.3,3,sitting,0.6496945010183299
+1,cnn_lstm,none,dropout,0.3,4,standing,0.8665413533834586
+1,cnn_lstm,none,dropout,0.3,5,laying,0.9646182495344506
+1,rf,kalman_rts,clean,0,0,walking,0.9435483870967742
+1,rf,kalman_rts,clean,0,1,walking_up,0.9787685774946921
+1,rf,kalman_rts,clean,0,2,walking_down,0.7928571428571428
+1,rf,kalman_rts,clean,0,3,sitting,0.835030549898167
+1,rf,kalman_rts,clean,0,4,standing,0.9078947368421053
+1,rf,kalman_rts,clean,0,5,laying,1.0
+1,rf,kalman_rts,awgn,15.0,0,walking,0.9717741935483871
+1,rf,kalman_rts,awgn,15.0,1,walking_up,0.9129511677282378
+1,rf,kalman_rts,awgn,15.0,2,walking_down,0.7880952380952381
+1,rf,kalman_rts,awgn,15.0,3,sitting,0.8879837067209776
+1,rf,kalman_rts,awgn,15.0,4,standing,0.8214285714285714
+1,rf,kalman_rts,awgn,15.0,5,laying,1.0
+1,rf,kalman_rts,awgn,5.0,0,walking,0.9657258064516129
+1,rf,kalman_rts,awgn,5.0,1,walking_up,0.9426751592356688
+1,rf,kalman_rts,awgn,5.0,2,walking_down,0.5666666666666667
+1,rf,kalman_rts,awgn,5.0,3,sitting,0.7270875763747454
+1,rf,kalman_rts,awgn,5.0,4,standing,0.8627819548872181
+1,rf,kalman_rts,awgn,5.0,5,laying,1.0
+1,rf,kalman_rts,awgn,0.0,0,walking,0.8326612903225806
+1,rf,kalman_rts,awgn,0.0,1,walking_up,0.9915074309978769
+1,rf,kalman_rts,awgn,0.0,2,walking_down,0.21904761904761905
+1,rf,kalman_rts,awgn,0.0,3,sitting,0.395112016293279
+1,rf,kalman_rts,awgn,0.0,4,standing,0.5808270676691729
+1,rf,kalman_rts,awgn,0.0,5,laying,1.0
+1,rf,kalman_rts,drift,0.25,0,walking,0.9233870967741935
+1,rf,kalman_rts,drift,0.25,1,walking_up,0.9893842887473461
+1,rf,kalman_rts,drift,0.25,2,walking_down,0.7571428571428571
+1,rf,kalman_rts,drift,0.25,3,sitting,0.9205702647657841
+1,rf,kalman_rts,drift,0.25,4,standing,0.6541353383458647
+1,rf,kalman_rts,drift,0.25,5,laying,1.0
+1,rf,kalman_rts,drift,0.75,0,walking,0.27419354838709675
+1,rf,kalman_rts,drift,0.75,1,walking_up,0.9957537154989384
+1,rf,kalman_rts,drift,0.75,2,walking_down,0.6047619047619047
+1,rf,kalman_rts,drift,0.75,3,sitting,0.9592668024439919
+1,rf,kalman_rts,drift,0.75,4,standing,0.016917293233082706
+1,rf,kalman_rts,drift,0.75,5,laying,0.9962756052141527
+1,rf,kalman_rts,drift,1.5,0,walking,0.0
+1,rf,kalman_rts,drift,1.5,1,walking_up,0.9745222929936306
+1,rf,kalman_rts,drift,1.5,2,walking_down,0.34523809523809523
+1,rf,kalman_rts,drift,1.5,3,sitting,0.008146639511201629
+1,rf,kalman_rts,drift,1.5,4,standing,0.0
+1,rf,kalman_rts,drift,1.5,5,laying,0.7430167597765364
+1,rf,kalman_rts,spikes,"(0.002, 2.0)",0,walking,0.9455645161290323
+1,rf,kalman_rts,spikes,"(0.002, 2.0)",1,walking_up,0.970276008492569
+1,rf,kalman_rts,spikes,"(0.002, 2.0)",2,walking_down,0.7976190476190477
+1,rf,kalman_rts,spikes,"(0.002, 2.0)",3,sitting,0.8431771894093686
+1,rf,kalman_rts,spikes,"(0.002, 2.0)",4,standing,0.8966165413533834
+1,rf,kalman_rts,spikes,"(0.002, 2.0)",5,laying,1.0
+1,rf,kalman_rts,spikes,"(0.01, 3.0)",0,walking,0.9516129032258065
+1,rf,kalman_rts,spikes,"(0.01, 3.0)",1,walking_up,0.970276008492569
+1,rf,kalman_rts,spikes,"(0.01, 3.0)",2,walking_down,0.8071428571428572
+1,rf,kalman_rts,spikes,"(0.01, 3.0)",3,sitting,0.8635437881873728
+1,rf,kalman_rts,spikes,"(0.01, 3.0)",4,standing,0.8834586466165414
+1,rf,kalman_rts,spikes,"(0.01, 3.0)",5,laying,1.0
+1,rf,kalman_rts,spikes,"(0.03, 4.0)",0,walking,0.9516129032258065
+1,rf,kalman_rts,spikes,"(0.03, 4.0)",1,walking_up,0.9278131634819533
+1,rf,kalman_rts,spikes,"(0.03, 4.0)",2,walking_down,0.8428571428571429
+1,rf,kalman_rts,spikes,"(0.03, 4.0)",3,sitting,0.9124236252545825
+1,rf,kalman_rts,spikes,"(0.03, 4.0)",4,standing,0.8007518796992481
+1,rf,kalman_rts,spikes,"(0.03, 4.0)",5,laying,1.0
+1,rf,kalman_rts,dropout,0.05,0,walking,0.9516129032258065
+1,rf,kalman_rts,dropout,0.05,1,walking_up,0.9808917197452229
+1,rf,kalman_rts,dropout,0.05,2,walking_down,0.7857142857142857
+1,rf,kalman_rts,dropout,0.05,3,sitting,0.845213849287169
+1,rf,kalman_rts,dropout,0.05,4,standing,0.9041353383458647
+1,rf,kalman_rts,dropout,0.05,5,laying,1.0
+1,rf,kalman_rts,dropout,0.15,0,walking,0.9112903225806451
+1,rf,kalman_rts,dropout,0.15,1,walking_up,0.9766454352441614
+1,rf,kalman_rts,dropout,0.15,2,walking_down,0.7642857142857142
+1,rf,kalman_rts,dropout,0.15,3,sitting,0.8370672097759674
+1,rf,kalman_rts,dropout,0.15,4,standing,0.8947368421052632
+1,rf,kalman_rts,dropout,0.15,5,laying,1.0
+1,rf,kalman_rts,dropout,0.3,0,walking,0.8407258064516129
+1,rf,kalman_rts,dropout,0.3,1,walking_up,0.9830148619957537
+1,rf,kalman_rts,dropout,0.3,2,walking_down,0.6785714285714286
+1,rf,kalman_rts,dropout,0.3,3,sitting,0.8655804480651731
+1,rf,kalman_rts,dropout,0.3,4,standing,0.8909774436090225
+1,rf,kalman_rts,dropout,0.3,5,laying,1.0
+1,cnn,kalman_rts,clean,0,0,walking,1.0
+1,cnn,kalman_rts,clean,0,1,walking_up,0.9320594479830149
+1,cnn,kalman_rts,clean,0,2,walking_down,0.9785714285714285
+1,cnn,kalman_rts,clean,0,3,sitting,0.6822810590631364
+1,cnn,kalman_rts,clean,0,4,standing,0.9041353383458647
+1,cnn,kalman_rts,clean,0,5,laying,1.0
+1,cnn,kalman_rts,awgn,15.0,0,walking,1.0
+1,cnn,kalman_rts,awgn,15.0,1,walking_up,0.9320594479830149
+1,cnn,kalman_rts,awgn,15.0,2,walking_down,0.9785714285714285
+1,cnn,kalman_rts,awgn,15.0,3,sitting,0.5682281059063137
+1,cnn,kalman_rts,awgn,15.0,4,standing,0.9511278195488722
+1,cnn,kalman_rts,awgn,15.0,5,laying,1.0
+1,cnn,kalman_rts,awgn,5.0,0,walking,0.9838709677419355
+1,cnn,kalman_rts,awgn,5.0,1,walking_up,0.940552016985138
+1,cnn,kalman_rts,awgn,5.0,2,walking_down,0.9904761904761905
+1,cnn,kalman_rts,awgn,5.0,3,sitting,0.5804480651731161
+1,cnn,kalman_rts,awgn,5.0,4,standing,0.9360902255639098
+1,cnn,kalman_rts,awgn,5.0,5,laying,1.0
+1,cnn,kalman_rts,awgn,0.0,0,walking,0.8931451612903226
+1,cnn,kalman_rts,awgn,0.0,1,walking_up,0.9469214437367304
+1,cnn,kalman_rts,awgn,0.0,2,walking_down,0.9761904761904762
+1,cnn,kalman_rts,awgn,0.0,3,sitting,0.6761710794297352
+1,cnn,kalman_rts,awgn,0.0,4,standing,0.8646616541353384
+1,cnn,kalman_rts,awgn,0.0,5,laying,1.0
+1,cnn,kalman_rts,drift,0.25,0,walking,0.9979838709677419
+1,cnn,kalman_rts,drift,0.25,1,walking_up,0.9278131634819533
+1,cnn,kalman_rts,drift,0.25,2,walking_down,0.9809523809523809
+1,cnn,kalman_rts,drift,0.25,3,sitting,0.7393075356415478
+1,cnn,kalman_rts,drift,0.25,4,standing,0.8721804511278195
+1,cnn,kalman_rts,drift,0.25,5,laying,1.0
+1,cnn,kalman_rts,drift,0.75,0,walking,0.9193548387096774
+1,cnn,kalman_rts,drift,0.75,1,walking_up,0.9150743099787686
+1,cnn,kalman_rts,drift,0.75,2,walking_down,0.9738095238095238
+1,cnn,kalman_rts,drift,0.75,3,sitting,0.9083503054989817
+1,cnn,kalman_rts,drift,0.75,4,standing,0.15977443609022557
+1,cnn,kalman_rts,drift,0.75,5,laying,0.9851024208566108
+1,cnn,kalman_rts,drift,1.5,0,walking,0.20362903225806453
+1,cnn,kalman_rts,drift,1.5,1,walking_up,0.7388535031847133
+1,cnn,kalman_rts,drift,1.5,2,walking_down,0.9380952380952381
+1,cnn,kalman_rts,drift,1.5,3,sitting,0.13034623217922606
+1,cnn,kalman_rts,drift,1.5,4,standing,0.0
+1,cnn,kalman_rts,drift,1.5,5,laying,0.8752327746741154
+1,cnn,kalman_rts,spikes,"(0.002, 2.0)",0,walking,1.0
+1,cnn,kalman_rts,spikes,"(0.002, 2.0)",1,walking_up,0.9320594479830149
+1,cnn,kalman_rts,spikes,"(0.002, 2.0)",2,walking_down,0.9785714285714285
+1,cnn,kalman_rts,spikes,"(0.002, 2.0)",3,sitting,0.6761710794297352
+1,cnn,kalman_rts,spikes,"(0.002, 2.0)",4,standing,0.9022556390977443
+1,cnn,kalman_rts,spikes,"(0.002, 2.0)",5,laying,1.0
+1,cnn,kalman_rts,spikes,"(0.01, 3.0)",0,walking,1.0
+1,cnn,kalman_rts,spikes,"(0.01, 3.0)",1,walking_up,0.9299363057324841
+1,cnn,kalman_rts,spikes,"(0.01, 3.0)",2,walking_down,0.9761904761904762
+1,cnn,kalman_rts,spikes,"(0.01, 3.0)",3,sitting,0.6619144602851323
+1,cnn,kalman_rts,spikes,"(0.01, 3.0)",4,standing,0.9097744360902256
+1,cnn,kalman_rts,spikes,"(0.01, 3.0)",5,laying,1.0
+1,cnn,kalman_rts,spikes,"(0.03, 4.0)",0,walking,1.0
+1,cnn,kalman_rts,spikes,"(0.03, 4.0)",1,walking_up,0.9299363057324841
+1,cnn,kalman_rts,spikes,"(0.03, 4.0)",2,walking_down,0.9857142857142858
+1,cnn,kalman_rts,spikes,"(0.03, 4.0)",3,sitting,0.6171079429735234
+1,cnn,kalman_rts,spikes,"(0.03, 4.0)",4,standing,0.9304511278195489
+1,cnn,kalman_rts,spikes,"(0.03, 4.0)",5,laying,1.0
+1,cnn,kalman_rts,dropout,0.05,0,walking,1.0
+1,cnn,kalman_rts,dropout,0.05,1,walking_up,0.9341825902335457
+1,cnn,kalman_rts,dropout,0.05,2,walking_down,0.9809523809523809
+1,cnn,kalman_rts,dropout,0.05,3,sitting,0.6822810590631364
+1,cnn,kalman_rts,dropout,0.05,4,standing,0.9022556390977443
+1,cnn,kalman_rts,dropout,0.05,5,laying,1.0
+1,cnn,kalman_rts,dropout,0.15,0,walking,0.9798387096774194
+1,cnn,kalman_rts,dropout,0.15,1,walking_up,0.9320594479830149
+1,cnn,kalman_rts,dropout,0.15,2,walking_down,0.9904761904761905
+1,cnn,kalman_rts,dropout,0.15,3,sitting,0.6883910386965377
+1,cnn,kalman_rts,dropout,0.15,4,standing,0.9022556390977443
+1,cnn,kalman_rts,dropout,0.15,5,laying,1.0
+1,cnn,kalman_rts,dropout,0.3,0,walking,0.9133064516129032
+1,cnn,kalman_rts,dropout,0.3,1,walking_up,0.9002123142250531
+1,cnn,kalman_rts,dropout,0.3,2,walking_down,0.9714285714285714
+1,cnn,kalman_rts,dropout,0.3,3,sitting,0.6822810590631364
+1,cnn,kalman_rts,dropout,0.3,4,standing,0.9060150375939849
+1,cnn,kalman_rts,dropout,0.3,5,laying,1.0
+1,cnn_lstm,kalman_rts,clean,0,0,walking,0.969758064516129
+1,cnn_lstm,kalman_rts,clean,0,1,walking_up,0.9426751592356688
+1,cnn_lstm,kalman_rts,clean,0,2,walking_down,0.9428571428571428
+1,cnn_lstm,kalman_rts,clean,0,3,sitting,0.7128309572301426
+1,cnn_lstm,kalman_rts,clean,0,4,standing,0.8778195488721805
+1,cnn_lstm,kalman_rts,clean,0,5,laying,1.0
+1,cnn_lstm,kalman_rts,awgn,15.0,0,walking,0.969758064516129
+1,cnn_lstm,kalman_rts,awgn,15.0,1,walking_up,0.9426751592356688
+1,cnn_lstm,kalman_rts,awgn,15.0,2,walking_down,0.9380952380952381
+1,cnn_lstm,kalman_rts,awgn,15.0,3,sitting,0.6945010183299389
+1,cnn_lstm,kalman_rts,awgn,15.0,4,standing,0.8984962406015038
+1,cnn_lstm,kalman_rts,awgn,15.0,5,laying,1.0
+1,cnn_lstm,kalman_rts,awgn,5.0,0,walking,0.9798387096774194
+1,cnn_lstm,kalman_rts,awgn,5.0,1,walking_up,0.9511677282377919
+1,cnn_lstm,kalman_rts,awgn,5.0,2,walking_down,0.8690476190476191
+1,cnn_lstm,kalman_rts,awgn,5.0,3,sitting,0.7311608961303462
+1,cnn_lstm,kalman_rts,awgn,5.0,4,standing,0.8439849624060151
+1,cnn_lstm,kalman_rts,awgn,5.0,5,laying,1.0
+1,cnn_lstm,kalman_rts,awgn,0.0,0,walking,0.9556451612903226
+1,cnn_lstm,kalman_rts,awgn,0.0,1,walking_up,0.9299363057324841
+1,cnn_lstm,kalman_rts,awgn,0.0,2,walking_down,0.75
+1,cnn_lstm,kalman_rts,awgn,0.0,3,sitting,0.790224032586558
+1,cnn_lstm,kalman_rts,awgn,0.0,4,standing,0.7744360902255639
+1,cnn_lstm,kalman_rts,awgn,0.0,5,laying,1.0
+1,cnn_lstm,kalman_rts,drift,0.25,0,walking,0.9596774193548387
+1,cnn_lstm,kalman_rts,drift,0.25,1,walking_up,0.9384288747346072
+1,cnn_lstm,kalman_rts,drift,0.25,2,walking_down,0.9452380952380952
+1,cnn_lstm,kalman_rts,drift,0.25,3,sitting,0.7372708757637475
+1,cnn_lstm,kalman_rts,drift,0.25,4,standing,0.8402255639097744
+1,cnn_lstm,kalman_rts,drift,0.25,5,laying,1.0
+1,cnn_lstm,kalman_rts,drift,0.75,0,walking,0.7258064516129032
+1,cnn_lstm,kalman_rts,drift,0.75,1,walking_up,0.9150743099787686
+1,cnn_lstm,kalman_rts,drift,0.75,2,walking_down,0.8857142857142857
+1,cnn_lstm,kalman_rts,drift,0.75,3,sitting,0.48268839103869654
+1,cnn_lstm,kalman_rts,drift,0.75,4,standing,0.34022556390977443
+1,cnn_lstm,kalman_rts,drift,0.75,5,laying,0.9925512104283054
+1,cnn_lstm,kalman_rts,drift,1.5,0,walking,0.14717741935483872
+1,cnn_lstm,kalman_rts,drift,1.5,1,walking_up,0.6624203821656051
+1,cnn_lstm,kalman_rts,drift,1.5,2,walking_down,0.8476190476190476
+1,cnn_lstm,kalman_rts,drift,1.5,3,sitting,0.05091649694501019
+1,cnn_lstm,kalman_rts,drift,1.5,4,standing,0.05639097744360902
+1,cnn_lstm,kalman_rts,drift,1.5,5,laying,0.9199255121042831
+1,cnn_lstm,kalman_rts,spikes,"(0.002, 2.0)",0,walking,0.9717741935483871
+1,cnn_lstm,kalman_rts,spikes,"(0.002, 2.0)",1,walking_up,0.9426751592356688
+1,cnn_lstm,kalman_rts,spikes,"(0.002, 2.0)",2,walking_down,0.9428571428571428
+1,cnn_lstm,kalman_rts,spikes,"(0.002, 2.0)",3,sitting,0.7026476578411406
+1,cnn_lstm,kalman_rts,spikes,"(0.002, 2.0)",4,standing,0.8796992481203008
+1,cnn_lstm,kalman_rts,spikes,"(0.002, 2.0)",5,laying,1.0
+1,cnn_lstm,kalman_rts,spikes,"(0.01, 3.0)",0,walking,0.9758064516129032
+1,cnn_lstm,kalman_rts,spikes,"(0.01, 3.0)",1,walking_up,0.9426751592356688
+1,cnn_lstm,kalman_rts,spikes,"(0.01, 3.0)",2,walking_down,0.9333333333333333
+1,cnn_lstm,kalman_rts,spikes,"(0.01, 3.0)",3,sitting,0.7067209775967414
+1,cnn_lstm,kalman_rts,spikes,"(0.01, 3.0)",4,standing,0.8834586466165414
+1,cnn_lstm,kalman_rts,spikes,"(0.01, 3.0)",5,laying,1.0
+1,cnn_lstm,kalman_rts,spikes,"(0.03, 4.0)",0,walking,0.9616935483870968
+1,cnn_lstm,kalman_rts,spikes,"(0.03, 4.0)",1,walking_up,0.940552016985138
+1,cnn_lstm,kalman_rts,spikes,"(0.03, 4.0)",2,walking_down,0.9285714285714286
+1,cnn_lstm,kalman_rts,spikes,"(0.03, 4.0)",3,sitting,0.7046843177189409
+1,cnn_lstm,kalman_rts,spikes,"(0.03, 4.0)",4,standing,0.8947368421052632
+1,cnn_lstm,kalman_rts,spikes,"(0.03, 4.0)",5,laying,1.0
+1,cnn_lstm,kalman_rts,dropout,0.05,0,walking,0.9616935483870968
+1,cnn_lstm,kalman_rts,dropout,0.05,1,walking_up,0.9447983014861996
+1,cnn_lstm,kalman_rts,dropout,0.05,2,walking_down,0.9238095238095239
+1,cnn_lstm,kalman_rts,dropout,0.05,3,sitting,0.7128309572301426
+1,cnn_lstm,kalman_rts,dropout,0.05,4,standing,0.8759398496240601
+1,cnn_lstm,kalman_rts,dropout,0.05,5,laying,1.0
+1,cnn_lstm,kalman_rts,dropout,0.15,0,walking,0.9294354838709677
+1,cnn_lstm,kalman_rts,dropout,0.15,1,walking_up,0.9320594479830149
+1,cnn_lstm,kalman_rts,dropout,0.15,2,walking_down,0.8833333333333333
+1,cnn_lstm,kalman_rts,dropout,0.15,3,sitting,0.7128309572301426
+1,cnn_lstm,kalman_rts,dropout,0.15,4,standing,0.868421052631579
+1,cnn_lstm,kalman_rts,dropout,0.15,5,laying,1.0
+1,cnn_lstm,kalman_rts,dropout,0.3,0,walking,0.8366935483870968
+1,cnn_lstm,kalman_rts,dropout,0.3,1,walking_up,0.851380042462845
+1,cnn_lstm,kalman_rts,dropout,0.3,2,walking_down,0.7547619047619047
+1,cnn_lstm,kalman_rts,dropout,0.3,3,sitting,0.7128309572301426
+1,cnn_lstm,kalman_rts,dropout,0.3,4,standing,0.8721804511278195
+1,cnn_lstm,kalman_rts,dropout,0.3,5,laying,1.0

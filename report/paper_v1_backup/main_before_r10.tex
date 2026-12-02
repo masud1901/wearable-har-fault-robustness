@@ -1,0 +1,256 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{xspace}
+
+\newcommand{\skf}{Signal KF\xspace}
+\newcommand{\pts}{\,pts\xspace}
+
+\title{Robustness You Cannot Train For: Augmentation, Matched Filters and Real Faults in Wearable and Raman Sensing}
+
+\author{
+Md Akmol Masud$^{\dagger}$, [Co-author]$^{\ddagger}$ \\
+$^{\dagger}$[Affiliation], [Email] \quad $^{\ddagger}$[Affiliation], [Email] }
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Training on corrupted data is the standard way to make sensor classifiers robust to faults, and it is usually evaluated on the faults it was trained on. We ask what happens when a deployed model meets a fault it never saw, in two stages. First, a controlled study on four wearable activity datasets compares 16 signal filters, including filters matched to each fault and four Kalman models, with corruption augmentation under a leave one corruption out protocol. Augmentation does not transfer: a model trained without noise or drift loses 7--35 points on that fault relative to one that saw it, and under drift it is no better than an undefended model. A filter whose model matches the fault does transfer, and placing it in front of augmentation recovers 11--32 points on unseen drift at no cost in clean accuracy. Across models, accuracy tracks how stable a window's embedding stays under corruption (Spearman $\rho=0.64$--$0.79$). Second, we froze predictions derived from these findings and tested them on two real faults that nobody designed: a left handed subject in PAMAP2, and Mars like dust on raw Raman spectra of rocks. In both, augmentation did not cover the unseen fault and embedding stability still tracked accuracy. The filter rescue held only where the fault's physics was understood: an orientation free prior raised the left handed subject from 38.5\% to 84.2\%, but background removal, our assumed match for dust, made dusty spectra worse. Learned robustness reliably fails on unseen real faults; physical priors fix them only when the physics of the fault is right.
+\end{abstract}
+
+\begin{IEEEkeywords}
+sensor faults, distribution shift, data augmentation, Kalman filter, human activity recognition, Raman spectroscopy, preregistration
+\end{IEEEkeywords}
+
+\section{Introduction}
+Sensors fail in many ways: broadband noise, slow baseline drift, isolated spikes, dropped samples, and changes in how or where they are mounted. Two families of defence exist. Signal processing cleans the input with a filter~\cite{butterworth1930,donoho1994,kalman1960}, which encodes an explicit model of the signal and the fault. Deep learning trains the classifier on corrupted copies of its data~\cite{um2017,iwana2021,wen2021}, so that it learns to ignore the fault. Reported results favour augmentation, but they are almost always measured on the faults used for training. In computer vision, the same practice was shown to overstate robustness: gains on a corruption benchmark largely reflect how similar the training augmentations are to the test corruptions~\cite{hendrycks2019,mintun2021}. A deployed sensor will meet faults that nobody listed in advance, so the relevant question is how each defence behaves on a fault it was not built for.
+
+We answer this question in two stages. A controlled study on wearable activity data locates where each defence fails, under a paired evaluation on unseen subjects. Its findings are then turned into predictions, committed with a time stamped git tag before any experiment ran, and tested on real faults: one in a wearable dataset and one in a different field, raw Raman spectra of rocks measured under Mars like dust. Our contributions are:
+\begin{itemize}
+\item a leave one corruption out protocol for sensor classifiers, showing on four datasets that augmentation does not transfer to unseen faults (Sec.~\ref{sec:heldout});
+\item filters matched to each fault, four Kalman models, and a direct test of placing a matched filter in front of augmentation (Secs.~\ref{sec:grid},~\ref{sec:combo});
+\item a representation level account: embedding stability under corruption predicts accuracy (Sec.~\ref{sec:mech});
+\item two tests of predictions fixed in advance on real faults, with mixed outcomes that we report in full (Sec.~\ref{sec:realfaults}).
+\end{itemize}
+
+\section{Related work}
+\emph{Corruption robustness.} ImageNet-C introduced common corruptions as a benchmark~\cite{hendrycks2019}; Mintun et al.\ showed that augmentations similar to the test corruptions explain much of the measured gain~\cite{mintun2021}. We bring this held out evaluation to sensor data and test it on real faults. \emph{Augmentation for sensor time series} improves wearable classifiers~\cite{um2017} and is surveyed in~\cite{iwana2021,wen2021}; these studies measure accuracy on clean or matched data. \emph{Filtering.} Denoising can hurt a downstream task when it removes structure the task needs~\cite{chondhekar2025,zhang2021ct,stathatos2026saved}; a plain Kalman filter has been reported to do worse than the raw signal under motion artefacts~\cite{mohammed2017}, and learned variants train parts of the recursion~\cite{krishnan2015,revach2022}. In Raman spectroscopy, baseline subtraction~\cite{eilers2005}, Savitzky--Golay smoothing~\cite{savitzky1964} and despiking are standard, and convolutional networks classify minerals from raw spectra under Mars like conditions~\cite{berlanga2022}. \emph{Protocol.} Test subjects must be unseen in training~\cite{dehghani2019,braganca2022}, and registering predictions before the data are analysed separates confirmation from exploration~\cite{nosek2018}.
+
+\section{Controlled study: method}
+\subsection{Data, faults and protocol}
+\begin{table}[t]
+\caption{Datasets. Test subjects are fixed; validation subjects are drawn per seed.}
+\label{tab:data}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset & Test subj. & Seeds & Ch. & Classes & Window & Hz \\
+\midrule
+UCI-HAR~\cite{anguita2013} & 9 & 5 & 9 & 6 & 128 & 50 \\
+MotionSense~\cite{malekzadeh2019} & 8 & 3 & 9 & 6 & 128 & 50 \\
+WISDM v1.1~\cite{kwapisz2011} & 12 & 3 & 3 & 6 & 64 & 20 \\
+PAMAP2~\cite{reiss2012} & 3 & 3 & 18 & 12 & 128 & 50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:data} lists the wearable datasets~\cite{chen2021survey}. UCI-HAR uses its official subject split; the others hold out every third subject. For PAMAP2 we use the accelerometer ($\pm16$\,g) and gyroscope of the hand, chest and ankle sensors, resampled to 50\,Hz. Windows overlap by 50\%, channels are normalised with training statistics, and every filter parameter, Kalman gain, epoch and pipeline choice is scored on validation subjects only. Two methods are always compared on the same corrupted data; we report the difference averaged over test subjects with a 95\% bootstrap interval, and decide significance after Benjamini--Hochberg correction at a false discovery rate of 5\%~\cite{benjamini1995}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_signals.pdf}
+\caption{The four faults on a real recording: 6\,s of walking from a UCI-HAR test subject (total acceleration, $x$ axis, normalised units), produced by the same code and severities as the experiments. Rows 1--3: clean (grey) and corrupted signal at each severity. Row 4: the severe signal after the matched filter. Filters act on each 2.56\,s window; the trace joins the first half of consecutive filtered windows, so the offset that baseline removal leaves in each window (it keeps the window mean) appears as small steps.}
+\label{fig:signals}
+\end{figure*}
+Four synthetic faults are applied at three severities (Fig.~\ref{fig:signals}), in units of the normalised signal: additive Gaussian noise at 15, 5 and 0\,dB SNR; sinusoidal baseline drift with amplitude 0.25, 0.75 and 1.5 and a random frequency of 0.2--1.2 cycles per window; spikes with standard deviation 2, 3 and 4 at rates of 0.2\%, 1\% and 3\%; and missing samples, bursts of zeros covering 5\%, 15\% and 30\% of each window length, with no mask. Each subject's windows are stitched into one recording, corrupted once and cut again, so overlapping windows share the fault.
+
+\subsection{Defences}
+We compare 16 front ends, tuned per dataset: none; a zero phase Butterworth lowpass filter; wavelet thresholding; highpass, bandpass and detrending filters and a running median baseline subtraction that keeps the window mean (for drift); a Hampel filter (for spikes); interpolation over zero runs (for missing samples); a chain of interpolation, Hampel and bandpass filtering; and Kalman models. The basic Kalman model is a random walk $x_t=x_{t-1}+w_t$, $z_t=x_t+v_t$, $w_t\sim\mathcal{N}(0,q)$, $v_t\sim\mathcal{N}(0,R)$; the adaptive variant (\skf) estimates $R$ per window from first differences and skips updates whose normalised innovation exceeds a gate. Four further models share this $R$ and gate: a gap aware filter that predicts through zero runs, a Rauch--Tung--Striebel (RTS) smoother~\cite{rauch1965}, a constant velocity model, and a bias model $z_t=s_t+d_t+v_t$ with a stationary activity $s_t$ and a random walk offset $d_t$ that represents drift explicitly. The classifiers are a Random Forest on handcrafted features~\cite{breiman2001}, a 1D-CNN and a CNN-LSTM~\cite{hochreiter1997} with 19--23K parameters. \emph{Corruption augmentation} gives each training recording one random fault at a random severity (20\% stay clean); a \emph{learned denoiser} is a residual 1D CNN placed in front of the clean CNN.
+
+\subsection{Leave one corruption out and embedding stability}
+For each fault type $h$, augmentation and the denoiser are trained on the other three types only, and $h$ is removed from the validation mixture used to select the epoch. This \emph{held out augmentation} is tested on $h$ against augmentation that saw $h$, the clean CNN, and the clean CNN on filtered input, all retrained in the same run. For a CNN with global pooling and embedding $e(x)$, the \emph{stability} under a corruption $c$ is the mean cosine similarity between $e(x)$ and $e(c(x))$ over test windows.
+
+\section{Controlled study: results}
+\subsection{A filter repairs the fault it models}
+\label{sec:grid}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_grid.pdf}
+\caption{1D-CNN accuracy versus severity for the unfiltered input and a representative filter per fault (rows: datasets; columns: faults). Bars at level~3 are 95\% bootstrap intervals over test subjects. Every fault except missing samples has a filter that repairs most of the loss; for drift it is a filter that removes the slow offset, not a smoother or a Kalman model.}
+\label{fig:grid}
+\end{figure*}
+\begin{table}[t]
+\caption{1D-CNN accuracy (\%) on clean data and at the severe level, for the unfiltered input, the best Kalman model and the filters matched to each fault. Best per fault and dataset in bold.}
+\label{tab:severe}
+\centering\small\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{llrrrr}
+\toprule
+Fault & Filter & UCI & MS & WISDM & PAMAP2 \\
+\midrule
+Clean & None & 91.1 & 86.9 & 81.1 & 59.8 \\
+ & Median baseline & 91.0 & 87.2 & 81.0 & 59.2 \\
+ & Highpass & 82.1 & 82.5 & 75.8 & 62.7 \\
+\midrule
+Noise & None & 55.7 & 31.3 & 35.4 & 43.3 \\
+ & Butterworth & 81.6 & 38.1 & 43.6 & \textbf{56.0} \\
+ & Adaptive KF & 79.2 & 66.5 & 46.5 & 53.3 \\
+ & RTS smoother & \textbf{86.5} & \textbf{77.3} & \textbf{47.0} & 49.9 \\
+\midrule
+Drift & None & 51.9 & 31.0 & 52.5 & 31.0 \\
+ & Best KF model & 56.8 & 39.3 & 60.6 & 35.3 \\
+ & Detrend & 69.9 & 54.4 & 62.3 & 34.9 \\
+ & Median baseline & 70.2 & \textbf{56.6} & 69.0 & 38.0 \\
+ & Highpass & \textbf{74.1} & 36.3 & \textbf{70.5} & \textbf{55.2} \\
+\midrule
+Spikes & None & 71.7 & 67.1 & 68.7 & 51.0 \\
+ & Adaptive KF & 90.6 & \textbf{89.4} & 74.0 & 59.1 \\
+ & Hampel & \textbf{91.0} & 87.7 & \textbf{80.6} & \textbf{60.0} \\
+\midrule
+Missing & None & 84.9 & 83.2 & 65.7 & 53.5 \\
+ & Interpolation & 87.7 & 78.7 & 67.5 & 53.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Each fault except missing samples has a filter that repairs it, and the right filter is the one whose model matches the fault, not the most elaborate one (Fig.~\ref{fig:grid}, Table~\ref{tab:severe}). Under severe noise the RTS smoother lifts the 1D-CNN from 55.7\% to 86.5\% on UCI-HAR and from 31.3\% to 77.3\% on MotionSense; under spikes the Hampel filter restores UCI-HAR to within 1\pts of clean. Drift is the instructive case. Every smoother preserves it, because it is slow, and so does every Kalman model: the best one, including the bias model that represents drift as a state, improves at most 8.3\pts. Filters that remove the slow offset repair it: median baseline removal recovers 16.5--25.6\pts on the first three datasets at no clean cost, and a highpass filter recovers 24.2\pts on PAMAP2. On the first three datasets the highpass filter also discards gravity and costs 4.4--9.0\pts of clean accuracy, so which drift filter matches depends on the data. Filters often hurt when they do not match: of 585 paired comparisons per dataset, 227--349 are significant and 127--196 of those are losses.
+
+\subsection{Augmentation does not transfer to unseen faults}
+\label{sec:heldout}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_heldout.pdf}
+\caption{Accuracy at the severe level on the fault $h$ left out of training (columns), per dataset (rows). Held out augmentation (trained on the other three faults) is compared with augmentation that saw $h$, with the CNN trained on clean data, and with the clean CNN behind a filter that is not trained on any fault (adaptive Kalman filter; the DSP chain for drift). Bars are 95\% bootstrap intervals over test subjects.}
+\label{fig:heldout}
+\end{figure*}
+\begin{table}[t]
+\caption{1D-CNN accuracy (\%) at the severe level on the held out fault $h$. Aug.\ w/o $h$: augmentation trained on the other three faults. Filter: the clean CNN behind the adaptive Kalman filter (noise, spikes, missing) or the classical DSP chain (drift); neither is trained on any fault.}
+\label{tab:heldout}
+\centering\small\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Data & $h$ & Clean & Filter & Aug.\ w/o $h$ & Aug.\ with $h$ & DAE w/o $h$ \\
+\midrule
+UCI & Noise & 57.6 & 78.7 & 66.9 & 88.4 & 58.2 \\
+ & Drift & 49.9 & 57.3 & 51.0 & 80.0 & 53.4 \\
+ & Spikes & 76.8 & 90.3 & 90.5 & 91.2 & 83.4 \\
+ & Missing & 86.6 & 83.9 & 83.4 & 89.2 & 85.2 \\
+\midrule
+MS & Noise & 36.4 & 66.6 & 47.9 & 76.4 & 43.1 \\
+ & Drift & 31.7 & 51.9 & 30.5 & 65.6 & 37.6 \\
+ & Spikes & 65.9 & 89.8 & 87.4 & 84.3 & 74.7 \\
+ & Missing & 84.4 & 86.4 & 83.5 & 84.2 & 82.0 \\
+\midrule
+WISDM & Noise & 36.4 & 46.8 & 42.9 & 66.2 & 39.1 \\
+ & Drift & 50.1 & 70.3 & 50.5 & 64.5 & 44.0 \\
+ & Spikes & 69.2 & 73.8 & 72.4 & 76.6 & 73.6 \\
+ & Missing & 63.7 & 66.1 & 59.4 & 72.2 & 59.4 \\
+\midrule
+PAMAP2 & Noise & 43.7 & 54.3 & 50.4 & 58.7 & 46.6 \\
+ & Drift & 33.4 & 41.0 & 30.8 & 38.2 & 34.4 \\
+ & Spikes & 51.8 & 60.0 & 62.5 & 63.0 & 57.8 \\
+ & Missing & 53.9 & 55.5 & 56.0 & 58.4 & 54.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Robustness bought by augmentation is largely specific to the faults seen in training (Table~\ref{tab:heldout}, Fig.~\ref{fig:heldout}). Leaving noise out of training costs 21.4, 28.6, 23.3 and 8.3\pts on severe noise, and leaving drift out costs 28.9, 35.1, 14.0 and 7.4\pts on severe drift (all significant). Held out augmentation still beats the undefended CNN under noise by 6.4--11.4\pts, but under drift it is no better: the difference is $-1.2$ to $+1.1$\pts with intervals that include zero on three datasets, and $-2.6$\pts on PAMAP2. Spikes are the exception, covered by robustness learned from the other faults. The learned denoiser behaves like augmentation. A filter needs no examples of the fault: under unseen drift, the filter chain beats held out augmentation by 6.3, 21.4, 19.8 and 10.2\pts (all significant), and under unseen noise the adaptive Kalman filter beats it on UCI-HAR and MotionSense (11.8 and 18.7\pts) but not significantly on the other two.
+
+\subsection{Augmentation with a matched filter}
+\label{sec:combo}
+\begin{table}[t]
+\caption{1D-CNN accuracy (\%) at the severe level on the fault $h$ held out of augmentation. Filter: RTS smoother for noise, median baseline removal followed by RTS for drift. All models are retrained in the same run.}
+\label{tab:combo}
+\centering\small\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Data & $h$ & Clean & Filter & Aug.\ w/o $h$ & \shortstack{Aug.\ w/o $h$\\+ filter} & Aug.\ with $h$ \\
+\midrule
+UCI & Noise & 54.5 & 86.6 & 69.5 & 87.7 & 89.7 \\
+ & Drift & 48.8 & 69.5 & 55.4 & 76.5 & 80.5 \\
+MS & Noise & 28.2 & 77.0 & 53.9 & 65.3 & 81.5 \\
+ & Drift & 28.3 & 59.0 & 31.0 & 62.7 & 67.7 \\
+WISDM & Noise & 36.2 & 47.9 & 44.4 & 47.6 & 61.3 \\
+ & Drift & 54.2 & 64.4 & 55.0 & 67.4 & 66.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+If augmentation covers the expected faults and a filter covers those that match its model, the two should combine. Retraining held out augmentation behind the matched filter confirms this for drift (Table~\ref{tab:combo}). Baseline removal followed by RTS adds 21.1, 31.7 and 12.4\pts to held out augmentation on unseen drift (all significant), beats the filter alone by 3.0--6.9\pts, and matches augmentation that saw drift on WISDM. Under unseen noise the RTS smoother adds 18.2 and 11.4\pts on two datasets, but the filter does all the work: the combination is no better than the filter alone, and on MotionSense it is 11.6\pts worse. No front end costs significant clean accuracy.
+
+\subsection{Embedding stability explains both defences}
+\label{sec:mech}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_invariance.pdf}
+\caption{Accuracy versus embedding stability (cosine similarity between clean and corrupted embeddings) for every model of the held out experiment at every severity, coloured by fault. Spearman $\rho$ per dataset in the panel titles.}
+\label{fig:inv}
+\end{figure}
+Across all models of the held out experiment and all severities, accuracy tracks embedding stability (Fig.~\ref{fig:inv}): Spearman's $\rho$ is 0.64, 0.72, 0.74 and 0.79 on the four datasets, 0.89--0.95 within noise and 0.64--0.90 within drift. A filter stabilises the embedding by removing the fault before the network sees it; augmentation does so by teaching the network to map the fault to the same embedding, which it does only for faults like those it was shown. On UCI-HAR under severe drift, augmentation that saw drift keeps a similarity of 0.87, held out augmentation 0.68, and the undefended CNN 0.66. The relation is weak for spikes ($\rho=0.05$--$0.33$), which move the embedding little even when they change the prediction. A Kalman recursion moved inside the network (on the feature map, the pooled embedding or the logits) gave effects that changed sign between datasets, and a search over 42 full pipelines selected augmentation with an HMM smoother on every dataset; we omit these for space.
+
+\section{Real faults, with predictions fixed in advance}
+\label{sec:realfaults}
+The controlled study suggests a rule: augmentation will not cover a fault it did not see, a filter whose model matches the fault will, and both act through embedding stability. We tested this on two real faults. For each, predictions with numeric thresholds were committed to the code repository, with a git tag, before the experiment ran; every prediction is reported as supported or not, and analysis choices made after freezing were recorded before results existed.
+
+\subsection{A wearable fault: a left handed subject}
+\label{sec:real}
+\begin{table}[t]
+\caption{PAMAP2, 1D-CNN accuracy (\%) per test subject, seeds 0--2, all variants trained in the same run. Subject 108 is the only left handed participant; every training subject is right handed. Predictions H1--H5 were frozen before this run.}
+\label{tab:real}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Variant & 102 & 105 & 108 \\
+\midrule
+Undefended & 63.0 & 76.2 & 38.5 \\
+Hand sensor as magnitudes & 70.3 & 79.0 & 36.4 \\
+All sensors as magnitudes & 73.1 & 80.5 & \textbf{84.2} \\
+Augmentation: random axis flips & 73.5 & 83.8 & 51.3 \\
+Augmentation: random rotations & 63.9 & 78.8 & 37.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+PAMAP2's wrist sensor is worn on the dominant hand, and test subject 108 is the only left handed participant. The networks reach 61.9--79.7\% on the two right handed test subjects but 37.0--40.0\% on subject 108, while a Random Forest on handcrafted features reaches 91.7\%. Orientation does not change the magnitude of acceleration or angular rate, so replacing a sensor's axes by their magnitudes is a physical prior that needs no example of the fault. We predicted that this prior applied to the hand sensor would raise subject 108 by at least 10\pts (H1) without costing the right handed subjects more than 3\pts (H2) and would halve the gap between them (H5); that augmentation with random sign flips of the hand axes, which includes mirror images, would help by 10\pts (H3); and that augmentation with random rotations, which cannot produce a mirror image, would not (H4). Rotation augmentation did not help (H4 supported), flip augmentation did (+12.8\pts, H3), and the prior cost nothing (H2). The hand prior alone failed (H1, H5 not supported): the fault is not confined to the hand. The same prior on all three sensors, a variant run in the same experiment but not covered by a prediction, raised subject 108 from 38.5\% to 84.2\% (Table~\ref{tab:real}), which suggests this subject wore every sensor differently.
+
+\subsection{A different field: Mars like dust on raw Raman spectra}
+\label{sec:raman}
+\begin{table}[t]
+\caption{MLROD raw Raman spectra, 1D CNN, mean of 3 seeds. Accuracy (\%) on clean and dusty rock slabs, and the dust drop $\Delta$ (clean minus dusty); $\Delta_m$ compares the same seven minerals with the same weights. ALS: asymmetric least squares baseline removal.}
+\label{tab:raman}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Defence & Clean & Dusty & $\Delta$ & $\Delta_m$ \\
+\midrule
+Undefended & 70.3 & 44.7 & 25.6 & 27.5 \\
+Despiking & 71.4 & 43.9 & 27.5 & 28.5 \\
+Savitzky--Golay & 77.1 & 42.8 & 34.3 & 31.3 \\
+ALS baseline removal & 67.5 & 38.4 & 29.1 & 27.1 \\
+Standard chain & 73.0 & 44.1 & 28.9 & 29.4 \\
+Kalman, fixed & 70.8 & 42.0 & 28.8 & 31.7 \\
+Kalman, adaptive & 66.7 & 45.7 & \textbf{21.0} & \textbf{24.1} \\
+Kalman, RTS & 72.6 & 41.6 & 31.0 & 28.1 \\
+Aug., all families & 76.4 & \textbf{51.5} & 24.9 & 24.5 \\
+Aug., no background & 78.5 & 46.8 & 31.7 & 27.7 \\
+Aug., no background + ALS & 75.5 & 48.0 & 27.5 & 26.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+MLROD~\cite{berlanga2022} contains raw Raman spectra, with no cosmic ray removal or baseline correction, of 12 minerals and 3 mixtures (81,310 training and 9,031 validation spectra, the latter taken as one contiguous block per measurement map), and test spectra of a granite and a gabbro slab measured clean (19,980) and under about 50\% basaltic dust that mimics the Martian surface (14,923; a further 4,817 that the authors labelled unknown are excluded). Dust is a real fault absent from all training data. Spectra are interpolated to a common grid of 1,024 points (141--1100\,cm$^{-1}$) and scaled per spectrum to $[0,1]$. Defences mirror the wearable study: the field's despiking, Savitzky--Golay smoothing~\cite{savitzky1964} and ALS baseline removal~\cite{eilers2005}, their standard chain, our Kalman models, and augmentation with four families (noise, smooth background, spikes, contrast) or without background, alone or behind ALS. Filter parameters and epochs are chosen on clean validation spectra.
+
+Taking dust to act mainly as an added background, we predicted that dust would cost the undefended model at least 5\pts; that augmentation without background would keep most of the drop; that full augmentation and ALS would each halve it, with ALS beating every Kalman model on dusty spectra; that ALS would cost at most 2\pts of clean accuracy; and that embedding similarity to the training class mean would track accuracy with $\rho\geq0.5$. The fault is real and large (Table~\ref{tab:raman}): dust costs the undefended model 25.6\pts. Augmentation that never saw a background fault did not cover it ($\Delta=31.7$, supported), and similarity to the class mean tracked accuracy across defences, dust levels and background strata ($\rho=0.75$, supported). Every prediction that a filter would rescue the dust fault failed. ALS made dusty accuracy worse (38.4\% vs.\ 44.7\%) and cost 2.8\pts of clean accuracy; full augmentation barely reduced the drop (24.9); and the adaptive Kalman filter, not ALS, had the smallest drop (21.0). The verdicts are the same under $\Delta_m$. Of the remaining predictions, smoothing did reduce the loss of accuracy at low signal to noise ratio (supported), ALS in front of augmentation was no worse than either part (supported), while accuracy was not insensitive to the number of cosmic rays and the predicted order of failure points along the background index did not hold (both not supported). Our physical model of the fault was wrong: in these spectra dust lowers the signal and changes relative band heights more than it adds a background, so the filter we called matched was not. Two further caveats apply: clean slab accuracy (about 70\%) is far below validation accuracy (above 99\%), so pure mineral samples already differ strongly from rock slabs, and results vary between seeds by up to 24\pts for single defences.
+
+\section{Discussion}
+The two defences differ in where their knowledge comes from. A filter carries an explicit model of the signal and the fault, so it works on any fault that fits the model and on none that does not. Augmentation carries an implicit model learned from the faults it was shown, more accurate on those faults and silent on others. Both succeed exactly when they keep the representation of a corrupted input close to that of the clean one. Across the controlled study and both real faults, two parts of this account held: learned robustness did not cover a fault absent from training, and embedding stability tracked accuracy. The third part, that a matched filter covers the unseen fault, held only when we had the fault's physics right: for synthetic drift, for the orientation of a wearable once applied to every sensor, and not for dust, where our assumed match removed signal instead. The practical rule is therefore narrower than ``filter what you cannot anticipate'': train on the faults you expect, monitor embedding stability, which needs no labels, to detect inputs the model was not prepared for, and add a physical prior only for faults whose mechanism you can state and check.
+
+\section{Limitations}
+The controlled faults are synthetic and applied one at a time. Each real fault comes from one source: a single left handed subject among three PAMAP2 test subjects, and two dusty rock slabs. The Raman study uses one network; the published Raman classifiers have not yet been evaluated under the same protocol. Training on the GPU is not bitwise reproducible: rerunning the unfiltered wearable grid with the same seeds changed MotionSense accuracies by up to 3.4\pts, and Raman results varied strongly between seeds, so small differences should be read with care. The stability analysis is correlational.
+
+\section{Conclusion}
+Corruption augmentation makes sensor classifiers robust to the faults they are trained on and to little else: on wearable faults held out of training, on a left handed subject and on Mars like dust, it did not cover the unseen fault. Embedding stability tracked accuracy throughout. A physical prior placed in front of the model recovered unseen drift and the mounting fault, but failed on dust when our model of the fault was wrong. The predictions, their frozen versions and all code are released, including the ones that failed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

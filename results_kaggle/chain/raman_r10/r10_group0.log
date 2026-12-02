@@ -1,0 +1,314 @@
+tuned: {'despike': {'k': 6.0}, 'savgol': {'window': 21, 'order': 3}, 'als': {'lam': 10000.0, 'p': 0.01}, 'kf_fixed': {'q': 0.001, 'r': 0.01}, 'kf_adaptive': {'q': 0.0001, 'alpha': 1.0}, 'kf_rts': {'q': 0.001, 'alpha': 1.0}}
+    s0 deepcnn none        epoch  1/40 val_acc=0.9996 best=0.9996
+    s0 deepcnn none        epoch  5/40 val_acc=0.9997 best=0.9997
+    s0 deepcnn none        epoch 10/40 val_acc=0.9991 best=1.0000
+    s0 deepcnn none        epoch 15/40 val_acc=0.9999 best=1.0000
+    s0 deepcnn none        early stop at epoch 17 (best 7)
+  seed 0 deepcnn     none           val=1.0000 clean=0.9292 dusty=0.5674 (157s)
+    s0 sanet none          epoch  1/40 val_acc=0.9992 best=0.9992
+    s0 sanet none          epoch  5/40 val_acc=0.9999 best=0.9999
+    s0 sanet none          epoch 10/40 val_acc=0.9999 best=0.9999
+    s0 sanet none          early stop at epoch 14 (best 4)
+  seed 0 sanet       none           val=0.9999 clean=0.9577 dusty=0.5807 (457s)
+    s0 ramannet none       epoch  1/40 val_acc=0.9904 best=0.9904
+    s0 ramannet none       epoch  5/40 val_acc=0.9942 best=0.9947
+    s0 ramannet none       epoch 10/40 val_acc=0.9966 best=0.9966
+    s0 ramannet none       epoch 15/40 val_acc=0.9965 best=0.9972
+    s0 ramannet none       epoch 20/40 val_acc=0.9957 best=0.9975
+    s0 ramannet none       epoch 25/40 val_acc=0.9955 best=0.9975
+    s0 ramannet none       early stop at epoch 27 (best 17)
+  seed 0 ramannet    none           val=0.9975 clean=0.9377 dusty=0.5441 (956s)
+    s0 resnet none         epoch  1/30 val_acc=0.9993 best=0.9993
+    s0 resnet none         epoch  5/30 val_acc=0.9990 best=0.9999
+    s0 resnet none         early stop at epoch 8 (best 3)
+  seed 0 resnet      none           val=0.9999 clean=0.8969 dusty=0.6213 (1411s)
+    s0 deepcnn als         epoch  1/40 val_acc=0.9996 best=0.9996
+    s0 deepcnn als         epoch  5/40 val_acc=0.9999 best=0.9999
+    s0 deepcnn als         epoch 10/40 val_acc=0.9999 best=1.0000
+    s0 deepcnn als         epoch 15/40 val_acc=1.0000 best=1.0000
+    s0 deepcnn als         early stop at epoch 17 (best 7)
+  seed 0 deepcnn     als            val=1.0000 clean=0.8432 dusty=0.5892 (1722s)
+    s0 sanet als           epoch  1/40 val_acc=0.9981 best=0.9981
+    s0 sanet als           epoch  5/40 val_acc=0.9993 best=0.9997
+    s0 sanet als           epoch 10/40 val_acc=0.9998 best=0.9999
+    s0 sanet als           epoch 15/40 val_acc=0.9998 best=0.9999
+    s0 sanet als           early stop at epoch 17 (best 7)
+  seed 0 sanet       als            val=0.9999 clean=0.9723 dusty=0.6077 (2081s)
+    s0 ramannet als        epoch  1/40 val_acc=0.9897 best=0.9897
+    s0 ramannet als        epoch  5/40 val_acc=0.9938 best=0.9945
+    s0 ramannet als        epoch 10/40 val_acc=0.9959 best=0.9959
+    s0 ramannet als        epoch 15/40 val_acc=0.9960 best=0.9968
+    s0 ramannet als        epoch 20/40 val_acc=0.9958 best=0.9968
+    s0 ramannet als        epoch 25/40 val_acc=0.9963 best=0.9972
+    s0 ramannet als        epoch 30/40 val_acc=0.9971 best=0.9973
+    s0 ramannet als        epoch 35/40 val_acc=0.9978 best=0.9978
+    s0 ramannet als        epoch 40/40 val_acc=0.9963 best=0.9978
+  seed 0 ramannet    als            val=0.9978 clean=0.9115 dusty=0.6070 (2841s)
+    s0 resnet als          epoch  1/30 val_acc=0.9991 best=0.9991
+    s0 resnet als          epoch  5/30 val_acc=0.9993 best=0.9999
+    s0 resnet als          early stop at epoch 7 (best 2)
+  seed 0 resnet      als            val=0.9999 clean=0.9348 dusty=0.6804 (3257s)
+    s0 deepcnn aug_full    epoch  1/40 val_acc=0.9996 best=0.9996
+    s0 deepcnn aug_full    epoch  5/40 val_acc=0.9997 best=0.9998
+    s0 deepcnn aug_full    epoch 10/40 val_acc=0.9998 best=0.9999
+    s0 deepcnn aug_full    epoch 15/40 val_acc=0.9999 best=0.9999
+    s0 deepcnn aug_full    early stop at epoch 18 (best 8)
+  seed 0 deepcnn     aug_full       val=0.9999 clean=0.8745 dusty=0.6144 (3426s)
+    s0 sanet aug_full      epoch  1/40 val_acc=0.9941 best=0.9941
+    s0 sanet aug_full      epoch  5/40 val_acc=0.9999 best=0.9999
+    s0 sanet aug_full      epoch 10/40 val_acc=0.9999 best=0.9999
+    s0 sanet aug_full      early stop at epoch 13 (best 3)
+  seed 0 sanet       aug_full       val=0.9999 clean=0.7786 dusty=0.6387 (3720s)
+    s0 ramannet aug_full   epoch  1/40 val_acc=0.9904 best=0.9904
+    s0 ramannet aug_full   epoch  5/40 val_acc=0.9937 best=0.9944
+    s0 ramannet aug_full   epoch 10/40 val_acc=0.9962 best=0.9962
+    s0 ramannet aug_full   epoch 15/40 val_acc=0.9952 best=0.9968
+    s0 ramannet aug_full   epoch 20/40 val_acc=0.9951 best=0.9968
+    s0 ramannet aug_full   epoch 25/40 val_acc=0.9971 best=0.9980
+    s0 ramannet aug_full   epoch 30/40 val_acc=0.9966 best=0.9980
+    s0 ramannet aug_full   early stop at epoch 31 (best 21)
+  seed 0 ramannet    aug_full       val=0.9980 clean=0.8656 dusty=0.6001 (4291s)
+    s0 resnet aug_full     epoch  1/30 val_acc=0.9993 best=0.9993
+    s0 resnet aug_full     epoch  5/30 val_acc=0.9997 best=0.9997
+    s0 resnet aug_full     epoch 10/30 val_acc=0.9975 best=0.9999
+    s0 resnet aug_full     early stop at epoch 11 (best 6)
+  seed 0 resnet      aug_full       val=0.9999 clean=0.7814 dusty=0.6218 (4905s)
+    s0 deepcnn aug_wobg    epoch  1/40 val_acc=0.9996 best=0.9996
+    s0 deepcnn aug_wobg    epoch  5/40 val_acc=0.9998 best=0.9998
+    s0 deepcnn aug_wobg    epoch 10/40 val_acc=0.9998 best=0.9999
+    s0 deepcnn aug_wobg    epoch 15/40 val_acc=0.9998 best=0.9999
+    s0 deepcnn aug_wobg    early stop at epoch 16 (best 6)
+  seed 0 deepcnn     aug_wobg       val=0.9999 clean=0.9556 dusty=0.6324 (5043s)
+    s0 sanet aug_wobg      epoch  1/40 val_acc=0.9929 best=0.9929
+    s0 sanet aug_wobg      epoch  5/40 val_acc=0.9998 best=0.9999
+    s0 sanet aug_wobg      epoch 10/40 val_acc=0.9997 best=0.9999
+    s0 sanet aug_wobg      early stop at epoch 14 (best 4)
+  seed 0 sanet       aug_wobg       val=0.9999 clean=0.7944 dusty=0.6281 (5341s)
+    s0 ramannet aug_wobg   epoch  1/40 val_acc=0.9904 best=0.9904
+    s0 ramannet aug_wobg   epoch  5/40 val_acc=0.9947 best=0.9963
+    s0 ramannet aug_wobg   epoch 10/40 val_acc=0.9952 best=0.9963
+    s0 ramannet aug_wobg   epoch 15/40 val_acc=0.9961 best=0.9973
+    s0 ramannet aug_wobg   epoch 20/40 val_acc=0.9966 best=0.9973
+    s0 ramannet aug_wobg   epoch 25/40 val_acc=0.9973 best=0.9976
+    s0 ramannet aug_wobg   epoch 30/40 val_acc=0.9971 best=0.9984
+    s0 ramannet aug_wobg   epoch 35/40 val_acc=0.9971 best=0.9984
+    s0 ramannet aug_wobg   early stop at epoch 38 (best 28)
+  seed 0 ramannet    aug_wobg       val=0.9984 clean=0.8603 dusty=0.5971 (6055s)
+    s0 resnet aug_wobg     epoch  1/30 val_acc=0.9993 best=0.9993
+    s0 resnet aug_wobg     epoch  5/30 val_acc=0.9976 best=0.9998
+    s0 resnet aug_wobg     epoch 10/30 val_acc=0.9996 best=0.9999
+    s0 resnet aug_wobg     early stop at epoch 11 (best 6)
+  seed 0 resnet      aug_wobg       val=0.9999 clean=0.9078 dusty=0.6364 (6678s)
+seed 0: wrote /kaggle/working/results_raman_r10/pred_deepcnn_seed0.npz
+seed 0: wrote /kaggle/working/results_raman_r10/pred_sanet_seed0.npz
+seed 0: wrote /kaggle/working/results_raman_r10/pred_ramannet_seed0.npz
+seed 0: wrote /kaggle/working/results_raman_r10/pred_resnet_seed0.npz
+    s1 deepcnn none        epoch  1/40 val_acc=0.9994 best=0.9994
+    s1 deepcnn none        epoch  5/40 val_acc=0.9998 best=1.0000
+    s1 deepcnn none        epoch 10/40 val_acc=0.9999 best=1.0000
+    s1 deepcnn none        early stop at epoch 14 (best 4)
+  seed 1 deepcnn     none           val=1.0000 clean=0.9906 dusty=0.5810 (6791s)
+    s1 sanet none          epoch  1/40 val_acc=0.9986 best=0.9986
+    s1 sanet none          epoch  5/40 val_acc=0.9994 best=0.9997
+    s1 sanet none          epoch 10/40 val_acc=0.9997 best=1.0000
+    s1 sanet none          epoch 15/40 val_acc=0.9999 best=1.0000
+    s1 sanet none          early stop at epoch 16 (best 6)
+  seed 1 sanet       none           val=1.0000 clean=0.9554 dusty=0.6275 (7140s)
+    s1 ramannet none       epoch  1/40 val_acc=0.9932 best=0.9932
+    s1 ramannet none       epoch  5/40 val_acc=0.9965 best=0.9965
+    s1 ramannet none       epoch 10/40 val_acc=0.9965 best=0.9965
+    s1 ramannet none       epoch 15/40 val_acc=0.9971 best=0.9971
+    s1 ramannet none       epoch 20/40 val_acc=0.9971 best=0.9975
+    s1 ramannet none       epoch 25/40 val_acc=0.9975 best=0.9977
+    s1 ramannet none       epoch 30/40 val_acc=0.9966 best=0.9978
+    s1 ramannet none       epoch 35/40 val_acc=0.9979 best=0.9979
+    s1 ramannet none       epoch 40/40 val_acc=0.9977 best=0.9979
+  seed 1 ramannet    none           val=0.9979 clean=0.9740 dusty=0.5587 (7889s)
+    s1 resnet none         epoch  1/30 val_acc=0.9984 best=0.9984
+    s1 resnet none         epoch  5/30 val_acc=0.9998 best=0.9998
+    s1 resnet none         epoch 10/30 val_acc=0.9999 best=1.0000
+    s1 resnet none         early stop at epoch 12 (best 7)
+  seed 1 resnet      none           val=1.0000 clean=0.9576 dusty=0.6164 (8549s)
+    s1 deepcnn als         epoch  1/40 val_acc=0.9992 best=0.9992
+    s1 deepcnn als         epoch  5/40 val_acc=0.9990 best=0.9999
+    s1 deepcnn als         epoch 10/40 val_acc=0.9997 best=0.9999
+    s1 deepcnn als         epoch 15/40 val_acc=0.9997 best=1.0000
+    s1 deepcnn als         epoch 20/40 val_acc=1.0000 best=1.0000
+    s1 deepcnn als         early stop at epoch 21 (best 11)
+  seed 1 deepcnn     als            val=1.0000 clean=0.8459 dusty=0.6041 (8896s)
+    s1 sanet als           epoch  1/40 val_acc=0.9996 best=0.9996
+    s1 sanet als           epoch  5/40 val_acc=0.9999 best=0.9999
+    s1 sanet als           epoch 10/40 val_acc=0.9996 best=0.9999
+    s1 sanet als           early stop at epoch 13 (best 3)
+  seed 1 sanet       als            val=0.9999 clean=0.8321 dusty=0.6501 (9174s)
+    s1 ramannet als        epoch  1/40 val_acc=0.9922 best=0.9922
+    s1 ramannet als        epoch  5/40 val_acc=0.9952 best=0.9952
+    s1 ramannet als        epoch 10/40 val_acc=0.9969 best=0.9969
+    s1 ramannet als        epoch 15/40 val_acc=0.9972 best=0.9972
+    s1 ramannet als        epoch 20/40 val_acc=0.9962 best=0.9972
+    s1 ramannet als        epoch 25/40 val_acc=0.9959 best=0.9972
+    s1 ramannet als        early stop at epoch 25 (best 15)
+  seed 1 ramannet    als            val=0.9972 clean=0.8480 dusty=0.5747 (9639s)
+    s1 resnet als          epoch  1/30 val_acc=0.9997 best=0.9997
+    s1 resnet als          epoch  5/30 val_acc=0.9994 best=0.9999
+    s1 resnet als          early stop at epoch 9 (best 4)
+  seed 1 resnet      als            val=0.9999 clean=0.9586 dusty=0.6243 (10146s)
+    s1 deepcnn aug_full    epoch  1/40 val_acc=0.9994 best=0.9994
+    s1 deepcnn aug_full    epoch  5/40 val_acc=0.9999 best=0.9999
+    s1 deepcnn aug_full    epoch 10/40 val_acc=1.0000 best=1.0000
+    s1 deepcnn aug_full    epoch 15/40 val_acc=0.9998 best=1.0000
+    s1 deepcnn aug_full    early stop at epoch 16 (best 6)
+  seed 1 deepcnn     aug_full       val=1.0000 clean=0.9521 dusty=0.6051 (10300s)
+    s1 sanet aug_full      epoch  1/40 val_acc=0.9993 best=0.9993
+    s1 sanet aug_full      epoch  5/40 val_acc=0.9999 best=0.9999
+    s1 sanet aug_full      epoch 10/40 val_acc=0.9999 best=1.0000
+    s1 sanet aug_full      epoch 15/40 val_acc=0.9999 best=1.0000
+    s1 sanet aug_full      early stop at epoch 16 (best 6)
+  seed 1 sanet       aug_full       val=1.0000 clean=0.8200 dusty=0.6229 (10651s)
+    s1 ramannet aug_full   epoch  1/40 val_acc=0.9932 best=0.9932
+    s1 ramannet aug_full   epoch  5/40 val_acc=0.9955 best=0.9955
+    s1 ramannet aug_full   epoch 10/40 val_acc=0.9965 best=0.9965
+    s1 ramannet aug_full   epoch 15/40 val_acc=0.9961 best=0.9975
+    s1 ramannet aug_full   epoch 20/40 val_acc=0.9971 best=0.9978
+    s1 ramannet aug_full   epoch 25/40 val_acc=0.9969 best=0.9981
+    s1 ramannet aug_full   epoch 30/40 val_acc=0.9979 best=0.9981
+    s1 ramannet aug_full   epoch 35/40 val_acc=0.9979 best=0.9984
+    s1 ramannet aug_full   epoch 40/40 val_acc=0.9983 best=0.9984
+  seed 1 ramannet    aug_full       val=0.9984 clean=0.8013 dusty=0.6172 (11404s)
+    s1 resnet aug_full     epoch  1/30 val_acc=0.9984 best=0.9984
+    s1 resnet aug_full     epoch  5/30 val_acc=0.9998 best=0.9999
+    s1 resnet aug_full     early stop at epoch 7 (best 2)
+  seed 1 resnet      aug_full       val=0.9999 clean=0.8237 dusty=0.6129 (11811s)
+    s1 deepcnn aug_wobg    epoch  1/40 val_acc=0.9994 best=0.9994
+    s1 deepcnn aug_wobg    epoch  5/40 val_acc=1.0000 best=1.0000
+    s1 deepcnn aug_wobg    epoch 10/40 val_acc=1.0000 best=1.0000
+    s1 deepcnn aug_wobg    early stop at epoch 14 (best 4)
+  seed 1 deepcnn     aug_wobg       val=1.0000 clean=0.9523 dusty=0.6150 (11935s)
+    s1 sanet aug_wobg      epoch  1/40 val_acc=0.9997 best=0.9997
+    s1 sanet aug_wobg      epoch  5/40 val_acc=0.9996 best=0.9999
+    s1 sanet aug_wobg      epoch 10/40 val_acc=0.9999 best=0.9999
+    s1 sanet aug_wobg      epoch 15/40 val_acc=0.9998 best=1.0000
+    s1 sanet aug_wobg      epoch 20/40 val_acc=0.9998 best=1.0000
+    s1 sanet aug_wobg      early stop at epoch 21 (best 11)
+  seed 1 sanet       aug_wobg       val=1.0000 clean=0.9476 dusty=0.6198 (12388s)
+    s1 ramannet aug_wobg   epoch  1/40 val_acc=0.9932 best=0.9932
+    s1 ramannet aug_wobg   epoch  5/40 val_acc=0.9970 best=0.9970
+    s1 ramannet aug_wobg   epoch 10/40 val_acc=0.9980 best=0.9980
+    s1 ramannet aug_wobg   epoch 15/40 val_acc=0.9986 best=0.9986
+    s1 ramannet aug_wobg   epoch 20/40 val_acc=0.9981 best=0.9986
+    s1 ramannet aug_wobg   epoch 25/40 val_acc=0.9983 best=0.9987
+    s1 ramannet aug_wobg   epoch 30/40 val_acc=0.9984 best=0.9987
+    s1 ramannet aug_wobg   epoch 35/40 val_acc=0.9989 best=0.9991
+    s1 ramannet aug_wobg   epoch 40/40 val_acc=0.9991 best=0.9991
+  seed 1 ramannet    aug_wobg       val=0.9991 clean=0.8158 dusty=0.5884 (13192s)
+    s1 resnet aug_wobg     epoch  1/30 val_acc=0.9984 best=0.9984
+    s1 resnet aug_wobg     epoch  5/30 val_acc=0.9996 best=0.9999
+    s1 resnet aug_wobg     epoch 10/30 val_acc=1.0000 best=1.0000
+    s1 resnet aug_wobg     early stop at epoch 11 (best 6)
+  seed 1 resnet      aug_wobg       val=1.0000 clean=0.9686 dusty=0.6487 (13818s)
+seed 1: wrote /kaggle/working/results_raman_r10/pred_deepcnn_seed1.npz
+seed 1: wrote /kaggle/working/results_raman_r10/pred_sanet_seed1.npz
+seed 1: wrote /kaggle/working/results_raman_r10/pred_ramannet_seed1.npz
+seed 1: wrote /kaggle/working/results_raman_r10/pred_resnet_seed1.npz
+    s2 deepcnn none        epoch  1/40 val_acc=0.9997 best=0.9997
+    s2 deepcnn none        epoch  5/40 val_acc=1.0000 best=1.0000
+    s2 deepcnn none        epoch 10/40 val_acc=0.9999 best=1.0000
+    s2 deepcnn none        early stop at epoch 12 (best 2)
+  seed 2 deepcnn     none           val=1.0000 clean=0.9894 dusty=0.5497 (13917s)
+    s2 sanet none          epoch  1/40 val_acc=0.9983 best=0.9983
+    s2 sanet none          epoch  5/40 val_acc=0.9997 best=0.9998
+    s2 sanet none          epoch 10/40 val_acc=1.0000 best=1.0000
+    s2 sanet none          epoch 15/40 val_acc=0.9988 best=1.0000
+    s2 sanet none          early stop at epoch 19 (best 9)
+  seed 2 sanet       none           val=1.0000 clean=0.9619 dusty=0.6184 (14324s)
+    s2 ramannet none       epoch  1/40 val_acc=0.9926 best=0.9926
+    s2 ramannet none       epoch  5/40 val_acc=0.9959 best=0.9959
+    s2 ramannet none       epoch 10/40 val_acc=0.9949 best=0.9966
+    s2 ramannet none       epoch 15/40 val_acc=0.9949 best=0.9971
+    s2 ramannet none       epoch 20/40 val_acc=0.9972 best=0.9973
+    s2 ramannet none       epoch 25/40 val_acc=0.9975 best=0.9983
+    s2 ramannet none       epoch 30/40 val_acc=0.9973 best=0.9983
+    s2 ramannet none       early stop at epoch 34 (best 24)
+  seed 2 ramannet    none           val=0.9983 clean=0.9473 dusty=0.5425 (14970s)
+    s2 resnet none         epoch  1/30 val_acc=0.9997 best=0.9997
+    s2 resnet none         epoch  5/30 val_acc=1.0000 best=1.0000
+    s2 resnet none         epoch 10/30 val_acc=0.9994 best=1.0000
+    s2 resnet none         early stop at epoch 10 (best 5)
+  seed 2 resnet      none           val=1.0000 clean=0.8512 dusty=0.6420 (15528s)
+    s2 deepcnn als         epoch  1/40 val_acc=0.9998 best=0.9998
+    s2 deepcnn als         epoch  5/40 val_acc=1.0000 best=1.0000
+    s2 deepcnn als         epoch 10/40 val_acc=1.0000 best=1.0000
+    s2 deepcnn als         early stop at epoch 13 (best 3)
+  seed 2 deepcnn     als            val=1.0000 clean=0.8215 dusty=0.5884 (15811s)
+    s2 sanet als           epoch  1/40 val_acc=0.9999 best=0.9999
+    s2 sanet als           epoch  5/40 val_acc=0.9998 best=1.0000
+    s2 sanet als           epoch 10/40 val_acc=1.0000 best=1.0000
+    s2 sanet als           early stop at epoch 14 (best 4)
+  seed 2 sanet       als            val=1.0000 clean=0.9873 dusty=0.6277 (16111s)
+    s2 ramannet als        epoch  1/40 val_acc=0.9922 best=0.9922
+    s2 ramannet als        epoch  5/40 val_acc=0.9960 best=0.9960
+    s2 ramannet als        epoch 10/40 val_acc=0.9957 best=0.9967
+    s2 ramannet als        epoch 15/40 val_acc=0.9967 best=0.9972
+    s2 ramannet als        epoch 20/40 val_acc=0.9965 best=0.9981
+    s2 ramannet als        epoch 25/40 val_acc=0.9979 best=0.9986
+    s2 ramannet als        epoch 30/40 val_acc=0.9966 best=0.9986
+    s2 ramannet als        early stop at epoch 32 (best 22)
+  seed 2 ramannet    als            val=0.9986 clean=0.8384 dusty=0.5648 (16728s)
+    s2 resnet als          epoch  1/30 val_acc=0.9993 best=0.9993
+    s2 resnet als          epoch  5/30 val_acc=1.0000 best=1.0000
+    s2 resnet als          early stop at epoch 9 (best 4)
+  seed 2 resnet      als            val=1.0000 clean=0.8784 dusty=0.6617 (17244s)
+    s2 deepcnn aug_full    epoch  1/40 val_acc=0.9997 best=0.9997
+    s2 deepcnn aug_full    epoch  5/40 val_acc=1.0000 best=1.0000
+    s2 deepcnn aug_full    epoch 10/40 val_acc=0.9999 best=1.0000
+    s2 deepcnn aug_full    epoch 15/40 val_acc=1.0000 best=1.0000
+    s2 deepcnn aug_full    early stop at epoch 15 (best 5)
+  seed 2 deepcnn     aug_full       val=1.0000 clean=0.8984 dusty=0.6095 (17391s)
+    s2 sanet aug_full      epoch  1/40 val_acc=0.9978 best=0.9978
+    s2 sanet aug_full      epoch  5/40 val_acc=0.9997 best=0.9999
+    s2 sanet aug_full      epoch 10/40 val_acc=0.9992 best=1.0000
+    s2 sanet aug_full      epoch 15/40 val_acc=0.9997 best=1.0000
+    s2 sanet aug_full      early stop at epoch 16 (best 6)
+  seed 2 sanet       aug_full       val=1.0000 clean=0.8941 dusty=0.6367 (17748s)
+    s2 ramannet aug_full   epoch  1/40 val_acc=0.9926 best=0.9926
+    s2 ramannet aug_full   epoch  5/40 val_acc=0.9965 best=0.9965
+    s2 ramannet aug_full   epoch 10/40 val_acc=0.9965 best=0.9971
+    s2 ramannet aug_full   epoch 15/40 val_acc=0.9982 best=0.9982
+    s2 ramannet aug_full   epoch 20/40 val_acc=0.9972 best=0.9982
+    s2 ramannet aug_full   epoch 25/40 val_acc=0.9982 best=0.9987
+    s2 ramannet aug_full   epoch 30/40 val_acc=0.9976 best=0.9987
+    s2 ramannet aug_full   epoch 35/40 val_acc=0.9983 best=0.9990
+    s2 ramannet aug_full   epoch 40/40 val_acc=0.9984 best=0.9991
+  seed 2 ramannet    aug_full       val=0.9991 clean=0.8004 dusty=0.6276 (18561s)
+    s2 resnet aug_full     epoch  1/30 val_acc=0.9997 best=0.9997
+    s2 resnet aug_full     epoch  5/30 val_acc=0.9999 best=1.0000
+    s2 resnet aug_full     early stop at epoch 8 (best 3)
+  seed 2 resnet      aug_full       val=1.0000 clean=0.8530 dusty=0.6487 (19021s)
+    s2 deepcnn aug_wobg    epoch  1/40 val_acc=0.9997 best=0.9997
+    s2 deepcnn aug_wobg    epoch  5/40 val_acc=0.9999 best=0.9999
+    s2 deepcnn aug_wobg    epoch 10/40 val_acc=0.9994 best=1.0000
+    s2 deepcnn aug_wobg    epoch 15/40 val_acc=0.9999 best=1.0000
+    s2 deepcnn aug_wobg    early stop at epoch 16 (best 6)
+  seed 2 deepcnn     aug_wobg       val=1.0000 clean=0.9925 dusty=0.5922 (19159s)
+    s2 sanet aug_wobg      epoch  1/40 val_acc=0.9993 best=0.9993
+    s2 sanet aug_wobg      epoch  5/40 val_acc=0.9994 best=0.9994
+    s2 sanet aug_wobg      epoch 10/40 val_acc=1.0000 best=1.0000
+    s2 sanet aug_wobg      epoch 15/40 val_acc=0.9996 best=1.0000
+    s2 sanet aug_wobg      early stop at epoch 16 (best 6)
+  seed 2 sanet       aug_wobg       val=1.0000 clean=0.8994 dusty=0.6453 (19500s)
+    s2 ramannet aug_wobg   epoch  1/40 val_acc=0.9926 best=0.9926
+    s2 ramannet aug_wobg   epoch  5/40 val_acc=0.9966 best=0.9966
+    s2 ramannet aug_wobg   epoch 10/40 val_acc=0.9969 best=0.9981
+    s2 ramannet aug_wobg   epoch 15/40 val_acc=0.9977 best=0.9982
+    s2 ramannet aug_wobg   epoch 20/40 val_acc=0.9969 best=0.9982
+    s2 ramannet aug_wobg   early stop at epoch 24 (best 14)
+  seed 2 ramannet    aug_wobg       val=0.9982 clean=0.8156 dusty=0.5988 (19961s)
+    s2 resnet aug_wobg     epoch  1/30 val_acc=0.9997 best=0.9997
+    s2 resnet aug_wobg     epoch  5/30 val_acc=0.9996 best=0.9997
+    s2 resnet aug_wobg     epoch 10/30 val_acc=0.9991 best=0.9999
+    s2 resnet aug_wobg     early stop at epoch 11 (best 6)
+  seed 2 resnet      aug_wobg       val=0.9999 clean=0.9231 dusty=0.6037 (20574s)
+seed 2: wrote /kaggle/working/results_raman_r10/pred_deepcnn_seed2.npz
+seed 2: wrote /kaggle/working/results_raman_r10/pred_sanet_seed2.npz
+seed 2: wrote /kaggle/working/results_raman_r10/pred_ramannet_seed2.npz
+seed 2: wrote /kaggle/working/results_raman_r10/pred_resnet_seed2.npz

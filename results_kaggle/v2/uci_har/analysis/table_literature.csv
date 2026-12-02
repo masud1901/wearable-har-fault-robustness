@@ -1,0 +1,8 @@
+method,pooled_accuracy,subject_accuracy,sd,input,split,note,source
+"Multiclass SVM, Gaussian kernel (Anguita et al., 2013)",96.0,,,561 hand-crafted features,"official 21/9 subjects, 2,947 test windows",features computed from median + 3rd-order Butterworth (20 Hz) filtered signals,published
+"1D convnet (Ronao & Cho, 2016)",94.79,,,raw inertial signals,benchmark test set; split details not stated in the abstract,95.75% with added temporal FFT information,published
+"LSTM-CNN (Xia et al., 2020)",95.78,,,"raw inertial signals, 128-sample windows, 50% overlap","22 training subjects, remaining subjects test (not the official 21/9)",95.80% in their results section; two-layer LSTM then convolutions,published
+1D-CNN (ours),93.19986426874787,92.62356860180411,1.0167394264844636,raw 9-channel windows,official 21/9 subjects; final fit on all 21 training subjects,mean over 5 seeds; pooled = published metric,this work
+CNN-LSTM (ours),91.70003393281304,90.89660951229742,0.78435460603999,raw 9-channel windows,official 21/9 subjects; final fit on all 21 training subjects,mean over 5 seeds; pooled = published metric,this work
+"Random Forest (ours, ~156 features)",93.49847302341365,93.15448105773903,0.1883194696370765,hand-crafted from raw windows,official 21/9 subjects; final fit on all 21 training subjects,mean over 5 seeds; pooled = published metric,this work
+RBF one-vs-rest SVM on 561 official features (ours),95.62266711910418,95.33573890552834,,561 official UCI features,official 21/9 subjects,"params {'estimator__C': 100.0, 'estimator__gamma': 0.0001}; pipeline benchmark",this work
