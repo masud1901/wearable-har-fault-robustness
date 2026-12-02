@@ -1,0 +1,46 @@
+# Handoff: continuing on another computer (written 2026-12-02)
+
+## Get the code
+```
+git clone https://github.com/masud1901/kalman-har-robustness.git      # private repository
+cd kalman-har-robustness
+git checkout heldout-corruption                                        # all recent work; not merged into main
+pip install -r requirements.txt                                        # plus: pandas scikit-learn pytest
+```
+
+## Where the project stands
+Direction since 2026-12-01 (exploratory): how much stress can a deep sensor classifier take, where does it
+break, and can a score warn without labels? Main model: standard 1D ResNet; the small CNN is the comparison.
+
+Latest run, `kalman-har-breakdown` (code `experiments/run_breakdown.py`, `kalmanhar/warn.py`,
+`analysis/analyze_breakdown.py`):
+- finished UCI-HAR (5 seeds), MotionSense (3), WISDM (3), PAMAP2 (1 seed only); cut at Kaggle's 12 h limit;
+- breakdown points and AUROC are usable;
+- **alarm rates and lead times are not**: alarms fire on 34-100% of clean batches (target 5%), because thresholds
+  come from random validation batches instead of per-subject ones.
+
+Next steps:
+1. Fix alarm calibration in `kalmanhar/warn.py` (per-subject validation batches; Frechet reference from separate
+   training embeddings) and save model checkpoints in `experiments/run_breakdown.py`.
+2. Rerun with one Kaggle notebook per dataset; finish PAMAP2.
+3. Raman dusty versus clean check; then optional focal and triplet loss comparison.
+4. ELEC872 report (due Dec 15): check with Dr. Azadeh how the rubric applies to the new focus. CCECE paper
+   (due 25 Jan 2027, 8 pages) is drafted: authors and affiliations still blank, never compiled here.
+
+Documents: `docs/predictions_breakdown.md` (exploratory expectations), `docs/literature_breakdown.md`,
+`docs/predictions_raman.md` and `_notes.md`, `docs/predictions_pamap2_handedness.md` (frozen; git tags
+`predictions-frozen`, `predictions-handedness`).
+
+## Running experiments (Kaggle only; no local training)
+- Install the CLI and put a **new** API token in `~/.kaggle/access_token` (Kaggle: Settings, API). Revoke old tokens.
+- Code reaches notebooks through the private dataset `masud1901/kalman-har-code-bundle`, because the GitHub
+  repository is private. After new commits: `git bundle create repo.bundle heldout-corruption`, upload with
+  `kaggle datasets version`, set `COMMIT` in the notebook to the full hash, then `kaggle kernels push -p kaggle/<name>`.
+- Raman data cache: private dataset `masud1901/mlrod-cache`.
+- Notebooks stop at 12 hours; split long runs.
+
+## Not in git (stays on the original computer unless copied)
+- `report/` : the paper (`report/paper/main.tex`, figures, bibliography) and earlier drafts.
+- `results_kaggle/` : all downloaded results. Most can be re-downloaded from the Kaggle notebook outputs.
+- `data/` : datasets. The wearable ones download with `scripts/download_data.py`. MLROD CSVs needed a manual
+  browser download (CAPTCHA); the processed cache is the Kaggle dataset above.
