@@ -60,3 +60,23 @@ Consecutive windows usually share an activity, and the simplest way to use that 
 | KalmanNet: RNN-computed Kalman gain | revach2022 | state estimation, not HAR |
 | DTS: SVM 90.65% to 93.58% (17 activities) with HMM-type smoothing | suutala2007 | 13 subjects, 4 accelerometers |
 | HMM on top of base models consistently improves; RF+HMM competitive | chan2024capture24 | CAPTURE-24, wrist accelerometer, free living |
+
+## 8. Stress-test study (added 2026-12-02)
+
+Related work for `report/paper_stress/`. Entries are in `report/paper_stress/references.bib`. Read as abstracts, search
+results or metadata only, except where Sections 4 and 7 above already checked them. Read each before submitting.
+
+| Source | What is used | Relation to our study |
+|---|---|---|
+| mohammed2017 | motion artefacts cut F1 strongly; vanilla Kalman filter often worse than noisy data | faults matter; filtering is not automatic |
+| xaviar2024centaur, fan2026mcstn, liu2024wavelet, hamadameen2026 | defences for noisy or missing sensor data | they propose defences; we locate collapse |
+| um2017, iwana2021, salunkhe2024 | augmentation | our augmented regime |
+| turdalyuly2026 | cross-dataset benchmark with synthetic perturbations; no calibration drift or intermittent failures | closest recent benchmark: read it in full |
+| banos2014, stisen2015, tang2026 | placement, device and handling shift | context for PAMAP2 subject 108 |
+| hendrycks2019, mintun2021 | graded corruption benchmarks | design precedent |
+| tian2021, benz2021, medi2024 | class-wise robustness differs (images) | class behaviour is not a new idea |
+| hein2019 | ReLU networks confident far from training data | context for confident collapse |
+
+Not found in this limited search: a time-series **classification** study comparing deep networks and a Random Forest at
+dense severities and reporting which class predictions collapse into. This is not evidence of novelty.
+

@@ -1,0 +1,407 @@
+[{"stream_name":"stderr","time":9.033050319,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":9.033123428,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":10.281903861,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.281942936,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.281949424,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.281954516,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.153862226,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.153901767,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.153907692,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.153912622,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":14.946409073,"data":"warning: remote HEAD refers to nonexistent ref, unable to checkout\n"}
+,{"stream_name":"stderr","time":15.150069599,"data":"warning: remote HEAD refers to nonexistent ref, unable to checkout\n"}
+,{"stream_name":"stderr","time":15.150107407,"data":"\n"}
+,{"stream_name":"stderr","time":15.150112578,"data":"warning: remote HEAD refers to nonexistent ref, unable to checkout\n"}
+,{"stream_name":"stdout","time":15.871621619,"data":"downloading https://www.cis.fordham.edu/wisdm/includes/datasets/latest/WISDM_ar_latest.tar.gz ...\n"}
+,{"stream_name":"stdout","time":15.907820777,"data":"6587914 Stress test v2: per-subject alarm calibration, InceptionTime, DeepConvLSTM and Random Forest, per-job outputs, fast Mahalanobis, research statement\n"}
+,{"stream_name":"stdout","time":15.907857208,"data":"\n"}
+,{"stream_name":"stdout","time":15.907862867,"data":"downloading https://www.cis.fordham.edu/wisdm/includes/datasets/latest/WISDM_ar_latest.tar.gz ...\n"}
+,{"stream_name":"stdout","time":17.099437612,"data":"  11.4 MB\n"}
+,{"stream_name":"stderr","time":17.101195958,"data":"/kaggle/working/repo/scripts/download_data.py:81: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":17.101258487,"data":"  t.extractall(target)\n"}
+,{"stream_name":"stdout","time":17.303199746,"data":"  11.4 MB\n"}
+,{"stream_name":"stderr","time":17.3043481,"data":"/kaggle/working/repo/scripts/download_data.py:81: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":17.304364961,"data":"  t.extractall(target)\n"}
+,{"stream_name":"stderr","time":17.304370381,"data":"\n"}
+,{"stream_name":"stderr","time":17.304375001,"data":"/kaggle/working/repo/scripts/download_data.py:81: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":17.304392303,"data":"  t.extractall(target)\n"}
+,{"stream_name":"stdout","time":17.470308366,"data":"wisdm: ready\n"}
+,{"stream_name":"stdout","time":17.470955435,"data":"downloading https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip ...\n"}
+,{"stream_name":"stdout","time":17.673254335,"data":"wisdm: ready\n"}
+,{"stream_name":"stdout","time":17.673287135,"data":"downloading https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip ...\n"}
+,{"stream_name":"stdout","time":22.00905358,"data":"  61.0 MB\n"}
+,{"stream_name":"stdout","time":22.212830416,"data":"  61.0 MB\n"}
+,{"stream_name":"stdout","time":23.631279642,"data":"uci_har: ready\n"}
+,{"stream_name":"stdout","time":23.634620949,"data":"downloading https://github.com/mmalekzadeh/motion-sense/raw/master/data/A_DeviceMotion_data.zip ...\n"}
+,{"stream_name":"stdout","time":23.834164783,"data":"uci_har: ready\n"}
+,{"stream_name":"stdout","time":23.834203788,"data":"downloading https://github.com/mmalekzadeh/motion-sense/raw/master/data/A_DeviceMotion_data.zip ...\n"}
+,{"stream_name":"stdout","time":26.822162065,"data":"  73.7 MB\n"}
+,{"stream_name":"stdout","time":27.025060858,"data":"  73.7 MB\n"}
+,{"stream_name":"stdout","time":29.833550399,"data":"motionsense: ready\n"}
+,{"stream_name":"stdout","time":29.837240079,"data":"downloading https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip ...\n"}
+,{"stream_name":"stdout","time":30.036180453,"data":"motionsense: ready\n"}
+,{"stream_name":"stdout","time":30.03622057,"data":"downloading https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip ...\n"}
+,{"stream_name":"stdout","time":64.428314245,"data":"  688.2 MB\n"}
+,{"stream_name":"stdout","time":64.633536575,"data":"  688.2 MB\n"}
+,{"stream_name":"stdout","time":76.341943462,"data":"pamap2: ready\n"}
+,{"stream_name":"stdout","time":76.452136013,"data":"pamap2: ready\n"}
+,{"stream_name":"stdout","time":87.782937593,"data":".............                                                                 [100%]...                                                                 [100%]\n"}
+,{"stream_name":"stdout","time":87.782970145,"data":"8 passed in 7.17s\n"}
+,{"stream_name":"stdout","time":87.98603234,"data":"\n"}
+,{"stream_name":"stdout","time":87.986072846,"data":"8 passed in 7.17s\n"}
+,{"stream_name":"stdout","time":122.713422406,"data":"  [seed 0] rf/clean: val acc 0.9018, thresholds msp=0.367 atc=0.301 mahal=nan frechet=nan (25s)\n"}
+,{"stream_name":"stdout","time":122.919065162,"data":"  [seed 0] rf/clean: val acc 0.9018, thresholds msp=0.367 atc=0.301 mahal=nan frechet=nan (25s)\n"}
+,{"stream_name":"stdout","time":241.703805779,"data":"  [seed 0] rf/aug: val acc 0.8987, thresholds msp=0.357 atc=0.21 mahal=nan frechet=nan (144s)\n"}
+,{"stream_name":"stdout","time":241.909433394,"data":"  [seed 0] rf/aug: val acc 0.8987, thresholds msp=0.357 atc=0.21 mahal=nan frechet=nan (144s)\n"}
+,{"stream_name":"stdout","time":243.93709223,"data":"  [seed 0] condition 1/37 (clean 0.0) (146s)\n"}
+,{"stream_name":"stdout","time":244.140197382,"data":"  [seed 0] condition 1/37 (clean 0.0) (146s)\n"}
+,{"stream_name":"stdout","time":257.713007246,"data":"  [seed 0] condition 7/37 (awgn 2.5) (160s)\n"}
+,{"stream_name":"stdout","time":257.915851022,"data":"  [seed 0] condition 7/37 (awgn 2.5) (160s)\n"}
+,{"stream_name":"stdout","time":271.225593764,"data":"  [seed 0] condition 13/37 (drift 0.5) (173s)\n"}
+,{"stream_name":"stdout","time":271.428306143,"data":"  [seed 0] condition 13/37 (drift 0.5) (173s)\n"}
+,{"stream_name":"stdout","time":284.063446772,"data":"  [seed 0] condition 19/37 (drift 4.0) (186s)\n"}
+,{"stream_name":"stdout","time":284.268515496,"data":"  [seed 0] condition 19/37 (drift 4.0) (186s)\n"}
+,{"stream_name":"stdout","time":297.779229154,"data":"  [seed 0] condition 25/37 (spikes (0.03, 4.0)) (200s)\n"}
+,{"stream_name":"stdout","time":297.982192643,"data":"  [seed 0] condition 25/37 (spikes (0.03, 4.0)) (200s)\n"}
+,{"stream_name":"stdout","time":311.386262415,"data":"  [seed 0] condition 31/37 (dropout 0.1) (213s)\n"}
+,{"stream_name":"stdout","time":311.589116818,"data":"  [seed 0] condition 31/37 (dropout 0.1) (213s)\n"}
+,{"stream_name":"stdout","time":324.841845193,"data":"  [seed 0] condition 37/37 (dropout 0.6) (227s)\n"}
+,{"stream_name":"stdout","time":324.918292479,"data":"seed0_rf: wrote 888 rows\n"}
+,{"stream_name":"stdout","time":324.93070832,"data":"== job wisdm seed 0 rf took 3.9 min\n"}
+,{"stream_name":"stdout","time":325.04686018,"data":"  [seed 0] condition 37/37 (dropout 0.6) (227s)\n"}
+,{"stream_name":"stdout","time":325.046915254,"data":"seed0_rf: wrote 888 rows\n"}
+,{"stream_name":"stdout","time":325.046922877,"data":"== job wisdm seed 0 rf took 3.9 min\n"}
+,{"stream_name":"stdout","time":325.610936778,"data":"== wisdm s0: exit 0 after 4 min\n"}
+,{"stream_name":"stdout","time":352.265519982,"data":"  [seed 1] rf/clean: val acc 0.8326, thresholds msp=0.327 atc=0.435 mahal=nan frechet=nan (23s)\n"}
+,{"stream_name":"stdout","time":352.468496439,"data":"  [seed 1] rf/clean: val acc 0.8326, thresholds msp=0.327 atc=0.435 mahal=nan frechet=nan (23s)\n"}
+,{"stream_name":"stdout","time":464.788682992,"data":"  [seed 1] rf/aug: val acc 0.8408, thresholds msp=0.347 atc=0.388 mahal=nan frechet=nan (136s)\n"}
+,{"stream_name":"stdout","time":464.995772317,"data":"  [seed 1] rf/aug: val acc 0.8408, thresholds msp=0.347 atc=0.388 mahal=nan frechet=nan (136s)\n"}
+,{"stream_name":"stdout","time":466.966392376,"data":"  [seed 1] condition 1/37 (clean 0.0) (138s)\n"}
+,{"stream_name":"stdout","time":467.169235156,"data":"  [seed 1] condition 1/37 (clean 0.0) (138s)\n"}
+,{"stream_name":"stdout","time":480.757046275,"data":"  [seed 1] condition 7/37 (awgn 2.5) (152s)\n"}
+,{"stream_name":"stdout","time":480.959451974,"data":"  [seed 1] condition 7/37 (awgn 2.5) (152s)\n"}
+,{"stream_name":"stdout","time":494.255935603,"data":"  [seed 1] condition 13/37 (drift 0.5) (165s)\n"}
+,{"stream_name":"stdout","time":494.458791026,"data":"  [seed 1] condition 13/37 (drift 0.5) (165s)\n"}
+,{"stream_name":"stdout","time":507.106819359,"data":"  [seed 1] condition 19/37 (drift 4.0) (178s)\n"}
+,{"stream_name":"stdout","time":507.31152208,"data":"  [seed 1] condition 19/37 (drift 4.0) (178s)\n"}
+,{"stream_name":"stdout","time":520.860742211,"data":"  [seed 1] condition 25/37 (spikes (0.03, 4.0)) (192s)\n"}
+,{"stream_name":"stdout","time":521.068031403,"data":"  [seed 1] condition 25/37 (spikes (0.03, 4.0)) (192s)\n"}
+,{"stream_name":"stdout","time":534.544863157,"data":"  [seed 1] condition 31/37 (dropout 0.1) (205s)\n"}
+,{"stream_name":"stdout","time":534.747975928,"data":"  [seed 1] condition 31/37 (dropout 0.1) (205s)\n"}
+,{"stream_name":"stdout","time":547.99525558,"data":"  [seed 1] condition 37/37 (dropout 0.6) (219s)\n"}
+,{"stream_name":"stdout","time":548.065627196,"data":"seed1_rf: wrote 888 rows\n"}
+,{"stream_name":"stdout","time":548.080870281,"data":"== job wisdm seed 1 rf took 3.7 min\n"}
+,{"stream_name":"stdout","time":548.204561373,"data":"  [seed 1] condition 37/37 (dropout 0.6) (219s)\n"}
+,{"stream_name":"stdout","time":548.204593982,"data":"seed1_rf: wrote 888 rows\n"}
+,{"stream_name":"stdout","time":548.204624341,"data":"== job wisdm seed 1 rf took 3.7 min\n"}
+,{"stream_name":"stdout","time":548.725848448,"data":"== wisdm s1: exit 0 after 4 min\n"}
+,{"stream_name":"stdout","time":576.086483032,"data":"  [seed 2] rf/clean: val acc 0.7609, thresholds msp=0.389 atc=0.545 mahal=nan frechet=nan (24s)\n"}
+,{"stream_name":"stdout","time":576.289624642,"data":"  [seed 2] rf/clean: val acc 0.7609, thresholds msp=0.389 atc=0.545 mahal=nan frechet=nan (24s)\n"}
+,{"stream_name":"stdout","time":689.827264338,"data":"  [seed 2] rf/aug: val acc 0.7468, thresholds msp=0.418 atc=0.572 mahal=nan frechet=nan (138s)\n"}
+,{"stream_name":"stdout","time":690.034304214,"data":"  [seed 2] rf/aug: val acc 0.7468, thresholds msp=0.418 atc=0.572 mahal=nan frechet=nan (138s)\n"}
+,{"stream_name":"stdout","time":692.026660765,"data":"  [seed 2] condition 1/37 (clean 0.0) (140s)\n"}
+,{"stream_name":"stdout","time":692.229354351,"data":"  [seed 2] condition 1/37 (clean 0.0) (140s)\n"}
+,{"stream_name":"stdout","time":705.753421164,"data":"  [seed 2] condition 7/37 (awgn 2.5) (153s)\n"}
+,{"stream_name":"stdout","time":705.95602178,"data":"  [seed 2] condition 7/37 (awgn 2.5) (153s)\n"}
+,{"stream_name":"stdout","time":719.281022469,"data":"  [seed 2] condition 13/37 (drift 0.5) (167s)\n"}
+,{"stream_name":"stdout","time":719.483866421,"data":"  [seed 2] condition 13/37 (drift 0.5) (167s)\n"}
+,{"stream_name":"stdout","time":732.139457124,"data":"  [seed 2] condition 19/37 (drift 4.0) (180s)\n"}
+,{"stream_name":"stdout","time":732.344723189,"data":"  [seed 2] condition 19/37 (drift 4.0) (180s)\n"}
+,{"stream_name":"stdout","time":745.935371898,"data":"  [seed 2] condition 25/37 (spikes (0.03, 4.0)) (194s)\n"}
+,{"stream_name":"stdout","time":746.138152729,"data":"  [seed 2] condition 25/37 (spikes (0.03, 4.0)) (194s)\n"}
+,{"stream_name":"stdout","time":759.560239656,"data":"  [seed 2] condition 31/37 (dropout 0.1) (207s)\n"}
+,{"stream_name":"stdout","time":759.763268316,"data":"  [seed 2] condition 31/37 (dropout 0.1) (207s)\n"}
+,{"stream_name":"stdout","time":772.972761505,"data":"  [seed 2] condition 37/37 (dropout 0.6) (221s)\n"}
+,{"stream_name":"stdout","time":773.040791379,"data":"seed2_rf: wrote 888 rows\n"}
+,{"stream_name":"stdout","time":773.053359007,"data":"== job wisdm seed 2 rf took 3.7 min\n"}
+,{"stream_name":"stdout","time":773.177659132,"data":"  [seed 2] condition 37/37 (dropout 0.6) (221s)\n"}
+,{"stream_name":"stdout","time":773.177688711,"data":"seed2_rf: wrote 888 rows\n"}
+,{"stream_name":"stdout","time":773.177695499,"data":"== job wisdm seed 2 rf took 3.7 min\n"}
+,{"stream_name":"stdout","time":773.681415285,"data":"== wisdm s2: exit 0 after 4 min\n"}
+,{"stream_name":"stdout","time":790.180921909,"data":"  [seed 0] rf/clean: val acc 0.8968, thresholds msp=0.233 atc=0.238 mahal=nan frechet=nan (11s)\n"}
+,{"stream_name":"stdout","time":790.384118596,"data":"  [seed 0] rf/clean: val acc 0.8968, thresholds msp=0.233 atc=0.238 mahal=nan frechet=nan (11s)\n"}
+,{"stream_name":"stdout","time":843.953788363,"data":"  [seed 0] rf/aug: val acc 0.9306, thresholds msp=0.23 atc=0.208 mahal=nan frechet=nan (65s)\n"}
+,{"stream_name":"stdout","time":844.159393528,"data":"  [seed 0] rf/aug: val acc 0.9306, thresholds msp=0.23 atc=0.208 mahal=nan frechet=nan (65s)\n"}
+,{"stream_name":"stdout","time":845.705061375,"data":"  [seed 0] condition 1/37 (clean 0.0) (66s)\n"}
+,{"stream_name":"stdout","time":845.908479842,"data":"  [seed 0] condition 1/37 (clean 0.0) (66s)\n"}
+,{"stream_name":"stdout","time":857.28942362,"data":"  [seed 0] condition 7/37 (awgn 2.5) (78s)\n"}
+,{"stream_name":"stdout","time":857.49239027,"data":"  [seed 0] condition 7/37 (awgn 2.5) (78s)\n"}
+,{"stream_name":"stdout","time":868.605552306,"data":"  [seed 0] condition 13/37 (drift 0.5) (89s)\n"}
+,{"stream_name":"stdout","time":868.808318917,"data":"  [seed 0] condition 13/37 (drift 0.5) (89s)\n"}
+,{"stream_name":"stdout","time":878.941049144,"data":"  [seed 0] condition 19/37 (drift 4.0) (100s)\n"}
+,{"stream_name":"stdout","time":879.146523462,"data":"  [seed 0] condition 19/37 (drift 4.0) (100s)\n"}
+,{"stream_name":"stdout","time":890.093221527,"data":"  [seed 0] condition 25/37 (spikes (0.03, 4.0)) (111s)\n"}
+,{"stream_name":"stdout","time":890.295792496,"data":"  [seed 0] condition 25/37 (spikes (0.03, 4.0)) (111s)\n"}
+,{"stream_name":"stdout","time":901.202144476,"data":"  [seed 0] condition 31/37 (dropout 0.1) (122s)\n"}
+,{"stream_name":"stdout","time":901.404933785,"data":"  [seed 0] condition 31/37 (dropout 0.1) (122s)\n"}
+,{"stream_name":"stdout","time":911.651068937,"data":"  [seed 0] condition 37/37 (dropout 0.6) (132s)\n"}
+,{"stream_name":"stdout","time":911.671610206,"data":"seed0_rf: wrote 666 rows\n"}
+,{"stream_name":"stdout","time":911.673897912,"data":"== job uci_har seed 0 rf took 2.2 min\n"}
+,{"stream_name":"stdout","time":911.858797024,"data":"  [seed 0] condition 37/37 (dropout 0.6) (132s)\n"}
+,{"stream_name":"stdout","time":911.858826067,"data":"seed0_rf: wrote 666 rows\n"}
+,{"stream_name":"stdout","time":911.858833018,"data":"== job uci_har seed 0 rf took 2.2 min\n"}
+,{"stream_name":"stdout","time":912.305000491,"data":"== uci_har s0: exit 0 after 2 min\n"}
+,{"stream_name":"stdout","time":928.823835524,"data":"  [seed 1] rf/clean: val acc 0.8692, thresholds msp=0.234 atc=0.203 mahal=nan frechet=nan (11s)\n"}
+,{"stream_name":"stdout","time":929.026546381,"data":"  [seed 1] rf/clean: val acc 0.8692, thresholds msp=0.234 atc=0.203 mahal=nan frechet=nan (11s)\n"}
+,{"stream_name":"stdout","time":980.800000379,"data":"  [seed 1] rf/aug: val acc 0.8817, thresholds msp=0.224 atc=0.169 mahal=nan frechet=nan (63s)\n"}
+,{"stream_name":"stdout","time":981.00848231,"data":"  [seed 1] rf/aug: val acc 0.8817, thresholds msp=0.224 atc=0.169 mahal=nan frechet=nan (63s)\n"}
+,{"stream_name":"stdout","time":982.642992961,"data":"  [seed 1] condition 1/37 (clean 0.0) (65s)\n"}
+,{"stream_name":"stdout","time":982.845983399,"data":"  [seed 1] condition 1/37 (clean 0.0) (65s)\n"}
+,{"stream_name":"stdout","time":994.376247317,"data":"  [seed 1] condition 7/37 (awgn 2.5) (76s)\n"}
+,{"stream_name":"stdout","time":994.579080795,"data":"  [seed 1] condition 7/37 (awgn 2.5) (76s)\n"}
+,{"stream_name":"stdout","time":1005.761410492,"data":"  [seed 1] condition 13/37 (drift 0.5) (88s)\n"}
+,{"stream_name":"stdout","time":1005.964799382,"data":"  [seed 1] condition 13/37 (drift 0.5) (88s)\n"}
+,{"stream_name":"stdout","time":1016.332348334,"data":"  [seed 1] condition 19/37 (drift 4.0) (98s)\n"}
+,{"stream_name":"stdout","time":1016.538245539,"data":"  [seed 1] condition 19/37 (drift 4.0) (98s)\n"}
+,{"stream_name":"stdout","time":1027.603819857,"data":"  [seed 1] condition 25/37 (spikes (0.03, 4.0)) (110s)\n"}
+,{"stream_name":"stdout","time":1027.806348256,"data":"  [seed 1] condition 25/37 (spikes (0.03, 4.0)) (110s)\n"}
+,{"stream_name":"stdout","time":1038.904516161,"data":"  [seed 1] condition 31/37 (dropout 0.1) (121s)\n"}
+,{"stream_name":"stdout","time":1039.107172088,"data":"  [seed 1] condition 31/37 (dropout 0.1) (121s)\n"}
+,{"stream_name":"stdout","time":1049.592519262,"data":"  [seed 1] condition 37/37 (dropout 0.6) (132s)\n"}
+,{"stream_name":"stdout","time":1049.613185966,"data":"seed1_rf: wrote 666 rows\n"}
+,{"stream_name":"stdout","time":1049.614413421,"data":"== job uci_har seed 1 rf took 2.2 min\n"}
+,{"stream_name":"stdout","time":1049.800842025,"data":"  [seed 1] condition 37/37 (dropout 0.6) (132s)\n"}
+,{"stream_name":"stdout","time":1049.800870389,"data":"seed1_rf: wrote 666 rows\n"}
+,{"stream_name":"stdout","time":1049.800893023,"data":"== job uci_har seed 1 rf took 2.2 min\n"}
+,{"stream_name":"stdout","time":1050.269395938,"data":"== uci_har s1: exit 0 after 2 min\n"}
+,{"stream_name":"stdout","time":1066.971829905,"data":"  [seed 2] rf/clean: val acc 0.8827, thresholds msp=0.216 atc=0.281 mahal=nan frechet=nan (11s)\n"}
+,{"stream_name":"stdout","time":1067.174930629,"data":"  [seed 2] rf/clean: val acc 0.8827, thresholds msp=0.216 atc=0.281 mahal=nan frechet=nan (11s)\n"}
+,{"stream_name":"stdout","time":1120.371129945,"data":"  [seed 2] rf/aug: val acc 0.9231, thresholds msp=0.197 atc=0.141 mahal=nan frechet=nan (64s)\n"}
+,{"stream_name":"stdout","time":1120.577816126,"data":"  [seed 2] rf/aug: val acc 0.9231, thresholds msp=0.197 atc=0.141 mahal=nan frechet=nan (64s)\n"}
+,{"stream_name":"stdout","time":1122.119319844,"data":"  [seed 2] condition 1/37 (clean 0.0) (66s)\n"}
+,{"stream_name":"stdout","time":1122.32227501,"data":"  [seed 2] condition 1/37 (clean 0.0) (66s)\n"}
+,{"stream_name":"stdout","time":1133.849731442,"data":"  [seed 2] condition 7/37 (awgn 2.5) (78s)\n"}
+,{"stream_name":"stdout","time":1134.052701258,"data":"  [seed 2] condition 7/37 (awgn 2.5) (78s)\n"}
+,{"stream_name":"stdout","time":1145.288426763,"data":"  [seed 2] condition 13/37 (drift 0.5) (89s)\n"}
+,{"stream_name":"stdout","time":1145.491022038,"data":"  [seed 2] condition 13/37 (drift 0.5) (89s)\n"}
+,{"stream_name":"stdout","time":1155.850058351,"data":"  [seed 2] condition 19/37 (drift 4.0) (100s)\n"}
+,{"stream_name":"stdout","time":1156.0564866,"data":"  [seed 2] condition 19/37 (drift 4.0) (100s)\n"}
+,{"stream_name":"stdout","time":1167.140081515,"data":"  [seed 2] condition 25/37 (spikes (0.03, 4.0)) (111s)\n"}
+,{"stream_name":"stdout","time":1167.342949698,"data":"  [seed 2] condition 25/37 (spikes (0.03, 4.0)) (111s)\n"}
+,{"stream_name":"stdout","time":1178.385076371,"data":"  [seed 2] condition 31/37 (dropout 0.1) (122s)\n"}
+,{"stream_name":"stdout","time":1178.588067071,"data":"  [seed 2] condition 31/37 (dropout 0.1) (122s)\n"}
+,{"stream_name":"stdout","time":1188.988418935,"data":"  [seed 2] condition 37/37 (dropout 0.6) (133s)\n"}
+,{"stream_name":"stdout","time":1189.009438991,"data":"seed2_rf: wrote 666 rows\n"}
+,{"stream_name":"stdout","time":1189.012286832,"data":"== job uci_har seed 2 rf took 2.3 min\n"}
+,{"stream_name":"stdout","time":1189.196012079,"data":"  [seed 2] condition 37/37 (dropout 0.6) (133s)\n"}
+,{"stream_name":"stdout","time":1189.196038723,"data":"seed2_rf: wrote 666 rows\n"}
+,{"stream_name":"stdout","time":1189.196062319,"data":"== job uci_har seed 2 rf took 2.3 min\n"}
+,{"stream_name":"stdout","time":1189.666410118,"data":"== uci_har s2: exit 0 after 2 min\n"}
+,{"stream_name":"stdout","time":1219.913775595,"data":"  [seed 0] rf/clean: val acc 0.9379, thresholds msp=0.294 atc=0.12 mahal=nan frechet=nan (21s)\n"}
+,{"stream_name":"stdout","time":1220.123445367,"data":"  [seed 0] rf/clean: val acc 0.9379, thresholds msp=0.294 atc=0.12 mahal=nan frechet=nan (21s)\n"}
+,{"stream_name":"stdout","time":1331.939790491,"data":"  [seed 0] rf/aug: val acc 0.9381, thresholds msp=0.307 atc=0.145 mahal=nan frechet=nan (133s)\n"}
+,{"stream_name":"stdout","time":1332.14926805,"data":"  [seed 0] rf/aug: val acc 0.9381, thresholds msp=0.307 atc=0.145 mahal=nan frechet=nan (133s)\n"}
+,{"stream_name":"stdout","time":1334.838829661,"data":"  [seed 0] condition 1/37 (clean 0.0) (136s)\n"}
+,{"stream_name":"stdout","time":1335.041755642,"data":"  [seed 0] condition 1/37 (clean 0.0) (136s)\n"}
+,{"stream_name":"stdout","time":1361.010943741,"data":"  [seed 0] condition 7/37 (awgn 2.5) (162s)\n"}
+,{"stream_name":"stdout","time":1361.21368687,"data":"  [seed 0] condition 7/37 (awgn 2.5) (162s)\n"}
+,{"stream_name":"stdout","time":1386.211765243,"data":"  [seed 0] condition 13/37 (drift 0.5) (188s)\n"}
+,{"stream_name":"stdout","time":1386.421453298,"data":"  [seed 0] condition 13/37 (drift 0.5) (188s)\n"}
+,{"stream_name":"stdout","time":1409.339779689,"data":"  [seed 0] condition 19/37 (drift 4.0) (211s)\n"}
+,{"stream_name":"stdout","time":1409.542504961,"data":"  [seed 0] condition 19/37 (drift 4.0) (211s)\n"}
+,{"stream_name":"stdout","time":1434.111620202,"data":"  [seed 0] condition 25/37 (spikes (0.03, 4.0)) (236s)\n"}
+,{"stream_name":"stdout","time":1434.31845939,"data":"  [seed 0] condition 25/37 (spikes (0.03, 4.0)) (236s)\n"}
+,{"stream_name":"stdout","time":1459.01797693,"data":"  [seed 0] condition 31/37 (dropout 0.1) (260s)\n"}
+,{"stream_name":"stdout","time":1459.220960431,"data":"  [seed 0] condition 31/37 (dropout 0.1) (260s)\n"}
+,{"stream_name":"stdout","time":1482.356524214,"data":"  [seed 0] condition 37/37 (dropout 0.6) (284s)\n"}
+,{"stream_name":"stdout","time":1482.389889456,"data":"seed0_rf: wrote 592 rows\n"}
+,{"stream_name":"stdout","time":1482.391147365,"data":"== job motionsense seed 0 rf took 4.8 min\n"}
+,{"stream_name":"stdout","time":1482.563603471,"data":"  [seed 0] condition 37/37 (dropout 0.6) (284s)\n"}
+,{"stream_name":"stdout","time":1482.563631855,"data":"seed0_rf: wrote 592 rows\n"}
+,{"stream_name":"stdout","time":1482.563662976,"data":"== job motionsense seed 0 rf took 4.8 min\n"}
+,{"stream_name":"stdout","time":1483.083060358,"data":"== motionsense s0: exit 0 after 5 min\n"}
+,{"stream_name":"stdout","time":1509.398390411,"data":"  [seed 1] rf/clean: val acc 0.9025, thresholds msp=0.247 atc=0.245 mahal=nan frechet=nan (23s)\n"}
+,{"stream_name":"stdout","time":1509.60115362,"data":"  [seed 1] rf/clean: val acc 0.9025, thresholds msp=0.247 atc=0.245 mahal=nan frechet=nan (23s)\n"}
+,{"stream_name":"stdout","time":1618.616080217,"data":"  [seed 1] rf/aug: val acc 0.9154, thresholds msp=0.257 atc=0.236 mahal=nan frechet=nan (132s)\n"}
+,{"stream_name":"stdout","time":1618.841506967,"data":"  [seed 1] rf/aug: val acc 0.9154, thresholds msp=0.257 atc=0.236 mahal=nan frechet=nan (132s)\n"}
+,{"stream_name":"stdout","time":1622.669854591,"data":"  [seed 1] condition 1/37 (clean 0.0) (136s)\n"}
+,{"stream_name":"stdout","time":1622.872925985,"data":"  [seed 1] condition 1/37 (clean 0.0) (136s)\n"}
+,{"stream_name":"stdout","time":1648.863521214,"data":"  [seed 1] condition 7/37 (awgn 2.5) (162s)\n"}
+,{"stream_name":"stdout","time":1649.070531186,"data":"  [seed 1] condition 7/37 (awgn 2.5) (162s)\n"}
+,{"stream_name":"stdout","time":1673.949540674,"data":"  [seed 1] condition 13/37 (drift 0.5) (187s)\n"}
+,{"stream_name":"stdout","time":1674.152452198,"data":"  [seed 1] condition 13/37 (drift 0.5) (187s)\n"}
+,{"stream_name":"stdout","time":1697.05922046,"data":"  [seed 1] condition 19/37 (drift 4.0) (210s)\n"}
+,{"stream_name":"stdout","time":1697.266340258,"data":"  [seed 1] condition 19/37 (drift 4.0) (210s)\n"}
+,{"stream_name":"stdout","time":1721.77598679,"data":"  [seed 1] condition 25/37 (spikes (0.03, 4.0)) (235s)\n"}
+,{"stream_name":"stdout","time":1721.978713396,"data":"  [seed 1] condition 25/37 (spikes (0.03, 4.0)) (235s)\n"}
+,{"stream_name":"stdout","time":1746.608213012,"data":"  [seed 1] condition 31/37 (dropout 0.1) (260s)\n"}
+,{"stream_name":"stdout","time":1746.818284555,"data":"  [seed 1] condition 31/37 (dropout 0.1) (260s)\n"}
+,{"stream_name":"stdout","time":1769.809767503,"data":"  [seed 1] condition 37/37 (dropout 0.6) (283s)\n"}
+,{"stream_name":"stdout","time":1769.844803456,"data":"seed1_rf: wrote 592 rows\n"}
+,{"stream_name":"stdout","time":1769.846140432,"data":"== job motionsense seed 1 rf took 4.7 min\n"}
+,{"stream_name":"stdout","time":1770.012557295,"data":"  [seed 1] condition 37/37 (dropout 0.6) (283s)\n"}
+,{"stream_name":"stdout","time":1770.012596909,"data":"seed1_rf: wrote 592 rows\n"}
+,{"stream_name":"stdout","time":1770.012602924,"data":"== job motionsense seed 1 rf took 4.7 min\n"}
+,{"stream_name":"stdout","time":1770.48954477,"data":"== motionsense s1: exit 0 after 5 min\n"}
+,{"stream_name":"stdout","time":1797.315990695,"data":"  [seed 2] rf/clean: val acc 0.9216, thresholds msp=0.302 atc=0.275 mahal=nan frechet=nan (23s)\n"}
+,{"stream_name":"stdout","time":1797.523697989,"data":"  [seed 2] rf/clean: val acc 0.9216, thresholds msp=0.302 atc=0.275 mahal=nan frechet=nan (23s)\n"}
+,{"stream_name":"stdout","time":1912.169389222,"data":"  [seed 2] rf/aug: val acc 0.9126, thresholds msp=0.323 atc=0.272 mahal=nan frechet=nan (138s)\n"}
+,{"stream_name":"stdout","time":1912.380264596,"data":"  [seed 2] rf/aug: val acc 0.9126, thresholds msp=0.323 atc=0.272 mahal=nan frechet=nan (138s)\n"}
+,{"stream_name":"stdout","time":1916.224777463,"data":"  [seed 2] condition 1/37 (clean 0.0) (142s)\n"}
+,{"stream_name":"stdout","time":1916.428971533,"data":"  [seed 2] condition 1/37 (clean 0.0) (142s)\n"}
+,{"stream_name":"stdout","time":1942.366324023,"data":"  [seed 2] condition 7/37 (awgn 2.5) (168s)\n"}
+,{"stream_name":"stdout","time":1942.573949389,"data":"  [seed 2] condition 7/37 (awgn 2.5) (168s)\n"}
+,{"stream_name":"stdout","time":1967.468627857,"data":"  [seed 2] condition 13/37 (drift 0.5) (193s)\n"}
+,{"stream_name":"stdout","time":1967.671762695,"data":"  [seed 2] condition 13/37 (drift 0.5) (193s)\n"}
+,{"stream_name":"stdout","time":1990.685839325,"data":"  [seed 2] condition 19/37 (drift 4.0) (216s)\n"}
+,{"stream_name":"stdout","time":1990.89350754,"data":"  [seed 2] condition 19/37 (drift 4.0) (216s)\n"}
+,{"stream_name":"stdout","time":2015.475304817,"data":"  [seed 2] condition 25/37 (spikes (0.03, 4.0)) (241s)\n"}
+,{"stream_name":"stdout","time":2015.67802956,"data":"  [seed 2] condition 25/37 (spikes (0.03, 4.0)) (241s)\n"}
+,{"stream_name":"stdout","time":2040.365828703,"data":"  [seed 2] condition 31/37 (dropout 0.1) (266s)\n"}
+,{"stream_name":"stdout","time":2040.576675842,"data":"  [seed 2] condition 31/37 (dropout 0.1) (266s)\n"}
+,{"stream_name":"stdout","time":2063.750421309,"data":"  [seed 2] condition 37/37 (dropout 0.6) (290s)\n"}
+,{"stream_name":"stdout","time":2063.784721928,"data":"seed2_rf: wrote 592 rows\n"}
+,{"stream_name":"stdout","time":2063.78597134,"data":"== job motionsense seed 2 rf took 4.8 min\n"}
+,{"stream_name":"stdout","time":2063.9535151,"data":"  [seed 2] condition 37/37 (dropout 0.6) (290s)\n"}
+,{"stream_name":"stdout","time":2063.953558315,"data":"seed2_rf: wrote 592 rows\n"}
+,{"stream_name":"stdout","time":2063.953565669,"data":"== job motionsense seed 2 rf took 4.8 min\n"}
+,{"stream_name":"stdout","time":2064.424039334,"data":"== motionsense s2: exit 0 after 5 min\n"}
+,{"stream_name":"stdout","time":2110.84225809,"data":"  [seed 0] rf/clean: val acc 0.8717, thresholds msp=0.368 atc=0.142 mahal=nan frechet=nan (18s)\n"}
+,{"stream_name":"stdout","time":2111.051008326,"data":"  [seed 0] rf/clean: val acc 0.8717, thresholds msp=0.368 atc=0.142 mahal=nan frechet=nan (18s)\n"}
+,{"stream_name":"stdout","time":2194.808833137,"data":"  [seed 0] rf/aug: val acc 0.8384, thresholds msp=0.385 atc=0.188 mahal=nan frechet=nan (102s)\n"}
+,{"stream_name":"stdout","time":2195.016553339,"data":"  [seed 0] rf/aug: val acc 0.8384, thresholds msp=0.385 atc=0.188 mahal=nan frechet=nan (102s)\n"}
+,{"stream_name":"stdout","time":2199.991170064,"data":"  [seed 0] condition 1/37 (clean 0.0) (108s)\n"}
+,{"stream_name":"stdout","time":2200.193900359,"data":"  [seed 0] condition 1/37 (clean 0.0) (108s)\n"}
+,{"stream_name":"stdout","time":2243.43283259,"data":"  [seed 0] condition 7/37 (awgn 2.5) (151s)\n"}
+,{"stream_name":"stdout","time":2243.640783314,"data":"  [seed 0] condition 7/37 (awgn 2.5) (151s)\n"}
+,{"stream_name":"stdout","time":2286.246404942,"data":"  [seed 0] condition 13/37 (drift 0.5) (194s)\n"}
+,{"stream_name":"stdout","time":2286.454205468,"data":"  [seed 0] condition 13/37 (drift 0.5) (194s)\n"}
+,{"stream_name":"stdout","time":2325.972767305,"data":"  [seed 0] condition 19/37 (drift 4.0) (234s)\n"}
+,{"stream_name":"stdout","time":2326.184969323,"data":"  [seed 0] condition 19/37 (drift 4.0) (234s)\n"}
+,{"stream_name":"stdout","time":2368.271103177,"data":"  [seed 0] condition 25/37 (spikes (0.03, 4.0)) (276s)\n"}
+,{"stream_name":"stdout","time":2368.483094696,"data":"  [seed 0] condition 25/37 (spikes (0.03, 4.0)) (276s)\n"}
+,{"stream_name":"stdout","time":2410.811549492,"data":"  [seed 0] condition 31/37 (dropout 0.1) (318s)\n"}
+,{"stream_name":"stdout","time":2411.019395013,"data":"  [seed 0] condition 31/37 (dropout 0.1) (318s)\n"}
+,{"stream_name":"stdout","time":2450.548536165,"data":"  [seed 0] condition 37/37 (dropout 0.6) (358s)\n"}
+,{"stream_name":"stdout","time":2450.578613854,"data":"seed0_rf: wrote 222 rows\n"}
+,{"stream_name":"stdout","time":2450.579884487,"data":"== job pamap2 seed 0 rf took 6.4 min\n"}
+,{"stream_name":"stdout","time":2450.756709991,"data":"  [seed 0] condition 37/37 (dropout 0.6) (358s)\n"}
+,{"stream_name":"stdout","time":2450.756743751,"data":"seed0_rf: wrote 222 rows\n"}
+,{"stream_name":"stdout","time":2450.756750065,"data":"== job pamap2 seed 0 rf took 6.4 min\n"}
+,{"stream_name":"stdout","time":2451.241229906,"data":"== pamap2 s0: exit 0 after 6 min\n"}
+,{"stream_name":"stdout","time":2475.176732,"data":"  [seed 1] rf/clean: val acc 0.8909, thresholds msp=0.359 atc=0.13 mahal=nan frechet=nan (20s)\n"}
+,{"stream_name":"stdout","time":2475.380347055,"data":"  [seed 1] rf/clean: val acc 0.8909, thresholds msp=0.359 atc=0.13 mahal=nan frechet=nan (20s)\n"}
+,{"stream_name":"stdout","time":2559.486593928,"data":"  [seed 1] rf/aug: val acc 0.8762, thresholds msp=0.408 atc=0.139 mahal=nan frechet=nan (104s)\n"}
+,{"stream_name":"stdout","time":2559.694866587,"data":"  [seed 1] rf/aug: val acc 0.8762, thresholds msp=0.408 atc=0.139 mahal=nan frechet=nan (104s)\n"}
+,{"stream_name":"stdout","time":2566.184715933,"data":"  [seed 1] condition 1/37 (clean 0.0) (111s)\n"}
+,{"stream_name":"stdout","time":2566.387849501,"data":"  [seed 1] condition 1/37 (clean 0.0) (111s)\n"}
+,{"stream_name":"stdout","time":2609.214804307,"data":"  [seed 1] condition 7/37 (awgn 2.5) (154s)\n"}
+,{"stream_name":"stdout","time":2609.427083643,"data":"  [seed 1] condition 7/37 (awgn 2.5) (154s)\n"}
+,{"stream_name":"stdout","time":2651.642004666,"data":"  [seed 1] condition 13/37 (drift 0.5) (197s)\n"}
+,{"stream_name":"stdout","time":2651.854424919,"data":"  [seed 1] condition 13/37 (drift 0.5) (197s)\n"}
+,{"stream_name":"stdout","time":2691.060757699,"data":"  [seed 1] condition 19/37 (drift 4.0) (236s)\n"}
+,{"stream_name":"stdout","time":2691.273335442,"data":"  [seed 1] condition 19/37 (drift 4.0) (236s)\n"}
+,{"stream_name":"stdout","time":2733.300006813,"data":"  [seed 1] condition 25/37 (spikes (0.03, 4.0)) (278s)\n"}
+,{"stream_name":"stdout","time":2733.508523324,"data":"  [seed 1] condition 25/37 (spikes (0.03, 4.0)) (278s)\n"}
+,{"stream_name":"stdout","time":2775.570846961,"data":"  [seed 1] condition 31/37 (dropout 0.1) (321s)\n"}
+,{"stream_name":"stdout","time":2775.779583168,"data":"  [seed 1] condition 31/37 (dropout 0.1) (321s)\n"}
+,{"stream_name":"stdout","time":2815.199341186,"data":"  [seed 1] condition 37/37 (dropout 0.6) (360s)\n"}
+,{"stream_name":"stdout","time":2815.23190597,"data":"seed1_rf: wrote 222 rows\n"}
+,{"stream_name":"stdout","time":2815.233094446,"data":"== job pamap2 seed 1 rf took 6.0 min\n"}
+,{"stream_name":"stdout","time":2815.407764987,"data":"  [seed 1] condition 37/37 (dropout 0.6) (360s)\n"}
+,{"stream_name":"stdout","time":2815.407797005,"data":"seed1_rf: wrote 222 rows\n"}
+,{"stream_name":"stdout","time":2815.407802947,"data":"== job pamap2 seed 1 rf took 6.0 min\n"}
+,{"stream_name":"stdout","time":2815.869983618,"data":"== pamap2 s1: exit 0 after 6 min\n"}
+,{"stream_name":"stdout","time":2848.529117245,"data":"batches: 6882; datasets ['motionsense', 'pamap2', 'uci_har', 'wisdm']; seeds [np.int64(0), np.int64(1), np.int64(2)]\n"}
+,{"stream_name":"stdout","time":2848.529161863,"data":"\n"}
+,{"stream_name":"stdout","time":2848.529168949,"data":"Breakdown point (position 1-9, nan = never breaks), mean over seeds:\n"}
+,{"stream_name":"stdout","time":2848.529174249,"data":"fault                     awgn  drift  dropout  spikes\n"}
+,{"stream_name":"stdout","time":2848.52917973,"data":"dataset     model regime                              \n"}
+,{"stream_name":"stdout","time":2848.529185857,"data":"motionsense rf    aug      6.5    5.2      7.9     7.1\n"}
+,{"stream_name":"stdout","time":2848.52919132,"data":"                  clean    3.2    2.2      5.9     3.9\n"}
+,{"stream_name":"stdout","time":2848.52919701,"data":"pamap2      rf    aug      4.0    3.3      6.9     4.9\n"}
+,{"stream_name":"stdout","time":2848.529202482,"data":"                  clean    2.5    2.1      5.9     4.3\n"}
+,{"stream_name":"stdout","time":2848.529207652,"data":"uci_har     rf    aug      7.2    5.3      7.8     7.0\n"}
+,{"stream_name":"stdout","time":2848.529212922,"data":"                  clean    3.8    2.8      6.9     5.0\n"}
+,{"stream_name":"stdout","time":2848.529218418,"data":"wisdm       rf    aug      6.4    5.8      6.5     8.2\n"}
+,{"stream_name":"stdout","time":2848.529223857,"data":"                  clean    3.8    2.9      4.7     4.9\n"}
+,{"stream_name":"stdout","time":2848.529229422,"data":"\n"}
+,{"stream_name":"stdout","time":2848.529234694,"data":"AUROC (broken vs not), mean over models and regimes:\n"}
+,{"stream_name":"stdout","time":2848.529240449,"data":"fault                 awgn  drift  dropout  spikes\n"}
+,{"stream_name":"stdout","time":2848.529246102,"data":"dataset     detector                              \n"}
+,{"stream_name":"stdout","time":2848.529251759,"data":"motionsense atc       0.98   0.98     0.98    0.98\n"}
+,{"stream_name":"stdout","time":2848.529257309,"data":"            disagree  0.95   0.93     0.96    0.96\n"}
+,{"stream_name":"stdout","time":2848.529262984,"data":"            msp       0.99   0.99     0.97    0.98\n"}
+,{"stream_name":"stdout","time":2848.529268548,"data":"pamap2      atc       0.94   0.99     0.98    0.99\n"}
+,{"stream_name":"stdout","time":2848.529273944,"data":"            disagree  0.92   0.99     0.96    0.98\n"}
+,{"stream_name":"stdout","time":2848.529279212,"data":"            msp       0.97   0.98     0.99    0.99\n"}
+,{"stream_name":"stdout","time":2848.529284658,"data":"uci_har     atc       0.97   0.98     0.97    0.96\n"}
+,{"stream_name":"stdout","time":2848.529289881,"data":"            disagree  0.77   0.78     0.92    0.85\n"}
+,{"stream_name":"stdout","time":2848.529295989,"data":"            msp       0.97   0.98     0.98    0.97\n"}
+,{"stream_name":"stdout","time":2848.529316971,"data":"wisdm       atc       0.45   0.67     0.90    0.74\n"}
+,{"stream_name":"stdout","time":2848.529321743,"data":"            disagree  0.50   0.67     0.86    0.72\n"}
+,{"stream_name":"stdout","time":2848.529326298,"data":"            msp       0.44   0.69     0.91    0.72\n"}
+,{"stream_name":"stdout","time":2848.529331264,"data":"\n"}
+,{"stream_name":"stdout","time":2848.529335689,"data":"Alarm rates: false alarms on harmless / clean batches, detection of broken batches (mean over groups):\n"}
+,{"stream_name":"stdout","time":2848.529340762,"data":"          false_alarm_harmless  false_alarm_clean  detection_broken\n"}
+,{"stream_name":"stdout","time":2848.529345542,"data":"detector                                                           \n"}
+,{"stream_name":"stdout","time":2848.529349987,"data":"atc                      0.357              0.264             0.903\n"}
+,{"stream_name":"stdout","time":2848.529354592,"data":"disagree                 0.336              0.247             0.881\n"}
+,{"stream_name":"stdout","time":2848.529359019,"data":"frechet                    NaN                NaN               NaN\n"}
+,{"stream_name":"stdout","time":2848.529363572,"data":"mahal                      NaN                NaN               NaN\n"}
+,{"stream_name":"stdout","time":2848.529369501,"data":"msp                      0.435              0.291             0.925\n"}
+,{"stream_name":"stdout","time":2848.529374076,"data":"\n"}
+,{"stream_name":"stdout","time":2848.529378617,"data":"Median lead (positions) and missed share, by detector and fault:\n"}
+,{"stream_name":"stdout","time":2848.529383424,"data":"          lead                      missed                     \n"}
+,{"stream_name":"stdout","time":2848.529387876,"data":"fault     awgn drift dropout spikes   awgn drift dropout spikes\n"}
+,{"stream_name":"stdout","time":2848.529392329,"data":"detector                                                       \n"}
+,{"stream_name":"stdout","time":2848.529396845,"data":"atc       1.12  0.17    0.80   1.50   0.14   0.0     0.0    0.0\n"}
+,{"stream_name":"stdout","time":2848.529401145,"data":"disagree  0.63  0.25    1.83   1.09   0.00   0.0     0.0    0.0\n"}
+,{"stream_name":"stdout","time":2848.529405978,"data":"msp       1.21  0.24    1.07   1.50   0.09   0.0     0.0    0.0\n"}
+,{"stream_name":"stdout","time":2848.737860547,"data":"batches: 6882; datasets ['motionsense', 'pamap2', 'uci_har', 'wisdm']; seeds [np.int64(0), np.int64(1), np.int64(2)]\n"}
+,{"stream_name":"stdout","time":2848.737890282,"data":"\n"}
+,{"stream_name":"stdout","time":2848.737895948,"data":"Breakdown point (position 1-9, nan = never breaks), mean over seeds:\n"}
+,{"stream_name":"stdout","time":2848.737900906,"data":"fault                     awgn  drift  dropout  spikes\n"}
+,{"stream_name":"stdout","time":2848.737905524,"data":"dataset     model regime                              \n"}
+,{"stream_name":"stdout","time":2848.737909813,"data":"motionsense rf    aug      6.5    5.2      7.9     7.1\n"}
+,{"stream_name":"stdout","time":2848.737914387,"data":"                  clean    3.2    2.2      5.9     3.9\n"}
+,{"stream_name":"stdout","time":2848.737919114,"data":"pamap2      rf    aug      4.0    3.3      6.9     4.9\n"}
+,{"stream_name":"stdout","time":2848.737923761,"data":"                  clean    2.5    2.1      5.9     4.3\n"}
+,{"stream_name":"stdout","time":2848.737928496,"data":"uci_har     rf    aug      7.2    5.3      7.8     7.0\n"}
+,{"stream_name":"stdout","time":2848.737932953,"data":"                  clean    3.8    2.8      6.9     5.0\n"}
+,{"stream_name":"stdout","time":2848.737937986,"data":"wisdm       rf    aug      6.4    5.8      6.5     8.2\n"}
+,{"stream_name":"stdout","time":2848.737952356,"data":"                  clean    3.8    2.9      4.7     4.9\n"}
+,{"stream_name":"stdout","time":2848.737955522,"data":"\n"}
+,{"stream_name":"stdout","time":2848.737958443,"data":"AUROC (broken vs not), mean over models and regimes:\n"}
+,{"stream_name":"stdout","time":2848.737961529,"data":"fault                 awgn  drift  dropout  spikes\n"}
+,{"stream_name":"stdout","time":2848.737964654,"data":"dataset     detector                              \n"}
+,{"stream_name":"stdout","time":2848.73796776,"data":"motionsense atc       0.98   0.98     0.98    0.98\n"}
+,{"stream_name":"stdout","time":2848.737970798,"data":"            disagree  0.95   0.93     0.96    0.96\n"}
+,{"stream_name":"stdout","time":2848.737973837,"data":"            msp       0.99   0.99     0.97    0.98\n"}
+,{"stream_name":"stdout","time":2848.737976883,"data":"pamap2      atc       0.94   0.99     0.98    0.99\n"}
+,{"stream_name":"stdout","time":2848.737979965,"data":"            disagree  0.92   0.99     0.96    0.98\n"}
+,{"stream_name":"stdout","time":2848.737983018,"data":"            msp       0.97   0.98     0.99    0.99\n"}
+,{"stream_name":"stdout","time":2848.737996176,"data":"uci_har     atc       0.97   0.98     0.97    0.96\n"}
+,{"stream_name":"stdout","time":2848.737999531,"data":"            disagree  0.77   0.78     0.92    0.85\n"}
+,{"stream_name":"stdout","time":2848.738003146,"data":"            msp       0.97   0.98     0.98    0.97\n"}
+,{"stream_name":"stdout","time":2848.738006173,"data":"wisdm       atc       0.45   0.67     0.90    0.74\n"}
+,{"stream_name":"stdout","time":2848.738009289,"data":"            disagree  0.50   0.67     0.86    0.72\n"}
+,{"stream_name":"stdout","time":2848.738012331,"data":"            msp       0.44   0.69     0.91    0.72\n"}
+,{"stream_name":"stdout","time":2848.738015409,"data":"\n"}
+,{"stream_name":"stdout","time":2848.738018373,"data":"Alarm rates: false alarms on harmless / clean batches, detection of broken batches (mean over groups):\n"}
+,{"stream_name":"stdout","time":2848.738021787,"data":"          false_alarm_harmless  false_alarm_clean  detection_broken\n"}
+,{"stream_name":"stdout","time":2848.738025108,"data":"detector                                                           \n"}
+,{"stream_name":"stdout","time":2848.738028287,"data":"atc                      0.357              0.264             0.903\n"}
+,{"stream_name":"stdout","time":2848.738031422,"data":"disagree                 0.336              0.247             0.881\n"}
+,{"stream_name":"stdout","time":2848.738034572,"data":"frechet                    NaN                NaN               NaN\n"}
+,{"stream_name":"stdout","time":2848.738037679,"data":"mahal                      NaN                NaN               NaN\n"}
+,{"stream_name":"stdout","time":2848.738042055,"data":"msp                      0.435              0.291             0.925\n"}
+,{"stream_name":"stdout","time":2848.738045215,"data":"\n"}
+,{"stream_name":"stdout","time":2848.73804815,"data":"Median lead (positions) and missed share, by detector and fault:\n"}
+,{"stream_name":"stdout","time":2848.738051322,"data":"          lead                      missed                     \n"}
+,{"stream_name":"stdout","time":2848.738054358,"data":"fault     awgn drift dropout spikes   awgn drift dropout spikes\n"}
+,{"stream_name":"stdout","time":2848.738057458,"data":"detector                                                       \n"}
+,{"stream_name":"stdout","time":2848.738060496,"data":"atc       1.12  0.17    0.80   1.50   0.14   0.0     0.0    0.0\n"}
+,{"stream_name":"stdout","time":2848.738063604,"data":"disagree  0.63  0.25    1.83   1.09   0.00   0.0     0.0    0.0\n"}
+,{"stream_name":"stdout","time":2848.73806901,"data":"msp       1.21  0.24    1.07   1.50   0.09   0.0     0.0    0.0\n"}
+,{"stream_name":"stdout","time":2848.941368359,"data":"analysis exit 0 (it needs several finished jobs; the raw files are kept either way)\n"}
+,{"stream_name":"stdout","time":2848.941406764,"data":"11 finished jobs: ['motionsense/bd_seed0_rf.csv', 'motionsense/bd_seed1_rf.csv', 'motionsense/bd_seed2_rf.csv', 'pamap2/bd_seed0_rf.csv', 'pamap2/bd_seed1_rf.csv', 'uci_har/bd_seed0_rf.csv', 'uci_har/bd_seed1_rf.csv', 'uci_har/bd_seed2_rf.csv', 'wisdm/bd_seed0_rf.csv', 'wisdm/bd_seed1_rf.csv', 'wisdm/bd_seed2_rf.csv']\n"}
+,{"stream_name":"stderr","time":2852.525010753,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2852.525046729,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2852.719513942,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2852.719543379,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2853.654899712,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2853.77345006,"data":"[NbConvertApp] Writing 19662 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2857.234468243,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2857.952341214,"data":"[NbConvertApp] Writing 298717 bytes to __results__.html\n"}
+]

@@ -185,6 +185,45 @@ Tests (need saved checkpoints, which the next run produces):
 2. rescale corrupted windows to their original spread: if the favoured class disappears, amplitude caused it;
 3. change one property of clean windows at a time (amplitude, then frequency content) and record when predictions flip.
 
+## 7.5 Second run (2026-12-02): four models
+
+`results_kaggle/chain/stress/` (3 seeds; forest on PAMAP2: 2). Same partly processed inputs as the first run, so **not**
+the unfiltered-signal question. Equal-power conversion as in 7.2.
+
+**Expectations against results.**
+- E1 (drift > noise > spikes) is **not general**. Clean-trained deep models: drift worst on UCI-HAR, MotionSense and
+  PAMAP2 (all three models), noise worst on WISDM (all three). Clean-trained Random Forest: noise worst on all four.
+- Question 7: the forest reaches the collapse point at milder noise, drift and spikes than every deep model on all four
+  datasets (clean training); mixed for missing samples. Collapse is not specific to deep learning. Each model's collapse
+  is measured from its own clean accuracy.
+- Section 7.4's "never a still activity" is **false**: e.g. lying under noise on PAMAP2, sitting with the forest on
+  MotionSense.
+- WISDM under noise: all four models, every seed, predict jogging for all windows.
+
+Clean accuracy (%, clean training; MotionSense / PAMAP2 / UCI-HAR / WISDM): ResNet 87/62/91/82, InceptionTime
+90/62/91/78, DeepConvLSTM 92/71/89/78, forest 97/90/91/77. The deep models are weak on PAMAP2; cause not established.
+
+**Alarms** still exceed the 5% target on clean batches (means 15-32% by score); not to be reported.
+
+Later the same day, `analysis/stress_summary.py` recomputed these with the median over seeds, added absolute
+accuracies and a 5/20-point threshold check, and found that much of the deep models' PAMAP2 weakness comes from the
+left-handed test subject 108 (38-60% against 68-81% on the other two; forest 92%). The draft is `report/paper_stress/`.
+
+## 7.6 Why that class: tests from the saved checkpoints
+
+`analysis/why_class.py`; deep models, clean training, level 9; UCI-HAR, MotionSense, WISDM (9 model-seed runs each).
+- **Fault alone** (no activity in the input) often gives the same favoured class as the corrupted data: WISDM noise
+  jogging 100% in both; WISDM drift jogging 77% (82%); MotionSense drift jogging 73% (74%); UCI-HAR drift walking
+  downstairs 53% (54%). Not always (MotionSense spikes: downstairs alone, jogging with data).
+- **Amplitude alone** (clean windows times a constant): x4 moves WISDM to jogging (92% of windows) and MotionSense to
+  jogging (53%); x0.1 moves everything to still classes.
+- **Restoring each window's clean mean and spread** raises accuracy (e.g. UCI-HAR noise 48 to 81%), but a control with
+  pure noise given the same statistics already scores 47% (WISDM), 64% (UCI-HAR), 69% (MotionSense). Those statistics
+  carry class information, so this test **does not** show that amplitude caused the collapse.
+
+Reading: under extreme faults the models largely respond to the fault itself, and large amplitude pulls towards vigorous
+classes on WISDM and MotionSense. Frequency content has not been varied; the forest and PAMAP2 were not tested.
+
 ## 8. Contribution (intended)
 
 A practical ranking of sensor faults for activity classifiers that shows both when a model breaks and what it wrongly

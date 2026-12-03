@@ -1,0 +1,361 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\title{Which Sensor Faults Break Wearable Activity Classifiers?\\Collapse Points and Prediction Bias}
+
+\author{
+Md Akmol Masud$^{\dagger}$, [Co-author]$^{\ddagger}$ \\
+$^{\dagger}$[Affiliation], [Email] \quad $^{\ddagger}$[Affiliation], [Email] }
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sensor corruption can make an activity classifier fail long before its output becomes obviously unreliable. We measure how quickly different faults cause failure and which labels attract the resulting predictions. We inject Gaussian noise, baseline drift, spikes, and missing samples at nine severities into four wearable-activity datasets. We evaluate three deep networks---ResNet, InceptionTime, and DeepConvLSTM---and a Random Forest using handcrafted features. We define a collapse point as the severity at which accuracy first falls 10 percentage points below the model's own clean accuracy. When additive faults are compared at equal injected power, spikes are the least harmful in all 16 clean-trained dataset--model pairs. The most harmful fault depends on both dataset and model: drift is worst for the deep networks on three datasets, whereas noise is worst for the deep networks on WISDM and for the forest on all four datasets. The forest reaches collapse at milder noise, drift, and spikes than every deep network, although its absolute accuracy under corruption is not uniformly lower. Fault-augmented training delays collapse in 63 of 64 cases. Under extreme corruption, predictions can concentrate on a single activity: with severe noise on WISDM, every model and seed assigns more than 99.8\% of windows to jogging. For the three deep networks, applying the noise to an all-zero recording produces the same dominant label. These results are exploratory: the faults are synthetic and are applied to inputs that are partly preprocessed.
+\end{abstract}
+
+\begin{IEEEkeywords}
+human activity recognition, sensor faults, robustness, distribution shift, class-wise errors
+\end{IEEEkeywords}
+
+\section{Introduction}
+Wearable-activity classifiers are usually evaluated on clean test data, although deployed sensors can drift, become noisy, produce spikes, or lose samples. Eventual failure under sufficiently severe corruption is expected; the more useful questions are how early failure occurs, whether the answer depends on the fault and the dataset, and what the classifier reports after it has failed. A model that assigns nearly every corrupted window to one activity creates a different operational risk from a model whose errors remain dispersed.
+
+We address these questions with a dense severity sweep across four datasets and four model families. Specifically, we ask:
+\begin{itemize}
+\item At what severity does each model collapse under each fault, and which fault reaches collapse with the least added power?
+\item Is early collapse specific to deep learning, or does it also occur for a forest using handcrafted features?
+\item Which activities absorb the errors, and does the underlying activity still affect predictions when the fault is extreme?
+\end{itemize}
+
+The study is intended as a controlled robustness analysis rather than a model leaderboard. We therefore compare each model with its own clean baseline, report both relative and absolute performance, and treat the results as exploratory because the faults are synthetic and the inputs are not uniformly raw.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  panel/.style={draw, rounded corners=3pt, line width=.7pt, inner sep=7pt},
+  main/.style={draw, rounded corners=2pt, align=center, minimum height=11mm,
+               text width=34mm, font=\small, fill=white},
+  chip/.style={draw, rounded corners=2pt, align=center, minimum height=7mm,
+               text width=25mm, font=\footnotesize},
+  outcome/.style={draw, rounded corners=2pt, align=center, minimum height=11mm,
+                  text width=40mm, font=\small, fill=white},
+  arrow/.style={-{Latex[length=2mm]}, line width=.8pt, draw=black!70}
+]
+  \node[panel, fill=blue!5, minimum width=54mm, minimum height=35mm] (p1) {};
+  \node[font=\bfseries\small, anchor=north west] at ([xshift=3mm,yshift=-2mm]p1.north west)
+    {1\quad PREPARE};
+  \node[main, below=8mm of p1.north] (data) {Four datasets\\subject-wise split};
+  \node[main, below=5mm of data] (prep) {Training-set standardisation\\and stream reconstruction};
+
+  \node[panel, fill=orange!6, minimum width=77mm, minimum height=35mm,
+        right=8mm of p1] (p2) {};
+  \node[font=\bfseries\small, anchor=north west] at ([xshift=3mm,yshift=-2mm]p2.north west)
+    {2\quad STRESS};
+  \node[main, below=8mm of p2.north] (faults) {One fault at a time\\nine severity levels};
+  \node[chip, fill=orange!18, below left=5mm and 3mm of faults] (noise) {Gaussian noise};
+  \node[chip, fill=orange!18, below=5mm of faults] (drift) {Baseline drift};
+  \node[chip, fill=orange!18, below right=5mm and 3mm of faults] (spikes) {Spikes};
+  \node[chip, fill=orange!18, below=5mm of drift] (missing) {Missing samples};
+
+  \node[panel, fill=green!6, minimum width=77mm, minimum height=35mm,
+        right=8mm of p2] (p3) {};
+  \node[font=\bfseries\small, anchor=north west] at ([xshift=3mm,yshift=-2mm]p3.north west)
+    {3\quad EVALUATE};
+  \node[main, below=8mm of p3.north] (train) {Clean or fault-augmented\\training};
+  \node[main, below=5mm of train] (models) {ResNet \(\cdot\) InceptionTime\\DeepConvLSTM \(\cdot\) Random Forest};
+
+  \draw[arrow] (p1.east) -- (p2.west);
+  \draw[arrow] (p2.east) -- (p3.west);
+  \draw[arrow] (data) -- (prep);
+  \draw[arrow] (faults) -- (drift);
+  \draw[arrow] (faults) -- (missing);
+  \draw[arrow] (train) -- (models);
+
+  \node[outcome, fill=purple!6, below=9mm of p1.south east, anchor=north east] (collapse)
+    {Accuracy curves\\collapse points and fault-power ranking};
+  \node[outcome, fill=purple!6, below=9mm of p3.south west, anchor=north west] (classes)
+    {Favoured classes\\fault-alone prediction control};
+  \draw[arrow] (p3.south) -- (models.south |- collapse.north);
+  \draw[arrow] (p3.south) -- (classes.north);
+\end{tikzpicture}%
+}
+\caption{Experimental workflow. The study moves from subject-wise data preparation to a controlled fault sweep and then to model evaluation. The two outcome blocks separate robustness measurements from the analysis of prediction concentration.}
+\label{fig:workflow}
+\end{figure*}
+
+\section{Related Work}
+\emph{Signal faults in activity recognition.} Deep models are now standard for sensor-based activity recognition, and noisy sensory data is one of the field's recognised problems~\cite{chen2021survey}. Motion artefacts can reduce recognition performance sharply, and for locomotion a plain Kalman filter has been reported to do worse than the noisy signal itself~\cite{mohammed2017}. Proposed remedies include augmentation~\cite{um2017,iwana2021,salunkhe2024}, a denoising autoencoder trained on simulated noise and missing data~\cite{xaviar2024centaur}, and architectures designed for flawed or missing sensor data~\cite{liu2024wavelet,fan2026mcstn,hamadameen2026}. A recent cross-dataset benchmark found model-dependent degradation under synthetic perturbations, and did not cover calibration drift or intermittent acquisition failures~\cite{turdalyuly2026}. Our focus is not a new defence: we sweep nine severities to locate where each model fails and what it reports afterwards.
+
+\emph{Other sources of shift.} Accuracy also falls when sensors are displaced on the body~\cite{banos2014} or when devices and their handling differ between training and use~\cite{stisen2015}. Recent work corrects placement shifts without labels~\cite{tang2026}. Such shifts are outside our fault set, but they matter for reading our PAMAP2 results (Section~\ref{sec:clean}).
+
+\emph{Corruption benchmarks and class behaviour.} Image benchmarks evaluate classifiers at graded corruption severities~\cite{hendrycks2019}, and robustness gains can depend on how similar training augmentations are to the test corruptions~\cite{mintun2021}. Average accuracy can hide large differences between classes, shown for adversarially and normally trained image classifiers~\cite{tian2021,benz2021} and under common corruptions~\cite{medi2024}. ReLU networks can also give high-confidence predictions far from their training data~\cite{hein2019}.
+
+\emph{Models and evaluation.} Residual and fully convolutional networks are common time-series baselines~\cite{wang2017}, InceptionTime is a widely used convolutional architecture~\cite{ismailfawaz2020}, and DeepConvLSTM combines convolution and recurrence for wearable data~\cite{ordonez2016,hochreiter1997}. Broad comparisons also include strong non-deep methods~\cite{middlehurst2024}. Subject-wise evaluation matters because other splits can overstate performance~\cite{dehghani2019,braganca2022}. We make no claim of being first to study these faults; our literature search was limited.
+
+\section{Method}
+Fig.~\ref{fig:workflow} outlines the study. Models are trained on some subjects, clean or with added faults, and then tested on other subjects whose recordings receive one fault at a time.
+\subsection{Data}
+\begin{table}[t]
+\caption{Datasets. Test subjects are the same for every seed.}
+\label{tab:data}
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset & Test subj. & Ch. & Classes & Samples & Hz & Windows \\
+\midrule
+UCI-HAR~\cite{anguita2013} & 9 & 9 & 6 & 128 & 50 & 2947 \\
+MotionSense~\cite{malekzadeh2019} & 8 & 9 & 6 & 128 & 50 & 6954 \\
+WISDM v1.1~\cite{kwapisz2011} & 12 & 3 & 6 & 64 & 20 & 12007 \\
+PAMAP2~\cite{reiss2012} & 3 & 18 & 12 & 128 & 50 & 6171 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+Table~\ref{tab:data} lists the datasets; \emph{samples} is the window length and \emph{windows} is the number of test windows. Splits are subject-wise~\cite{dehghani2019}; windows overlap by 50\%; and validation subjects are sampled separately for each seed. Channels are standardised using training-set statistics. The inputs are therefore not uniformly raw: UCI-HAR inertial signals were filtered by the dataset authors, MotionSense contains the phone's fused motion output, and PAMAP2 gaps are interpolated before the signals are low-pass filtered during downsampling from 100 to 50\,Hz. WISDM is closest to a raw accelerometer stream.
+
+\subsection{Faults}
+\begin{table}[t]
+\caption{The nine severity levels. Noise is a signal-to-noise ratio. Spikes list the rate and the standard deviation of a spike. Missing is the share of samples lost.}
+\label{tab:faults}
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Level & Noise (dB) & Drift (amp.) & Spikes (\%, mag.) & Missing (\%) \\
+\midrule
+1 & 30 & 0.1 & 0.1, 2 & 2 \\
+2 & 20 & 0.25 & 0.2, 2 & 5 \\
+3 & 15 & 0.5 & 0.5, 3 & 10 \\
+4 & 10 & 0.75 & 1, 3 & 15 \\
+5 & 5 & 1 & 2, 4 & 20 \\
+6 & 2.5 & 1.5 & 3, 4 & 30 \\
+7 & 0 & 2 & 5, 5 & 40 \\
+8 & -2.5 & 3 & 8, 5 & 50 \\
+9 & -5 & 4 & 12, 6 & 60 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_signals.pdf}
+\caption{What each fault looks like as it gets stronger, on 6\,s of walking from a UCI-HAR test subject (total acceleration, $x$ axis, standardised units), produced by the experiment's code. Mild, moderate and severe: noise 15, 5, 0\,dB; drift amplitude 0.25, 0.75, 1.5; spikes 0.2, 1, 3\% of samples (standard deviation 2, 3, 4); missing 5, 15, 30\%. All are among the tested levels. Each column has its own vertical scale.}
+\label{fig:signals}
+\end{figure*}
+Fig.~\ref{fig:signals} illustrates the four fault processes. Faults are added after standardisation, so their amplitudes are expressed in units of the training-set standard deviation (Table~\ref{tab:faults}). Because adjacent windows overlap, we first reconstruct each continuous recording and corrupt each sample once before re-windowing. Noise is white Gaussian noise. Drift is a per-channel sinusoid with a random phase and a frequency of 0.2--1.2 cycles per window. Spikes are random samples receiving an additive Gaussian perturbation. Missing samples are represented by one zero-valued burst per channel in each window-length block. The same corrupted test data are supplied to every model and seed, and faults are applied one at a time.
+
+\subsection{Models and training}
+We evaluate a 1-D ResNet~\cite{wang2017} (3.85 million parameters), a single InceptionTime network~\cite{ismailfawaz2020} (0.49 million), DeepConvLSTM~\cite{ordonez2016} (0.56 million, without peephole connections), and a 300-tree Random Forest~\cite{breiman2001}. The forest uses per-channel time- and frequency-domain statistics together with per-sensor magnitude and correlation features computed from each potentially corrupted window. The neural networks share a training budget: Adam, learning rate $10^{-3}$, 30 epochs, and weight decay $10^{-4}$ (zero for DeepConvLSTM); we retain the epoch with the highest validation accuracy. The batch size is 128, with larger batches for the largest training sets. For augmented training, the validation score averages clean and corrupted accuracy. These are common experimental settings, not the training recipes from the cited papers, and no model-specific hyperparameter search was performed.
+
+Each model is trained in two regimes. \emph{Clean} training uses uncorrupted data. \emph{Augmented} training corrupts each training recording with probability 0.8 using one of the four fault types. Severity is drawn uniformly from noise at 0--15\,dB, drift amplitudes of 0.15--1.25, spike rates of 0.2--2.5\% with standard deviations of 1--4, or 5--30\% missing samples; the draw is renewed each epoch. The forest instead stacks four independently corrupted copies of the training set. Thus, augmented models see the same fault families as at test time, but not the most extreme levels. We use three seeds, except for the PAMAP2 forest, which has two.
+
+\subsection{Measures}
+We average accuracy over test subjects. The \emph{collapse point} is the first severity at which accuracy falls 10 percentage points below the same model's clean accuracy, with linear interpolation between adjacent tested levels. We report the median collapse point over seeds. To compare noise, drift, and spikes on a common scale, we convert each collapse point to a signal-to-fault power ratio in decibels and assume unit signal power per standardised channel. For noise, this value is the SNR itself; for drift of amplitude $a$, it is $-20\log_{10}(a/\sqrt{2})$; and for spikes with rate $r$ and standard deviation $s$, it is $-10\log_{10}(r s^2)$. Higher values indicate collapse with less injected fault power. Missing samples are not additive and are therefore not converted. For class behaviour, we record the share of test windows assigned to each label at level~9.
+
+To test whether the underlying activity still matters at level~9, we also feed the deep networks the same fault applied to an all-zero recording (\emph{fault alone}).
+
+The analysis is exploratory. The questions and measures were settled after an initial run with one network, and the study was not preregistered.
+
+\section{Results}
+\subsection{Clean and corrupted accuracy}
+\label{sec:clean}
+\begin{table}[t]
+\caption{Accuracy (\%) on clean test data, mean over subjects and seeds.}
+\label{tab:clean}
+\centering\small\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Training & Dataset & ResNet & Incept. & DCLSTM & RF \\
+\midrule
+clean & UCI-HAR & 91.2 & 91.1 & 89.5 & 90.8 \\
+ & MotionSense & 87.2 & 89.9 & 92.1 & 96.6 \\
+ & WISDM & 82.1 & 78.3 & 78.5 & 77.0 \\
+ & PAMAP2 & 62.5 & 62.4 & 70.7 & 89.8 \\
+\midrule
+augmented & UCI-HAR & 91.7 & 91.0 & 89.8 & 91.9 \\
+ & MotionSense & 87.3 & 90.9 & 92.6 & 95.0 \\
+ & WISDM & 79.4 & 77.3 & 75.1 & 74.4 \\
+ & PAMAP2 & 67.7 & 67.0 & 72.8 & 86.7 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+Table~\ref{tab:clean} gives the clean baselines; Fig.~\ref{fig:curves} shows the complete accuracy curves. The deep networks perform similarly on UCI-HAR but are substantially weaker than the forest on PAMAP2. Much of this gap is driven by one participant. Subject 108 is left-handed and wears the wrist sensor on the dominant hand: the clean-trained networks reach 38--60\% on this subject, compared with 68--81\% on the other two test subjects, whereas the forest reaches 92\%. Comparisons between the forest and neural networks on PAMAP2 should therefore be interpreted cautiously.
+
+\subsection{Which faults matter}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_curves.pdf}
+\caption{Accuracy against severity level for clean-trained models, mean over seeds. Rows are datasets, columns faults; levels are defined in Table~\ref{tab:faults}.}
+\label{fig:curves}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_collapse.pdf}
+\caption{Collapse points as signal-to-fault power ratio. Further right means the model collapses with less added power. A hollow marker means the median run never collapsed, so the value is a bound.}
+\label{fig:collapse}
+\end{figure*}
+\begin{table}[t]
+\caption{Collapse points of clean-trained models in physical units (median over seeds). For noise a higher SNR means earlier collapse; for the other faults a lower value does.}
+\label{tab:collapse}
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Model & Noise (dB) & Drift (amp.) & Spikes (\%) & Missing (\%) \\
+\midrule
+UCI-HAR & ResNet & 4.0 & 0.65 & 3.2 & 33 \\
+ & Incept. & 2.7 & 0.67 & 4.3 & 32 \\
+ & DCLSTM & 1.9 & 0.53 & 5.5 & 37 \\
+ & RF & 11.5 & 0.42 & 2.1 & 38 \\
+\midrule
+MotionSense & ResNet & 7.5 & 0.33 & 2.3 & 43 \\
+ & Incept. & 8.3 & 0.49 & 2.3 & 41 \\
+ & DCLSTM & 4.4 & 0.35 & 3.2 & 39 \\
+ & RF & 14.0 & 0.29 & 1.0 & 29 \\
+\midrule
+WISDM & ResNet & 8.9 & 0.66 & 2.4 & 20 \\
+ & Incept. & 5.4 & 1.01 & 3.5 & 24 \\
+ & DCLSTM & 8.1 & 0.80 & 3.4 & 17 \\
+ & RF & 11.5 & 0.43 & 2.0 & 18 \\
+\midrule
+PAMAP2 & ResNet & 0.8 & 0.57 & 4.3 & 41 \\
+ & Incept. & 3.9 & 0.51 & 3.2 & 41 \\
+ & DCLSTM & 3.8 & 0.59 & 3.1 & 46 \\
+ & RF & 17.4 & 0.27 & 1.3 & 29 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+Fig.~\ref{fig:collapse} and Table~\ref{tab:collapse} show the collapse points. Under clean training, spikes required the greatest injected power to cause collapse in all 16 dataset--model pairs. Drift and noise exchanged places across settings: all three networks were most sensitive to drift on UCI-HAR, MotionSense, and PAMAP2, but to noise on WISDM. The forest was most sensitive to noise on all four datasets; its noise-versus-drift difference was less than 1.2\,dB on UCI-HAR, MotionSense, and WISDM.
+
+Missing samples cause collapse after 29--46\% of samples are lost on UCI-HAR, MotionSense, and PAMAP2, but after only 17--24\% on WISDM. WISDM has both the shortest windows and only three channels, so these data cannot distinguish between those explanations.
+
+The qualitative ranking is not an artefact of the 10-point definition. With thresholds of 5 and 20 points, spikes remained the least harmful additive fault in all 16 pairs, and the most harmful fault for the networks was unchanged. For the forest, noise remained the most harmful fault except on one dataset at the 5-point threshold.
+
+\subsection{Is early collapse a deep learning problem?}
+\begin{table}[t]
+\caption{Accuracy (\%) averaged over the nine severity levels, clean training. Best per row in bold.}
+\label{tab:absolute}
+\centering\small\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Fault & ResNet & Incept. & DCLSTM & RF \\
+\midrule
+UCI-HAR & Gaussian noise & 78.5 & \textbf{78.8} & 77.3 & 54.3 \\
+ & Baseline drift & 61.0 & \textbf{64.7} & 57.5 & 55.5 \\
+ & Spikes & 79.4 & 80.7 & \textbf{81.2} & 70.7 \\
+ & Missing samples & 81.5 & 80.2 & 81.7 & \textbf{82.1} \\
+\midrule
+MotionSense & Gaussian noise & 62.9 & 63.2 & \textbf{72.3} & 51.0 \\
+ & Baseline drift & 42.9 & 48.2 & \textbf{49.6} & 41.1 \\
+ & Spikes & 65.9 & 68.4 & \textbf{76.0} & 73.1 \\
+ & Missing samples & 81.4 & 83.8 & 84.3 & \textbf{84.6} \\
+\midrule
+WISDM & Gaussian noise & 59.8 & \textbf{59.8} & 56.8 & 54.0 \\
+ & Baseline drift & 60.4 & \textbf{60.8} & 57.5 & 51.4 \\
+ & Spikes & 65.5 & 65.2 & \textbf{66.0} & 63.1 \\
+ & Missing samples & \textbf{64.2} & 64.2 & 60.3 & 55.0 \\
+\midrule
+PAMAP2 & Gaussian noise & 52.7 & 50.5 & \textbf{57.4} & 50.9 \\
+ & Baseline drift & 36.6 & 38.1 & 42.3 & \textbf{47.0} \\
+ & Spikes & 52.3 & 51.5 & 59.5 & \textbf{63.0} \\
+ & Missing samples & 54.8 & 54.6 & 65.8 & \textbf{77.4} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+Not in this comparison. The forest reaches collapse at milder noise, drift, and spikes than all three networks on all four datasets; for missing samples, this occurs on two datasets. Because collapse is measured relative to each model's own clean accuracy, Table~\ref{tab:absolute} also reports absolute accuracy averaged over the nine severity levels. That view is mixed: the forest is the weakest model under noise on UCI-HAR, MotionSense, and WISDM, but the strongest under missing samples on UCI-HAR, MotionSense, and PAMAP2, and under drift and spikes on PAMAP2, where its clean baseline is also much higher. This is a comparison of these particular networks with this particular feature set, not a general comparison between deep and non-deep learning.
+
+\subsection{Effect of augmented training}
+Augmented training moved the collapse point to a more severe level in 63 of 64 dataset--model--fault cases (Fig.~\ref{fig:collapse}, bottom row). The exception was InceptionTime under missing samples on PAMAP2. Spikes remained the least harmful additive fault in 14 of 16 pairs. This result measures the benefit of training on a fault family when that same family appears at test time; it does not establish robustness to unseen faults.
+
+\subsection{Where predictions go}
+\begin{table}[t]
+\caption{The most frequent predicted class at severity level~9, clean training, averaged over the four models and their seeds. \emph{Clean} and \emph{Fault} are that class's share of predictions on clean and corrupted test windows; \emph{Runs} counts the model--seed runs in which it is also the top class.}
+\label{tab:classes}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lllrrr}
+\toprule
+Dataset & Fault & Top class & Clean (\%) & Fault (\%) & Runs \\
+\midrule
+UCI-HAR & Gaussian noise & walking down & 15 & 46 & 5/12 \\
+ & Baseline drift & walking up & 16 & 46 & 6/12 \\
+ & Spikes & walking down & 15 & 43 & 5/12 \\
+ & Missing samples & sitting & 17 & 38 & 9/12 \\
+\midrule
+MotionSense & Gaussian noise & jogging & 9 & 56 & 6/12 \\
+ & Baseline drift & jogging & 9 & 52 & 7/12 \\
+ & Spikes & jogging & 9 & 47 & 6/12 \\
+ & Missing samples & standing & 20 & 30 & 7/12 \\
+\midrule
+WISDM & Gaussian noise & jogging & 28 & 100 & 12/12 \\
+ & Baseline drift & jogging & 28 & 77 & 9/12 \\
+ & Spikes & jogging & 28 & 90 & 12/12 \\
+ & Missing samples & upstairs & 13 & 46 & 12/12 \\
+\midrule
+PAMAP2 & Gaussian noise & rope jumping & 3 & 28 & 3/11 \\
+ & Baseline drift & running & 4 & 30 & 4/11 \\
+ & Spikes & rope jumping & 3 & 29 & 4/11 \\
+ & Missing samples & ironing & 13 & 22 & 8/11 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+Table~\ref{tab:classes} shows that extreme faults do not distribute errors evenly. On WISDM, noise sends more than 99.8\% of windows to jogging in all 12 model--seed runs, although jogging accounts for only 28\% of predictions on clean input. Spikes send 90\% of windows to jogging and drift 77\%. Missing samples instead increase the share assigned to upstairs from 13\% to 46\%. MotionSense also leans toward jogging under noise, drift, and spikes (47--56\%, from 9\% on clean input), although only about half of the runs agree on it as the top class. Under missing samples, UCI-HAR leans toward sitting and MotionSense toward standing. PAMAP2 has no comparably dominant label: no class exceeds 30\% on average. Thus, the favoured class is stable in some dataset--fault combinations but varies with model and seed in others.
+
+The networks are also confident when this happens. On WISDM with level-9 noise, their mean top-class probability exceeds 99\% while accuracy is about one third; under the same fault it is 86--96\% on UCI-HAR and MotionSense. The forest was less confident than the networks at level~9 in every dataset--fault setting, although it still averaged 92\% for noise on WISDM.
+
+\subsection{Does the activity still matter?}
+\begin{table}[t]
+\caption{Level 9, clean-trained deep networks: most frequent predicted class, its mean share (\%), and the number of the nine model--seed runs in which it is the top class.}
+\label{tab:only}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Dataset & Fault & Activity + fault & Fault alone \\
+\midrule
+WISDM & Gaussian noise & jogging 100 (9/9) & jogging 100 (9/9) \\
+ & Baseline drift & jogging 82 (6/9) & jogging 77 (6/9) \\
+ & Spikes & jogging 98 (9/9) & jogging 92 (9/9) \\
+\midrule
+MotionSense & Gaussian noise & downstairs 69 (6/9) & downstairs 88 (6/9) \\
+ & Baseline drift & jogging 74 (7/9) & jogging 73 (7/9) \\
+ & Spikes & jogging 65 (5/9) & downstairs 78 (6/9) \\
+\midrule
+UCI-HAR & Gaussian noise & walking 57 (4/9) & walking 94 (3/9) \\
+ & Baseline drift & walk down 54 (6/9) & walk down 53 (6/9) \\
+ & Spikes & walking 55 (3/9) & walking 89 (3/9) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+In several cases, removing the activity barely changes the dominant prediction (Table~\ref{tab:only}). On WISDM, the fault alone produces jogging under noise, drift, and spikes, with shares close to those obtained when activity is present. MotionSense and UCI-HAR show the same pattern for drift. In these settings, the networks appear to respond primarily to the fault. The pattern is not universal: for MotionSense spikes, the dominant class differs between the activity-plus-fault and fault-alone inputs.
+
+One possible mechanism is increased amplitude. Multiplying clean WISDM windows by 4, without adding a fault, sends 92\% of them to jogging; the corresponding figure for MotionSense is 53\%. Multiplying by 0.1 instead shifts predictions toward stationary classes. These controls are consistent with fault power resembling vigorous movement, but they do not isolate amplitude from frequency content. They also do not explain the UCI-HAR results, and PAMAP2 was not tested.
+
+\section{Limitations}
+Several limitations constrain the interpretation. First, the faults are synthetic, applied one at a time, and not calibrated to the frequency or severity of failures in real hardware. Accordingly, ``least harmful'' describes equal injected power, not field risk. The power conversion also assumes unit signal power per standardised channel. Second, faults are added after standardisation to inputs that are partly preprocessed; results on raw sensor signals may differ. Third, the test sets are small---PAMAP2 has only three test subjects---and three seeds provide limited information about training variability. Fourth, the networks were not tuned individually, and we did not include convolutional-kernel methods that perform strongly in broader time-series comparisons~\cite{middlehurst2024}. Finally, the fault-alone and amplitude controls cover only the deep networks on three datasets. We also tested label-free warning scores, but their false-alarm rates on clean data remained well above the 5\% target; we therefore do not present them as a functioning detector.
+
+\section{Conclusion}
+Across these experiments, the most consequential fault depends on both the dataset and the model. The consistent exception is sparse spikes: at equal injected power, they require more power to reach collapse than noise or drift. The Random Forest reaches collapse earlier than the deep networks for noise, drift, and spikes when each model is measured against its own clean baseline, although its absolute corrupted accuracy is not always lower. Under extreme corruption, predictions can settle on a single activity, and the fault alone can sometimes produce the same label. A failed classifier may therefore appear confident while reporting a systematic error. Fault-augmented training delays collapse when the test fault belongs to the training distribution. Future work should repeat the study on raw signals, evaluate faults not seen during training, and relate synthetic severities to real sensor failures.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
