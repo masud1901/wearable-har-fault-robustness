@@ -38,11 +38,13 @@ About 2.2 GPU hours were left until Saturday Dec 5.
 **New paper draft (2026-12-02):** `report/paper_stress/` (stress-test results; the earlier paper in `report/paper/`
 is unchanged). Numbers, tables and figures: `python3 -m analysis.stress_summary`. Not yet compiled.
 Upload `report/paper_stress/` to Overleaf. Open points:
-- `main.tex` was edited by hand: tables are typed inline, so the script no longer updates them.
-- The workflow figure in `main.tex` is TikZ. From reading the code (not rendered): one arrow ends in empty space, the
-  Noise and Spikes boxes are wider than their panel, "Missing samples" falls below it, and one arrow crosses a box.
+- 2026-12-03: the main measure in `report/paper_stress/` is now per-subject macro F1 (collapse = 10-point F1 drop), not accuracy.
+  `docs/research_statement.md` numbers are still accuracy based.
+- Tables are typed inside `main.tex`. `analysis.stress_summary` writes copies to `results_kaggle/chain/stress/summary/latex/`; copy changes into `main.tex` by hand.
+- 2026-12-03: Table III (fault alone) was wrong (it averaged each run's top class) and is corrected; abstract and
+  TikZ workflow figure revised. The figure has not been rendered; check it on first compile.
 - An illustrated alternative is in `figures/fig_workflow.pdf` (`analysis/fig_workflow.py`), not used by `main.tex`.
-- Checkpoints (`*.pt`) are not in git; they are on the original computer and in the Kaggle outputs.
+- Checkpoints (`*.pt`) are not in git; they are in the Kaggle outputs (copy in `results_kaggle/chain/stress/checkpoints/`).
 
 Next steps:
 1. Alarm rates are still above target; find out why the deep models are weak on PAMAP2.

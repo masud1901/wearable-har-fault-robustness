@@ -212,11 +212,13 @@ left-handed test subject 108 (38-60% against 68-81% on the other two; forest 92%
 ## 7.6 Why that class: tests from the saved checkpoints
 
 `analysis/why_class.py`; deep models, clean training, level 9; UCI-HAR, MotionSense, WISDM (9 model-seed runs each).
-- **Fault alone** (no activity in the input) often gives the same favoured class as the corrupted data: WISDM noise
-  jogging 100% in both; WISDM drift jogging 77% (82%); MotionSense drift jogging 73% (74%); UCI-HAR drift walking
-  downstairs 53% (54%). Not always (MotionSense spikes: downstairs alone, jogging with data).
+- **Fault alone** (no activity in the input) gives the same favoured class as the corrupted data in several cases
+  (share of that class, fault alone against with data): WISDM noise jogging 100% (100%), drift 58% (70%), spikes 92%
+  (98%); MotionSense drift jogging 65% (68%); UCI-HAR drift walking downstairs 36% (38%). Not always (MotionSense
+  noise and spikes, UCI-HAR spikes).
 - **Amplitude alone** (clean windows times a constant): x4 moves WISDM to jogging (92% of windows) and MotionSense to
-  jogging (53%); x0.1 moves everything to still classes.
+  jogging (49%); x0.1 moves everything to still classes.
+- Corrected 2026-12-03: earlier shares here averaged each run's top class, whichever class that was.
 - **Restoring each window's clean mean and spread** raises accuracy (e.g. UCI-HAR noise 48 to 81%), but a control with
   pure noise given the same statistics already scores 47% (WISDM), 64% (UCI-HAR), 69% (MotionSense). Those statistics
   carry class information, so this test **does not** show that amplitude caused the collapse.

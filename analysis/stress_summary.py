@@ -2,8 +2,10 @@
 
     python3 -m analysis.stress_summary
 
-Collapse point: per seed, the first severity where the subject-averaged accuracy is 10 points below that seed's clean
-accuracy, linearly interpolated between levels (as analyze_breakdown.breakdown_point); the median over seeds is reported, with "never" ranked beyond the last
+The performance measure is macro F1 per test subject (over the activities that subject performed), averaged over
+subjects; accuracy is kept for the clean baselines.
+
+Collapse point: per seed, the first severity where that F1 is 10 points below that seed's clean F1, linearly interpolated between levels (as analyze_breakdown.breakdown_point); the median over seeds is reported, with "never" ranked beyond the last
 level, then converted to physical units and, for noise, drift and spikes, to a signal-to-fault power ratio (unit
 signal power per normalised channel; higher = collapses with less fault power = more harmful).
 """
@@ -13,6 +15,7 @@ import os
 
 import numpy as np
 import pandas as pd
+from sklearn.metrics import f1_score
 
 from analysis import plot_style as ps
 from experiments.run_breakdown import GRIDS
@@ -45,14 +48,39 @@ def physical(fault, pos):
     return 100 * np.interp(pos, x, g), np.nan
 
 
+def subject_f1(results):
+    """Macro F1 of every run, condition and test subject, over the activities that the subject performed."""
+    rows = []
+    for ds in DATASETS:
+        for path in sorted(glob.glob(os.path.join(results, ds, "preds_seed*.npz"))):
+            z = np.load(path)
+            seed, model = os.path.basename(path)[len("preds_seed"):-len(".npz")].split("_", 1)
+            y, subject = z["y"], z["subject"]
+            cond = [str(c).split("|") for c in z["cond"]]
+            masks = {int(s): subject == s for s in np.unique(subject)}
+            for key in (k for k in z.files if "__" in k):
+                pred = z[key]
+                for ci, (fault, level, _) in enumerate(cond):
+                    for sid, m in masks.items():
+                        f1 = f1_score(y[m], pred[ci][m], labels=np.unique(y[m]), average="macro", zero_division=0)
+                        rows.append(dict(dataset=ds, model=model, regime=key.split("__")[1], seed=int(seed),
+                                         fault=fault, sev_idx=int(level), subject=sid, f1=f1))
+    return pd.DataFrame(rows)
+
+
 def load(results):
+    """-> (one row per run, condition and subject; subject-averaged macro F1 curves)."""
     df = pd.concat([pd.read_csv(f) for f in glob.glob(os.path.join(results, "*", "bd_seed*.csv"))], ignore_index=True)
-    curves = df.groupby(["dataset", "model", "regime", "seed", "fault", "sev_idx"]).accuracy.mean()
+    keys = ["dataset", "model", "regime", "seed", "fault", "sev_idx", "subject"]
+    n = len(df)
+    df = df.merge(subject_f1(results), on=keys, validate="one_to_one")
+    assert len(df) == n, "every result row needs its predictions"
+    curves = df.groupby(keys[:-1]).f1.mean()
     return df, curves
 
 
 def collapse_table(curves, points=10):
-    """points: the accuracy drop that counts as collapse (10 by definition; 5 and 20 as a sensitivity check)."""
+    """Macro-F1 percentage-point drop used as collapse threshold (10 by default; 5 and 20 for sensitivity checks)."""
     rows = []
     keys = curves.reset_index()[["dataset", "model", "regime", "seed"]].drop_duplicates()
     for ds, m, r, s in keys.itertuples(index=False):
@@ -115,7 +143,7 @@ def fig_curves(curves, out):
             if i == 0:
                 ax.set_title(ps.LABEL[f])
             if j == 0:
-                ax.set_ylabel(f"{ps.LABEL[ds]}\naccuracy (%)")
+                ax.set_ylabel(f"{ps.LABEL[ds]}\nmacro F1 (%)")
             ax.set_xticks([0, 3, 6, 9], ["clean", "3", "6", "9"])
             ax.set_ylim(0, 100)
     for ax in axes[-1]:
@@ -167,7 +195,7 @@ def write(out, name, cols, head, rows):
         f.write("\\bottomrule\n\\end{tabular}\n")
 
 
-def latex_tables(curves, col, shares, why_csv, out):
+def latex_tables(df, curves, col, shares, why_csv, out):
     os.makedirs(out, exist_ok=True)
     lab = lambda ds: ps.LABEL[ds]
     short = {"resnet": "ResNet", "inception": "Incept.", "deepconvlstm": "DCLSTM", "rf": "RF"}
@@ -177,12 +205,16 @@ def latex_tables(curves, col, shares, why_csv, out):
           [[str(i + 1), f"{g['awgn'][i]:g}", f"{g['drift'][i]:g}", f"{100 * g['spikes'][i][0]:g}, {g['spikes'][i][1]:g}",
             f"{100 * g['dropout'][i]:g}"] for i in range(9)])
 
-    clean = 100 * curves.xs("clean", level="fault").groupby(["dataset", "regime", "model"]).mean()
-    write(out, "clean", "llrrrr", "Training & Dataset & " + " & ".join(short[m] for m in MODELS),
-          [r for regime in ("clean", "aug") for r in
-           ([[("clean" if regime == "clean" else "augmented") if ds == DATASETS[0] else "", lab(ds)] +
-             [f"{clean[(ds, regime, m)]:.1f}" for m in MODELS] for ds in DATASETS] +
-            ([None] if regime == "clean" else []))])
+    f1 = 100 * curves.xs("clean", level="fault").groupby(["dataset", "regime", "model"]).mean()
+    acc = 100 * (df[df.fault == "clean"].groupby(["dataset", "regime", "model", "seed"]).accuracy.mean()
+                 .groupby(["dataset", "regime", "model"]).mean())
+    rows = []
+    for measure, table in (("F1", f1), ("Acc.", acc)):
+        for regime in ("clean", "aug"):
+            name = f"{measure}, " + ("clean" if regime == "clean" else "augm.")
+            rows += [[name if ds == DATASETS[0] else "", lab(ds)] + [f"{table[(ds, regime, m)]:.1f}" for m in MODELS]
+                     for ds in DATASETS] + [None]
+    write(out, "clean", "llrrrr", "Measure, training & Dataset & " + " & ".join(short[m] for m in MODELS), rows[:-1])
 
     c = col[col.regime == "clean"].set_index(["dataset", "model", "fault"])
     rows = []
@@ -227,13 +259,16 @@ def latex_tables(curves, col, shares, why_csv, out):
             rows.append(None)
     write(out, "classes", "lllrrr", "Dataset & Fault & Top class & Clean (\\%) & Fault (\\%) & Runs", rows)
 
-    d = pd.read_csv(why_csv)
+    d = pd.read_csv(why_csv)                                     # share of every class in every model-seed run
     d = d[d.variant.isin(["fault", "fault only"]) & (d.fault != "clean") & (d.fault != "dropout")]
 
     def cell(g):
-        top = g.top_class.mode().iloc[0]
+        """The class with the largest mean share, that share, and the runs in which it is the top class."""
+        mean = g.groupby("cls").share.mean()
+        top = mean.idxmax()
+        tops = g.loc[g.groupby(["model", "seed"]).share.idxmax(), "cls"]
         name = top.replace("walking_downstairs", "walk down").replace("walking_down", "walk down").replace("_", " ")
-        return f"{name} {100 * g.top_share.mean():.0f} ({int((g.top_class == top).sum())}/{len(g)})"
+        return f"{name} {100 * mean[top]:.0f} ({int((tops == top).sum())}/{len(tops)})"
     rows = []
     for ds in ("wisdm", "motionsense", "uci_har"):
         for f in ("awgn", "drift", "spikes"):
@@ -265,7 +300,7 @@ def sensitivity(curves):
 def report(df, curves, col, shares):
     pct = (100 * curves).round(1)
     clean = pct.xs("clean", level="fault").groupby(["dataset", "regime", "model"]).mean()
-    print("CLEAN ACCURACY (%)\n", clean.unstack("model")[MODELS].round(1).to_string())
+    print("CLEAN MACRO F1 (%)\n", clean.unstack("model")[MODELS].round(1).to_string())
     c = col.copy()
     c["txt"] = [("never" if r.bound == "never" else f"{r.value:.2g}{'*' if r.bound else ''}") for r in c.itertuples()]
     print("\nCOLLAPSE POINT in fault units (awgn SNR dB, drift amplitude, spikes rate %, dropout %)")
@@ -284,9 +319,9 @@ def report(df, curves, col, shares):
         print(f"  {f:8s} collapses before every deep model (own baseline): {rel}/4")
     mean_f = (curves[curves.index.get_level_values("fault") != "clean"]
               .groupby(["dataset", "regime", "fault", "model"]).mean() * 100)
-    print("\nABSOLUTE accuracy averaged over the nine levels (%), clean training")
+    print("\nABSOLUTE macro F1 averaged over the nine levels (%), clean training")
     print(mean_f.xs("clean", level="regime").unstack("model")[MODELS].round(1).to_string())
-    print("\nABSOLUTE accuracy averaged over the nine levels (%), augmented training")
+    print("\nABSOLUTE macro F1 averaged over the nine levels (%), augmented training")
     print(mean_f.xs("aug", level="regime").unstack("model")[MODELS].round(1).to_string())
 
     print("\nFAVOURED CLASS at level 9, clean training: mean share over model-seed runs; runs agreeing on the top")
@@ -306,7 +341,7 @@ def main(results, figures, tables, latex):
     col.round(3).to_csv(os.path.join(tables, "collapse.csv"), index=False)
     shares.groupby(["dataset", "regime", "fault", "cls"]).share.mean().round(4).to_csv(
         os.path.join(tables, "class_shares_level9.csv"))
-    latex_tables(curves, col, shares, os.path.join(os.path.dirname(results), "why_class", "why_class.csv"), latex)
+    latex_tables(df, curves, col, shares, os.path.join(os.path.dirname(results), "why_class", "why_class_shares.csv"), latex)
     fig_curves(curves, figures)
     fig_collapse(col, figures)
     report(df, curves, col, shares)
@@ -318,6 +353,6 @@ if __name__ == "__main__":
     ap.add_argument("--results-dir", default="results_kaggle/chain/stress/results_stress")
     ap.add_argument("--figures", default="report/paper_stress/figures")
     ap.add_argument("--tables", default="results_kaggle/chain/stress/summary")
-    ap.add_argument("--latex", default="report/paper_stress/tables")
+    ap.add_argument("--latex", default="results_kaggle/chain/stress/summary/latex")   # copy into main.tex by hand
     a = ap.parse_args()
     main(a.results_dir, a.figures, a.tables, a.latex)

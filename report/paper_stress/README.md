@@ -3,9 +3,12 @@
 "Which sensor faults matter?" Exploratory results of the second stress-test run. The earlier paper
 (`report/paper/`) is a separate study and is unchanged.
 
+All tables are typed inside `main.tex`; there is no separate tables folder.
+
 Rebuild figures and tables from the results (needs `results_kaggle/chain/stress/`):
 
     python3 -m analysis.stress_summary
+    python3 -m analysis.stress_figures        # confidence, per-activity recall and collapse-arrow figures
     python3 -m analysis.fig_workflow          # illustrated workflow figure (not used by main.tex); needs the WISDM data
     python3 -m analysis.fig_stress_signals    # signal figure; needs the UCI-HAR data (KALMANHAR_DATA)
 

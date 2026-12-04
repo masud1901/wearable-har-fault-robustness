@@ -11,3 +11,4 @@ __pycache__/
 *.pth
 /data
 /report/
+.slim/deepwork/
