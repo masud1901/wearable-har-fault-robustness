@@ -53,12 +53,21 @@ def test_subjects_disjoint_after_split(name):
     assert not (tr & va) and not (tr & te) and not (va & te) and len(tr) >= 2
 
 
-def test_small_models_param_budget_and_tap_points():
+def test_model_param_budgets_and_tap_points():
+    parameter_ranges = {
+        "cnn": (15_000, 50_000),
+        "cnn_lstm": (15_000, 50_000),
+        "transformer": (15_000, 50_000),
+        "resnet": (3_800_000, 3_900_000),
+        "inception": (480_000, 500_000),
+        "deepconvlstm": (350_000, 860_000),
+    }
     for channels, window in ((9, 128), (3, 64), (18, 128)):
         for name in sm.SMALL:
             m = sm.build_small(name, channels, 6)
             n = sm.count_params(m)
-            assert 15_000 <= n <= 50_000, (name, n)
+            low, high = parameter_ranges[name]
+            assert low <= n <= high, (name, channels, n, low, high)
             x = torch.randn(3, channels, window)
             z = m.trunk(x)
             assert z.shape[1] == m.feat_dim and m.pool(z).shape == (3, m.feat_dim, 1)
