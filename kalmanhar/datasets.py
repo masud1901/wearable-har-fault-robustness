@@ -179,4 +179,16 @@ LOADERS = {"uci_har": load_uci_har, "motionsense": load_motionsense, "wisdm": lo
 def load_raw(name):
     if name not in LOADERS:
         raise ValueError(f"unknown dataset {name!r}; choose from {NAMES}")
-    return LOADERS[name]()
+    cache = os.environ.get("KALMANHAR_CACHE")                    # parsing the text files is slow (PAMAP2)
+    if not cache:
+        return LOADERS[name]()
+    path = os.path.join(cache, f"{name}_raw.npz")
+    if os.path.exists(path):
+        z = np.load(path)
+        return z["X"], z["y"], z["subject"], z["test"], [str(c) for c in z["classes"]]
+    X, y, subject, test, classes = LOADERS[name]()
+    os.makedirs(cache, exist_ok=True)
+    tmp = f"{path}.{os.getpid()}.npz"
+    np.savez(tmp, X=X, y=y, subject=subject, test=test, classes=np.array(classes))
+    os.replace(tmp, path)                                        # parallel jobs never see a partial file
+    return X, y, subject, test, classes

@@ -1,0 +1,24 @@
+{
+ "rf__clean": {
+  "thresholds": {
+   "msp": 0.3266294793809983,
+   "atc": 0.43540669856459335,
+   "mahal": NaN,
+   "frechet": NaN
+  },
+  "val_acc": 0.8326411321335179,
+  "atc_t": 0.5033333333313132,
+  "n_val_subjects": 7
+ },
+ "rf__aug": {
+  "thresholds": {
+   "msp": 0.34661084529797614,
+   "atc": 0.3875598086124402,
+   "mahal": NaN,
+   "frechet": NaN
+  },
+  "val_acc": 0.840793724042455,
+  "atc_t": 0.49333333333137336,
+  "n_val_subjects": 7
+ }
+}

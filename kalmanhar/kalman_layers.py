@@ -156,7 +156,7 @@ def predict(model, X, subject, device):
 
 
 def fit_kf(model, data, device, seed, epochs=None, batch_size=None, lr=None, seq_len=16, tag="",
-           augment=None, transform=None, val_extra=None, log_every=5):
+           augment=None, transform=None, val_extra=None, log_every=5, weight_decay=0.0):
     """End-to-end training; best epoch by validation-subject accuracy.
 
     Default: clean training data. Optional hooks for noise-aware training:
@@ -173,7 +173,7 @@ def fit_kf(model, data, device, seed, epochs=None, batch_size=None, lr=None, seq
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed + 1000)
     model.to(device)
-    opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=lr)
+    opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=lr, weight_decay=weight_decay)
     ce = nn.CrossEntropyLoss()
     best_acc, best = -1.0, None
     Xv_t = transform(Xv) if transform else Xv

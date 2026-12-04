@@ -1,4 +1,4 @@
-"""The three recognisers: Random Forest, 1D-CNN, CNN-LSTM."""
+"""Model construction and training utilities used by the wearable stress study."""
 import numpy as np
 import torch
 from torch import nn
@@ -59,7 +59,7 @@ def predict(model, X, device, batch_size=4096):
 
 
 def build_torch(name, channels, classes):
-    """Neural recogniser by name. cfg.SIZE selects the small (15-25K params) or the original models."""
+    """Build a registered backbone; the stress notebooks use the ``small_models`` registry."""
     if cfg.SIZE == "small":
         from . import small_models
         return small_models.build_small(name, channels, classes)

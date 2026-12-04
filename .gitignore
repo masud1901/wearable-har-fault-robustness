@@ -1,13 +1,31 @@
-data/
-results/
-results_*/
+# Local datasets and generated run outputs
+/data
+/results/
+/results_colab/
+/results_local/
+/results_quick/
+results_kaggle/chain/*/data/
+results_kaggle/chain/*/repo/
+results_kaggle/chain/*/checkpoints/
+results_kaggle/chain/stress/summary/latex/
+
+# Bundles, model checkpoints, caches, and local environments
 *.zip
 __pycache__/
 *.pyc
-.pytest_cache/
 *.egg-info/
 .ipynb_checkpoints/
 *.pt
 *.pth
-/data
-/report/
+.slim/deepwork/
+
+# Local LaTeX build products
+/paper/main.pdf
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
