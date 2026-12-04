@@ -1,3 +1,0 @@
-
-$ /usr/bin/python3 -m analysis.summary --results-dir /kaggle/working/out/wisdm
-wrote /kaggle/working/out/wisdm/results_summary.md

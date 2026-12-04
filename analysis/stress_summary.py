@@ -1,4 +1,4 @@
-"""Numbers and figures of the stress-test paper (report/paper_stress), from the result files only.
+"""Numbers and figures for the stress-test paper (paper/), from the result files only.
 
     python3 -m analysis.stress_summary
 
@@ -152,38 +152,6 @@ def fig_curves(curves, out):
     fig.legend(h, lab, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.96), h_pad=0.5, w_pad=0.5)
     ps.savefig(fig, os.path.join(out, "fig_curves"))
-
-
-def fig_collapse(col, out):
-    faults = ["drift", "awgn", "spikes"]
-    fig, axes = ps.plt.subplots(2, 4, figsize=(ps.TEXT, 2.9), sharex=True, sharey=True)
-    for i, regime in enumerate(["clean", "aug"]):
-        for j, ds in enumerate(DATASETS):
-            ax = axes[i, j]
-            for k, m in enumerate(MODELS):
-                col_m, mk = STYLE[m]
-                g = col[(col.dataset == ds) & (col.regime == regime) & (col.model == m)].set_index("fault")
-                ax.plot([g.db[f] for f in faults], np.arange(3) + (k - 1.5) * 0.16, ls="none", marker=mk, ms=4.5,
-                        color=col_m, label=NAME[m])
-                for y_, f in enumerate(faults):                 # hollow: never collapsed, so the value is a bound
-                    if g.bound[f] == "never":
-                        ax.plot(g.db[f], y_ + (k - 1.5) * 0.16, marker=mk, ms=4.5, mfc="white", mec=col_m, ls="none")
-            ax.set_yticks(range(3), [ps.LABEL[f] for f in faults])
-            ax.grid(True, axis="x")
-            ax.axvline(0, color="#999999", lw=0.6)
-            if i == 0:
-                ax.set_title(ps.LABEL[ds])
-            if j == 0:
-                ax.annotate("clean training" if regime == "clean" else "augmented training", (-0.62, 0.5),
-                            xycoords="axes fraction", rotation=90, va="center", ha="center")
-    axes[0, 0].invert_yaxis()
-    for ax in axes[-1]:
-        ax.set_xlabel("signal / fault power (dB)")
-    h, lab = axes[0, 0].get_legend_handles_labels()
-    lab_h = dict(zip(lab, h))
-    fig.legend(lab_h.values(), lab_h.keys(), loc="upper center", ncol=4, bbox_to_anchor=(0.55, 1.0))
-    fig.tight_layout(rect=(0.02, 0, 1, 0.92), w_pad=0.6)
-    ps.savefig(fig, os.path.join(out, "fig_collapse"))
 
 
 def write(out, name, cols, head, rows):
@@ -343,7 +311,6 @@ def main(results, figures, tables, latex):
         os.path.join(tables, "class_shares_level9.csv"))
     latex_tables(df, curves, col, shares, os.path.join(os.path.dirname(results), "why_class", "why_class_shares.csv"), latex)
     fig_curves(curves, figures)
-    fig_collapse(col, figures)
     report(df, curves, col, shares)
     sensitivity(curves)
 
@@ -351,7 +318,7 @@ def main(results, figures, tables, latex):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--results-dir", default="results_kaggle/chain/stress/results_stress")
-    ap.add_argument("--figures", default="report/paper_stress/figures")
+    ap.add_argument("--figures", default="paper/figures")
     ap.add_argument("--tables", default="results_kaggle/chain/stress/summary")
     ap.add_argument("--latex", default="results_kaggle/chain/stress/summary/latex")   # copy into main.tex by hand
     a = ap.parse_args()

@@ -1,4 +1,4 @@
-"""Small neural recognisers (about 15-25K parameters) with the same tap points as the full models.
+"""One-dimensional backbones with common feature taps for the stress study.
 
 Every backbone exposes
     trunk(x)  : (B, C, T) -> (B, F, T')   feature map (Kalman "pre-pool" tap)
@@ -7,12 +7,10 @@ Every backbone exposes
     feat_dim  = F
 so ``kalman_layers.KFCNN`` works unchanged on all of them.
 
-  cnn       depthwise-separable 1D-CNN with global average pooling
-  cnn_lstm  the same conv stem followed by one LSTM layer (last state)
-  transformer  the same conv stem followed by one self-attention block (mean over time)
-  resnet    standard ResNet-18 layout in 1D (about 3.7M parameters; not small, the standard comparison model)
-  inception     one InceptionTime network (Ismail Fawaz et al. 2020); the paper's InceptionTime averages five
-  deepconvlstm  DeepConvLSTM (Ordonez & Roggen 2016)
+  resnet       one-dimensional ResNet-18 layout (about 3.85M parameters)
+  inception    one InceptionTime network (about 0.49M parameters)
+  deepconvlstm DeepConvLSTM (0.36--0.85M parameters, depending on channels)
+  cnn, cnn_lstm, transformer  compact comparison backbones retained in the registry
 """
 import math
 

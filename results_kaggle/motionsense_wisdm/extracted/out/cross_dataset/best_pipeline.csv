@@ -1,3 +1,0 @@
-dataset,selected,selected_family,best_kalman,best_nonkalman,kalman_minus_nonkalman_all_corrupted,lo,hi,params_selected,macs_selected,cpu_ms_selected
-motionsense,cnn|aug|hmm,non-Kalman,cnn|aug|kalman_logit,cnn|aug|hmm,-0.15,-1.287,1.043,20406.0,1223232.0,1.537
-wisdm,cnn|aug|hmm,non-Kalman,cnn|aug|kalman_logit,cnn|aug|hmm,1.752,-1.197,4.861,18966.0,519744.0,1.135

@@ -5,9 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kalmanhar"
 version = "0.1.0"
-description = "Kalman filtering and preprocessing for robust wearable human activity recognition"
+description = "Stress-testing wearable activity classifiers under synthetic sensor faults"
 requires-python = ">=3.9"
-dependencies = ["numpy", "scipy", "torch", "scikit-learn", "pandas", "matplotlib", "PyWavelets"]
+dependencies = ["numpy", "scipy", "torch", "scikit-learn", "pandas", "matplotlib"]
 
 [tool.setuptools.packages.find]
 include = ["kalmanhar*"]

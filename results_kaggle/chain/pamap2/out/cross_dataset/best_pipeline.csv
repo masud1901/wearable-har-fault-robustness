@@ -1,2 +1,0 @@
-dataset,selected,selected_family,best_kalman,best_nonkalman,kalman_minus_nonkalman_all_corrupted,lo,hi,params_selected,macs_selected,cpu_ms_selected
-pamap2,transformer|aug|hmm,non-Kalman,cnn|aug|kalman_logit,transformer|aug|hmm,-2.738,-6.045,-0.844,23868.0,1135680.0,1.266

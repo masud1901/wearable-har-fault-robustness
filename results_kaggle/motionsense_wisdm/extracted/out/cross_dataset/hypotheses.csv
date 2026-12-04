@@ -1,3 +1,0 @@
-dataset,H2_n_comparisons,H2_n_significant,H2_helps,H2_hurts,H2_pairs_with_sign_flip,H3_conditions,H3_best_snr_is_best_acc,H3_median_spearman,H3_mean_loss_pts,H4_adaptive_minus_fixed_awgn,H4_adaptive_minus_fixed_drift,H4_adaptive_minus_fixed_dropout,H4_adaptive_minus_fixed_spikes,H1_v2_pre_fixed_e2e,H1_v2_pre_adaptive_e2e,H1_v3_post_fixed_e2e,H1_v3_post_adaptive_e2e,H1_v2_pre_fixed_plugin,H1_v2_pre_adaptive_plugin,H1_v3_post_fixed_plugin,H1_v3_post_adaptive_plugin,H1_pre_minus_post_trained
-motionsense,156,84,81,3,3,36,3,-0.25,4.894,10.929,2.029,1.344,10.611,-3.522,-2.65,4.606,3.614,0.003,0.015,1.865,2.197,-7.196
-wisdm,156,54,23,31,12,36,22,0.5,1.6,0.616,-1.667,1.682,0.805,-0.126,0.454,2.155,4.7,-0.009,0.006,1.811,2.142,-3.263

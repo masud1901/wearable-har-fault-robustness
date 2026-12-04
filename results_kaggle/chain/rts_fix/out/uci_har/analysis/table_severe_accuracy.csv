@@ -1,7 +1,0 @@
-,,clean,awgn_L3,drift_L3,spikes_L3,dropout_L3
-rf,none,91.1,21.9,39.3,74.4,86.4
-rf,kalman_rts,90.8,71.1,36.3,89.8,88.4
-cnn,none,91.2,56.1,51.7,72.4,85.2
-cnn,kalman_rts,90.8,86.5,48.5,90.5,87.2
-cnn_lstm,none,89.9,47.4,47.2,63.5,82.7
-cnn_lstm,kalman_rts,89.8,85.0,44.6,89.6,83.6

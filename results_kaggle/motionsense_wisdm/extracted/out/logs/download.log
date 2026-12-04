@@ -1,4 +1,0 @@
-
-$ /usr/bin/python3 scripts/download_data.py --dest /kaggle/working/data --datasets motionsense wisdm
-motionsense: already present
-wisdm: already present

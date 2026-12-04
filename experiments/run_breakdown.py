@@ -24,7 +24,7 @@ import joblib
 import numpy as np
 import torch
 
-from experiments.run_heldout import KINDS, make_augment, mixed_validation
+from experiments.stress_augmentation import KINDS, make_augment, mixed_validation
 from kalmanhar import config as cfg, data as D, features as F, kalman_layers as kf, models, stream as S, warn as W
 
 # nine severities per fault, mild to extreme; the earlier study's three levels are among them
@@ -37,8 +37,7 @@ GRIDS = {
 }
 # backbone -> (epochs, lr, weight decay), all with Adam. Our own shared budget, NOT the training recipes of the
 # InceptionTime or DeepConvLSTM papers; the architectures follow the papers.
-RECIPES = {"resnet": (30, 1e-3, 1e-4), "inception": (30, 1e-3, 1e-4), "deepconvlstm": (30, 1e-3, 0.0),
-           "cnn": (15, 2e-3, 0.0)}
+RECIPES = {"resnet": (30, 1e-3, 1e-4), "inception": (30, 1e-3, 1e-4), "deepconvlstm": (30, 1e-3, 0.0)}
 # the non-deep reference: Random Forest on hand-crafted features (kalmanhar/features.py). A forest has no epochs, so
 # the augmented regime trains on this many independently corrupted copies of the training windows, stacked.
 RF_AUG_COPIES = 4
