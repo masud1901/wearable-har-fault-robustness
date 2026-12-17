@@ -95,9 +95,9 @@ def main(ckpt_dir, results_dir, datasets, out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt-dir", default="results_kaggle/chain/stress/checkpoints")
-    ap.add_argument("--results-dir", default="results_kaggle/chain/stress/results_stress")
+    ap.add_argument("--ckpt-dir", default="results/stress/checkpoints")
+    ap.add_argument("--results-dir", default="results/stress/results_stress")
     ap.add_argument("--datasets", nargs="+", default=["wisdm", "uci_har", "motionsense"])
-    ap.add_argument("--out", default="results_kaggle/chain/stress/why_class")
+    ap.add_argument("--out", default="results/stress/why_class")
     a = ap.parse_args()
     main(a.ckpt_dir, a.results_dir, a.datasets, a.out)

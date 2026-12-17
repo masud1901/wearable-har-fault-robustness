@@ -172,7 +172,7 @@ def main(results, figures):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results-dir", default="results_kaggle/chain/stress/results_stress")
-    ap.add_argument("--figures", default="report/paper_stress/figures")
+    ap.add_argument("--results-dir", default="results/stress/results_stress")
+    ap.add_argument("--figures", default="report/paper_cvpr/fig")
     a = ap.parse_args()
     main(a.results_dir, a.figures)

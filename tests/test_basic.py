@@ -128,22 +128,6 @@ def test_stream_overlap_shared_and_label_free():
     assert not np.allclose(c, X)
 
 
-def test_noiseaware_augment_corrupts_some_runs_keeps_overlap():
-    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from experiments.run_noiseaware import make_augment
-    from kalmanhar import stream
-    d, _, _ = data.load(0)
-    X, y, s = d["train"]
-    r = stream.find_runs(X, s)
-    aug = make_augment(X, r, p_clean=0.2)
-    out = aug(np.random.default_rng(0))
-    assert out.shape == X.shape and out.dtype == np.float32 and np.isfinite(out).all()
-    changed = np.array([not np.allclose(out[r == k], X[r == k]) for k in np.unique(r)])
-    assert 0.5 < changed.mean() < 0.95                         # ~80% of runs corrupted, ~20% clean
-    idx = np.flatnonzero(r == np.unique(r)[np.argmax(changed)])
-    assert len(idx) > 2 and np.allclose(out[idx[0], 64:], out[idx[1], :64])   # overlap shares corruption
-
-
 def test_download_script_detects_local_dataset():
     from scripts import download_data
     assert download_data.is_ready(cfg.UCI_ROOT)

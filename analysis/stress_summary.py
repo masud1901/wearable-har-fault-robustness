@@ -1,4 +1,4 @@
-"""Numbers and figures of the stress-test paper (report/paper_stress), from the result files only.
+"""Numbers and figures of the stress-test paper (report/paper_cvpr), from the result files only.
 
     python3 -m analysis.stress_summary
 
@@ -350,9 +350,9 @@ def main(results, figures, tables, latex):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results-dir", default="results_kaggle/chain/stress/results_stress")
-    ap.add_argument("--figures", default="report/paper_stress/figures")
-    ap.add_argument("--tables", default="results_kaggle/chain/stress/summary")
-    ap.add_argument("--latex", default="results_kaggle/chain/stress/summary/latex")   # copy into main.tex by hand
+    ap.add_argument("--results-dir", default="results/stress/results_stress")
+    ap.add_argument("--figures", default="report/paper_cvpr/fig")
+    ap.add_argument("--tables", default="results/stress/summary")
+    ap.add_argument("--latex", default="results/stress/summary/latex")   # copy into main.tex by hand
     a = ap.parse_args()
     main(a.results_dir, a.figures, a.tables, a.latex)

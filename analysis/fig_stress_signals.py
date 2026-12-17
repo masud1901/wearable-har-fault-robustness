@@ -55,5 +55,5 @@ def main(out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="report/paper_stress/figures")
+    ap.add_argument("--out", default="report/paper_cvpr/fig")
     main(ap.parse_args().out)

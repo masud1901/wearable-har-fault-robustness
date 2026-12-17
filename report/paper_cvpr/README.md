@@ -2,9 +2,10 @@
 
 This project uses the CVPR author kit as a conference-paper-style template for the
 ELEC 872 project. The course instructions, not CVPR conference submission rules,
-govern the report. The title is "Stress-Testing Wearable Activity Classifiers Under
-Synthetic Sensor Faults: Collapse Points and Prediction Shifts". Figures, tables,
-methods, and results are based on `report/paper_stress/`.
+govern the report. The title is "Severity-Dependent Robustness and Prediction Shifts
+in Wearable Activity Recognition Under Synthetic Sensor Faults".
+The figures and
+results are in `report/paper_cvpr/fig/` and `results/stress/`.
 
 ## Compile
 
@@ -28,8 +29,8 @@ requirements. The code must also be submitted separately.
 - `fig/` -- the five figure PDFs used by the paper (`fig_signals`, `fig_curves`,
   `fig_collapse_arrows`, `fig_confidence`, `fig_recall`); the workflow figure is TikZ
   inside `sec/1_intro.tex`
-- `main.bib` -- copied from `report/paper_stress/references.bib`; citation keys retained
-- `cvpr.sty`, `ieeenat_fullname.bst`, `preamble.tex` -- from `author-kit-CVPR2027-v1`
+- `main.bib` -- bibliography entries for the paper; citation keys retained
+- `cvpr.sty`, `ieeenat_fullname.bst`, `preamble.tex` -- CVPR 2027 template files
 
 ## Source-level checks performed
 

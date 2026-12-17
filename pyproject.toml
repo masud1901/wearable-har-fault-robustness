@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "kalmanhar"
+name = "wearable-har-fault-robustness"
 version = "0.1.0"
-description = "Kalman filtering and preprocessing for robust wearable human activity recognition"
+description = "Stress-testing wearable human activity classifiers under synthetic sensor faults"
 requires-python = ">=3.9"
 dependencies = ["numpy", "scipy", "torch", "scikit-learn", "pandas", "matplotlib", "PyWavelets"]
 

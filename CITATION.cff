@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
-title: "Kalman filtering for robust wearable activity recognition: signal-space vs feature-space"
+title: "Stress-testing wearable activity classifiers under synthetic sensor faults: collapse points and prediction shifts"
 type: software
 authors:
   - family-names: Masud

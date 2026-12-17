@@ -7,7 +7,7 @@ the tuned matched filter (configs/tuned/<dataset>.json). No training.
 Rows 1-3: clean (grey) and corrupted (colour) at the mild, moderate and severe level.
 Row 4: clean (grey) and the severe signal after the matched filter (colour).
 
-Usage: python3 -m analysis.fig_signals --out report/paper/figures
+Usage: python3 -m analysis.fig_signals --out report/paper_cvpr/fig
 """
 import argparse
 import json
@@ -84,7 +84,7 @@ def main(out, channel, seconds, seed):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="report/paper/figures")
+    ap.add_argument("--out", default="report/paper_cvpr/fig")
     ap.add_argument("--channel", type=int, default=6, help="default: total_acc_x (keeps gravity)")
     ap.add_argument("--seconds", type=float, default=8.0)
     ap.add_argument("--seed", type=int, default=0)

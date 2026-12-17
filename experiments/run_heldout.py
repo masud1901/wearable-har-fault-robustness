@@ -1,6 +1,6 @@
 """Held-out corruption: does robustness transfer to a corruption type the model never saw?
 
-Augmented models in run_noiseaware.py are trained on the same four corruption types they are tested on.
+Augmented models are trained on the same four corruption types they are tested on.
 Here every learned remedy is trained on three types and tested on the fourth (leave one corruption out);
 the held-out type is also excluded from the validation data used to pick the best epoch.
 

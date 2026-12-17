@@ -1,7 +1,5 @@
+/data
 data/
-results/
-results_*/
-*.zip
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -9,5 +7,6 @@ __pycache__/
 .ipynb_checkpoints/
 *.pt
 *.pth
-/data
-/report/
+*.zip
+*.aux
+*.log
