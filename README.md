@@ -1,4 +1,4 @@
-# Robustness of Wearable Activity Recognition Models Under Synthetic Sensor Faults: Severity-Dependent Performance and Prediction Shifts
+# Severity-Dependent Robustness and Prediction Shifts in Wearable Activity Recognition Under Synthetic Sensor Faults
 
 Official code, compact results, and report source for a study of how wearable human activity recognition (HAR) classifiers behave under synthetic sensor faults.
 
@@ -100,7 +100,7 @@ The report source and build instructions are in [`report/paper_cvpr/README.md`](
 ```bibtex
 @software{masud2026wearableharfault,
   author = {Masud, Md Akmol},
-  title  = {Robustness of Wearable Activity Recognition Models Under Synthetic Sensor Faults: Severity-Dependent Performance and Prediction Shifts},
+  title  = {Severity-Dependent Robustness and Prediction Shifts in Wearable Activity Recognition Under Synthetic Sensor Faults},
   year   = {2026},
   url    = {https://github.com/masud1901/wearable-har-fault-robustness}
 }

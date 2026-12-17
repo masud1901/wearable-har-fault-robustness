@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
-title: "Stress-testing wearable activity classifiers under synthetic sensor faults: collapse points and prediction shifts"
+title: "Severity-Dependent Robustness and Prediction Shifts in Wearable Activity Recognition Under Synthetic Sensor Faults"
 type: software
 authors:
   - family-names: Masud
