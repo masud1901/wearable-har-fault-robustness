@@ -1,6 +1,6 @@
 # Severity-Dependent Robustness and Prediction Shifts in Wearable Activity Recognition Under Synthetic Sensor Faults
 
-Official code, compact results, and report source for a study of how wearable human activity recognition (HAR) classifiers behave under synthetic sensor faults.
+Official code and compact results for a study of how wearable human activity recognition (HAR) classifiers behave under synthetic sensor faults.
 
 ## Overview
 
@@ -21,7 +21,7 @@ Each fault type is applied independently at nine severity levels using subject-w
 - Fault-augmented training delays collapse in 62 of 64 dataset–model–fault cases.
 - Under level-9 Gaussian noise on WISDM, every model–seed run assigns more than 99.8% of test windows to jogging; the fault-alone control also produces jogging as the top predicted class.
 
-The full report source is in [`report/paper_cvpr/`](report/paper_cvpr/).
+The paper source is maintained separately on Overleaf and is not tracked in this repository.
 
 ## Repository layout
 
@@ -31,7 +31,6 @@ kalmanhar/                  Core package: data loaders, stream corruption, model
 experiments/                Experiment runners (stress test and its helper definitions)
 analysis/                   Result aggregation, figures, tables, and class-bias diagnostics
 results/stress/             Compact stress-test outputs (CSVs, prediction arrays, summaries)
-report/paper_cvpr/          Report LaTeX source, figures, bibliography, and compile notes
 kaggle/                     Kaggle notebooks for the GPU and Random Forest runs
 configs/                    Tuned preprocessing parameters
 scripts/                    Dataset download helper
@@ -83,10 +82,6 @@ python -m pytest tests -q
 ```
 
 Some tests require the downloaded datasets and are skipped when those files are unavailable.
-
-## Paper source
-
-The report source and build instructions are in [`report/paper_cvpr/README.md`](report/paper_cvpr/README.md). Upload the `report/paper_cvpr/` folder to Overleaf and compile `main.tex` with pdfLaTeX + BibTeX.
 
 ## Data
 
