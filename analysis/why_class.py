@@ -37,7 +37,7 @@ def main(ckpt_dir, results_dir, datasets, out):
     conds = conditions(1)
     worst = {kind: next((i, v) for i, (k, lvl, v) in enumerate(conds) if k == kind and lvl == 9)
              for kind in ("awgn", "drift", "spikes", "dropout")}
-    rows = []
+    rows, shares = [], []                                     # top class per run; share of every class per run
     for ds in datasets:
         cfg.DATASET = ds
         for seed in (0, 1, 2):
@@ -72,12 +72,15 @@ def main(ckpt_dir, results_dir, datasets, out):
                         assert agree > 0.99, (ds, seed, name, kind, agree)
                     share = np.bincount(pred, minlength=len(names)) / len(pred)
                     k = int(share.argmax())
+                    shares += [dict(dataset=ds, model=name, seed=seed, fault=kind, variant=variant, cls=c,
+                                    share=share[i]) for i, c in enumerate(names)]
                     acc = float("nan") if variant == "fault only" else float(np.mean(pred == y))
                     rows.append(dict(dataset=ds, model=name, seed=seed, fault=kind, variant=variant,
                                      top_class=names[k], top_share=share[k], accuracy=acc))
     df = pd.DataFrame(rows)
     os.makedirs(out, exist_ok=True)
     df.round(4).to_csv(os.path.join(out, "why_class.csv"), index=False)
+    pd.DataFrame(shares).round(4).to_csv(os.path.join(out, "why_class_shares.csv"), index=False)
 
     def cell(g):
         top = g.top_class.mode().iloc[0]

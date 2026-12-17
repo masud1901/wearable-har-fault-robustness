@@ -1,6 +1,6 @@
 # Kalman Filtering for Robust Wearable Activity Recognition: Signal Space vs. Feature Space
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/masud1901/kalman-har-robustness/blob/main/notebooks/colab_reproduce.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/masud1901/wearable-har-fault-robustness/blob/main/notebooks/colab_reproduce.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 
@@ -98,7 +98,7 @@ tests/                unit tests
 ## Setup
 
 ```bash
-git clone https://github.com/masud1901/kalman-har-robustness.git && cd kalman-har-robustness
+git clone https://github.com/masud1901/wearable-har-fault-robustness.git && cd wearable-har-fault-robustness
 pip install -r requirements.txt && pip install -e .
 python scripts/download_data.py            # UCI-HAR, MotionSense, WISDM, PAMAP2 (~800 MB compressed; ~2.9 GB extracted for PAMAP2)
 python -m pytest tests -q
@@ -340,7 +340,7 @@ tuning-dependent and signs as the reproducible part.
   author = {Masud, Md Akmol},
   title  = {Kalman filtering for robust wearable activity recognition: signal space vs. feature space},
   year   = {2026},
-  url    = {https://github.com/masud1901/kalman-har-robustness}
+  url    = {https://github.com/masud1901/wearable-har-fault-robustness}
 }
 ```
 

@@ -67,7 +67,7 @@ kaggle kernels push -p <dir>                         # requires kernel-metadata.
 ## Command line (same thing outside a notebook)
 
 ```bash
-git clone https://github.com/masud1901/kalman-har-robustness.git && cd kalman-har-robustness
+git clone https://github.com/masud1901/wearable-har-fault-robustness.git && cd wearable-har-fault-robustness
 python kaggle/run_kaggle.py --datasets uci_har --budget-min 600 \
     --data-dir data --out-dir results --zip results_bundle.zip
 ```

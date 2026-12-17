@@ -1,0 +1,71 @@
+\section{Introduction}
+Wearable sensors support activity recognition in healthcare, fitness, and human--computer interaction, but measurements collected outside controlled settings can be affected by noise, baseline drift, transient spikes, and missing samples. These faults can change the signals presented to a classifier and, in turn, the reliability of its predictions.
+
+A common response is to preprocess or clean sensor signals before classification. Yet a transformation that suppresses one disturbance may leave another untouched, and aggressive filtering or reconstruction can also remove temporal information relevant to activity recognition. A smoother signal is therefore not necessarily a more useful input. Before choosing recovery methods, it is important to characterize how classifiers respond to specific faults and how that response changes as corruption becomes more severe.
+
+Prior work has explored imperfect sensor inputs through approaches such as data augmentation, denoising, and architectures intended to handle missing or unreliable measurements. However, a single aggregate score can obscure how a model fails: performance may decline gradually, or predictions may increasingly concentrate on one activity. Examining both performance and prediction behaviour can reveal failure modes that accuracy alone does not capture. In particular, we track class-wise recall, predicted-class shares, and the mean top-class probability; the latter is treated as a descriptive summary, not as a measure of calibration.
+
+We address this gap with a controlled evaluation of four synthetic faults: Gaussian noise, baseline drift, spikes, and missing samples. We introduce each fault independently at nine severity levels and evaluate ResNet, InceptionTime, DeepConvLSTM, and a Random Forest using handcrafted features on four wearable activity-recognition datasets with subject-wise splits. For each model, we define the \emph{collapse point} as the first severity at which macro F1 falls by at least 10 percentage points relative to its fault-free baseline. We also examine whether fault-augmented training delays collapse when the same fault type is encountered at evaluation. This design isolates the effects of individual faults. Simultaneous corruptions and signal-cleaning methods are left for future work.
+
+The study is guided by three questions:
+\begin{enumerate}
+    \item At what severity does each fault cause substantial performance loss, and how does the collapse point vary across datasets and model architectures?
+    \item Do the evaluated deep networks and the handcrafted-feature Random Forest show different degradation patterns?
+    \item How do predicted activity distributions change with severity, and to what extent does fault-augmented training delay collapse?
+\end{enumerate}
+
+By answering these questions, we characterize the limits and failure patterns of wearable activity classifiers under isolated sensor faults. The results provide a basis for subsequent work on compound corruptions and recovery methods that preserve task-relevant information.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  panel/.style={draw, rounded corners=3pt, line width=.7pt, inner sep=7pt},
+  main/.style={draw, rounded corners=2pt, align=center, minimum height=11mm,
+               text width=34mm, font=\small, fill=white},
+  chip/.style={draw, rounded corners=2pt, align=center, minimum height=7mm,
+               text width=25mm, font=\footnotesize},
+  outcome/.style={draw, rounded corners=2pt, align=center, minimum height=11mm,
+                  text width=40mm, font=\small, fill=white},
+  arrow/.style={-{Latex[length=2mm]}, line width=.8pt, draw=black!70}
+]
+  \node[panel, fill=blue!5, minimum width=54mm, minimum height=42mm] (p1) {};
+  \node[font=\bfseries\small, anchor=north west] at ([xshift=3mm,yshift=-2mm]p1.north west)
+    {1\quad PREPARE};
+  \node[main, below=8mm of p1.north] (data) {Four datasets\\subject-wise split};
+  \node[main, below=5mm of data] (prep) {Training-set standardization\\and stream reconstruction};
+
+  \node[panel, fill=orange!6, minimum width=77mm, minimum height=42mm,
+        right=8mm of p1] (p2) {};
+  \node[font=\bfseries\small, anchor=north west] at ([xshift=3mm,yshift=-2mm]p2.north west)
+    {2\quad STRESS};
+  \node[main, below=8mm of p2.north] (faults) {One fault at a time\\nine severity levels};
+  \node[chip, fill=orange!18, anchor=north east] (noise) at ([xshift=-1.5mm,yshift=-3mm]faults.south) {Gaussian noise};
+  \node[chip, fill=orange!18, anchor=north west] (drift) at ([xshift=1.5mm,yshift=-3mm]faults.south) {Baseline drift};
+  \node[chip, fill=orange!18, below=2mm of noise] (spikes) {Spikes};
+  \node[chip, fill=orange!18, below=2mm of drift] (missing) {Missing samples};
+
+  \node[panel, fill=green!6, minimum width=77mm, minimum height=42mm,
+        right=8mm of p2] (p3) {};
+  \node[font=\bfseries\small, anchor=north west] at ([xshift=3mm,yshift=-2mm]p3.north west)
+    {3\quad EVALUATE};
+  \node[main, below=8mm of p3.north] (train) {Clean or fault-augmented\\training};
+  \node[main, below=5mm of train] (models) {ResNet \(\cdot\) InceptionTime\\DeepConvLSTM \(\cdot\) Random Forest};
+
+  \draw[arrow] (p1.east) -- (p2.west);
+  \draw[arrow] (p2.east) -- (p3.west);
+  \draw[arrow] (data) -- (prep);
+  \draw[arrow] (train) -- (models);
+
+  \node[outcome, fill=purple!6, below=10mm of p2] (collapse)
+    {F1 curves\\collapse points and fault-power ranking};
+  \node[outcome, fill=purple!6, below=10mm of p3] (classes)
+    {Predicted-class shares\\fault-alone control};
+  \draw[arrow] (p3.south) -- (classes.north);
+  \draw[arrow] (p3.south) -- ++(0,-5mm) -| (collapse.north);
+\end{tikzpicture}%
+}
+\caption{Experimental workflow. We prepare the data using subject-wise splits, apply one synthetic fault at a time, and evaluate clean-trained and fault-augmented models. The outcomes include robustness measurements and an analysis of prediction concentration.}
+\label{fig:workflow}
+\end{figure*}

@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Masud
     given-names: Md Akmol
-repository-code: "https://github.com/masud1901/kalman-har-robustness"
+repository-code: "https://github.com/masud1901/wearable-har-fault-robustness"
 license: MIT
 version: 0.1.0
 date-released: 2026-11-21

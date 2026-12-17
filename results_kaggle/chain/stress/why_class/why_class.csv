@@ -1,36 +1,36 @@
 dataset,model,seed,fault,variant,top_class,top_share,accuracy
-wisdm,resnet,0,clean,fault,walking,0.3631,0.854
+wisdm,resnet,0,clean,fault,walking,0.3631,0.8539
 wisdm,resnet,0,awgn,fault,jogging,1.0,0.3262
 wisdm,resnet,0,awgn,rescaled,downstairs,0.4163,0.5281
 wisdm,resnet,0,awgn,fault only,jogging,1.0,
 wisdm,resnet,0,drift,fault,jogging,0.9981,0.3265
-wisdm,resnet,0,drift,rescaled,upstairs,0.5598,0.2464
+wisdm,resnet,0,drift,rescaled,upstairs,0.5597,0.2463
 wisdm,resnet,0,drift,fault only,jogging,0.9916,
 wisdm,resnet,0,spikes,fault,jogging,0.9991,0.3269
 wisdm,resnet,0,spikes,rescaled,downstairs,0.2703,0.5415
 wisdm,resnet,0,spikes,fault only,jogging,0.9982,
-wisdm,resnet,0,dropout,fault,upstairs,0.5479,0.3514
+wisdm,resnet,0,dropout,fault,upstairs,0.5479,0.3515
 wisdm,resnet,0,dropout,rescaled,upstairs,0.4074,0.5836
-wisdm,resnet,0,clean,stats only,downstairs,0.4898,0.4551
+wisdm,resnet,0,clean,stats only,downstairs,0.4897,0.4551
 wisdm,resnet,0,clean,x0.1,standing,1.0,0.0371
 wisdm,resnet,0,clean,x0.5,upstairs,0.4226,0.1971
 wisdm,resnet,0,clean,x2.0,jogging,0.7382,0.4904
 wisdm,resnet,0,clean,x4.0,jogging,0.968,0.3339
 wisdm,inception,0,clean,fault,walking,0.3774,0.7907
 wisdm,inception,0,awgn,fault,jogging,1.0,0.3262
-wisdm,inception,0,awgn,rescaled,downstairs,0.3716,0.5613
+wisdm,inception,0,awgn,rescaled,downstairs,0.3715,0.5615
 wisdm,inception,0,awgn,fault only,jogging,1.0,
 wisdm,inception,0,drift,fault,jogging,0.8941,0.3291
 wisdm,inception,0,drift,rescaled,upstairs,0.599,0.2015
-wisdm,inception,0,drift,fault only,jogging,0.7306,
+wisdm,inception,0,drift,fault only,jogging,0.7305,
 wisdm,inception,0,spikes,fault,jogging,0.9781,0.333
-wisdm,inception,0,spikes,rescaled,upstairs,0.2982,0.5218
-wisdm,inception,0,spikes,fault only,jogging,0.7784,
-wisdm,inception,0,dropout,fault,upstairs,0.4716,0.2672
-wisdm,inception,0,dropout,rescaled,upstairs,0.4457,0.4814
-wisdm,inception,0,clean,stats only,downstairs,0.4437,0.4836
+wisdm,inception,0,spikes,rescaled,upstairs,0.2981,0.5218
+wisdm,inception,0,spikes,fault only,jogging,0.7783,
+wisdm,inception,0,dropout,fault,upstairs,0.4714,0.2671
+wisdm,inception,0,dropout,rescaled,upstairs,0.4458,0.4813
+wisdm,inception,0,clean,stats only,downstairs,0.4438,0.4835
 wisdm,inception,0,clean,x0.1,standing,1.0,0.0371
-wisdm,inception,0,clean,x0.5,standing,0.4479,0.2401
+wisdm,inception,0,clean,x0.5,standing,0.448,0.2401
 wisdm,inception,0,clean,x2.0,jogging,0.5336,0.7006
 wisdm,inception,0,clean,x4.0,jogging,0.9005,0.4114
 wisdm,deepconvlstm,0,clean,fault,walking,0.3866,0.8549
@@ -39,16 +39,16 @@ wisdm,deepconvlstm,0,awgn,rescaled,downstairs,0.2688,0.5821
 wisdm,deepconvlstm,0,awgn,fault only,jogging,1.0,
 wisdm,deepconvlstm,0,drift,fault,upstairs,0.6595,0.3012
 wisdm,deepconvlstm,0,drift,rescaled,upstairs,0.6244,0.2042
-wisdm,deepconvlstm,0,drift,fault only,upstairs,0.6944,
-wisdm,deepconvlstm,0,spikes,fault,jogging,0.9424,0.3393
+wisdm,deepconvlstm,0,drift,fault only,upstairs,0.6943,
+wisdm,deepconvlstm,0,spikes,fault,jogging,0.9424,0.3392
 wisdm,deepconvlstm,0,spikes,rescaled,upstairs,0.3719,0.5179
 wisdm,deepconvlstm,0,spikes,fault only,jogging,0.8282,
 wisdm,deepconvlstm,0,dropout,fault,upstairs,0.5479,0.335
 wisdm,deepconvlstm,0,dropout,rescaled,upstairs,0.4951,0.4724
-wisdm,deepconvlstm,0,clean,stats only,downstairs,0.3112,0.5415
+wisdm,deepconvlstm,0,clean,stats only,downstairs,0.3113,0.5415
 wisdm,deepconvlstm,0,clean,x0.1,standing,0.925,0.0393
-wisdm,deepconvlstm,0,clean,x0.5,upstairs,0.375,0.3355
-wisdm,deepconvlstm,0,clean,x2.0,jogging,0.6478,0.5728
+wisdm,deepconvlstm,0,clean,x0.5,upstairs,0.3749,0.3353
+wisdm,deepconvlstm,0,clean,x2.0,jogging,0.6478,0.5729
 wisdm,deepconvlstm,0,clean,x4.0,jogging,0.8648,0.4369
 wisdm,resnet,1,clean,fault,walking,0.3878,0.8339
 wisdm,resnet,1,awgn,fault,jogging,1.0,0.3262
@@ -60,36 +60,36 @@ wisdm,resnet,1,drift,fault only,jogging,0.8463,
 wisdm,resnet,1,spikes,fault,jogging,0.9988,0.3269
 wisdm,resnet,1,spikes,rescaled,downstairs,0.3723,0.4552
 wisdm,resnet,1,spikes,fault only,jogging,0.9976,
-wisdm,resnet,1,dropout,fault,upstairs,0.3553,0.3411
-wisdm,resnet,1,dropout,rescaled,upstairs,0.3822,0.5837
-wisdm,resnet,1,clean,stats only,downstairs,0.5147,0.3943
+wisdm,resnet,1,dropout,fault,upstairs,0.3552,0.3411
+wisdm,resnet,1,dropout,rescaled,upstairs,0.382,0.5837
+wisdm,resnet,1,clean,stats only,downstairs,0.5148,0.3943
 wisdm,resnet,1,clean,x0.1,standing,1.0,0.0371
-wisdm,resnet,1,clean,x0.5,downstairs,0.5738,0.3191
-wisdm,resnet,1,clean,x2.0,jogging,0.5962,0.5902
+wisdm,resnet,1,clean,x0.5,downstairs,0.5737,0.3192
+wisdm,resnet,1,clean,x2.0,jogging,0.5961,0.5903
 wisdm,resnet,1,clean,x4.0,jogging,0.9554,0.3267
-wisdm,inception,1,clean,fault,walking,0.4141,0.8299
+wisdm,inception,1,clean,fault,walking,0.4143,0.8299
 wisdm,inception,1,awgn,fault,jogging,1.0,0.3262
-wisdm,inception,1,awgn,rescaled,downstairs,0.4016,0.5412
+wisdm,inception,1,awgn,rescaled,downstairs,0.4015,0.5412
 wisdm,inception,1,awgn,fault only,jogging,1.0,
 wisdm,inception,1,drift,fault,jogging,0.998,0.3266
-wisdm,inception,1,drift,rescaled,upstairs,0.5616,0.4202
+wisdm,inception,1,drift,rescaled,upstairs,0.5617,0.4203
 wisdm,inception,1,drift,fault only,jogging,0.9878,
 wisdm,inception,1,spikes,fault,jogging,0.999,0.3267
-wisdm,inception,1,spikes,rescaled,jogging,0.2735,0.6346
+wisdm,inception,1,spikes,rescaled,jogging,0.2735,0.6345
 wisdm,inception,1,spikes,fault only,jogging,0.9966,
-wisdm,inception,1,dropout,fault,upstairs,0.2778,0.4463
-wisdm,inception,1,dropout,rescaled,jogging,0.2946,0.738
+wisdm,inception,1,dropout,fault,upstairs,0.278,0.4464
+wisdm,inception,1,dropout,rescaled,jogging,0.2946,0.7382
 wisdm,inception,1,clean,stats only,downstairs,0.4669,0.4636
 wisdm,inception,1,clean,x0.1,standing,1.0,0.0371
-wisdm,inception,1,clean,x0.5,standing,0.3023,0.3469
+wisdm,inception,1,clean,x0.5,standing,0.3023,0.347
 wisdm,inception,1,clean,x2.0,jogging,0.795,0.4356
 wisdm,inception,1,clean,x4.0,jogging,0.9387,0.3605
 wisdm,deepconvlstm,1,clean,fault,jogging,0.3098,0.8189
 wisdm,deepconvlstm,1,awgn,fault,jogging,1.0,0.3262
 wisdm,deepconvlstm,1,awgn,rescaled,downstairs,0.4644,0.502
 wisdm,deepconvlstm,1,awgn,fault only,jogging,1.0,
-wisdm,deepconvlstm,1,drift,fault,upstairs,0.5718,0.302
-wisdm,deepconvlstm,1,drift,rescaled,upstairs,0.5391,0.1851
+wisdm,deepconvlstm,1,drift,fault,upstairs,0.5718,0.3018
+wisdm,deepconvlstm,1,drift,rescaled,upstairs,0.539,0.185
 wisdm,deepconvlstm,1,drift,fault only,upstairs,0.6465,
 wisdm,deepconvlstm,1,spikes,fault,jogging,0.9795,0.3368
 wisdm,deepconvlstm,1,spikes,rescaled,downstairs,0.3692,0.4789
@@ -99,7 +99,7 @@ wisdm,deepconvlstm,1,dropout,rescaled,upstairs,0.3949,0.5049
 wisdm,deepconvlstm,1,clean,stats only,downstairs,0.4863,0.475
 wisdm,deepconvlstm,1,clean,x0.1,standing,1.0,0.0371
 wisdm,deepconvlstm,1,clean,x0.5,downstairs,0.5933,0.1866
-wisdm,deepconvlstm,1,clean,x2.0,jogging,0.5793,0.6185
+wisdm,deepconvlstm,1,clean,x2.0,jogging,0.5792,0.6186
 wisdm,deepconvlstm,1,clean,x4.0,jogging,0.8616,0.4108
 wisdm,resnet,2,clean,fault,walking,0.3643,0.858
 wisdm,resnet,2,awgn,fault,jogging,1.0,0.3262
@@ -109,53 +109,53 @@ wisdm,resnet,2,drift,fault,jogging,0.9183,0.3372
 wisdm,resnet,2,drift,rescaled,upstairs,0.7888,0.2437
 wisdm,resnet,2,drift,fault only,jogging,0.6779,
 wisdm,resnet,2,spikes,fault,jogging,0.9995,0.3263
-wisdm,resnet,2,spikes,rescaled,downstairs,0.2888,0.5533
+wisdm,resnet,2,spikes,rescaled,downstairs,0.2889,0.5533
 wisdm,resnet,2,spikes,fault only,jogging,0.9977,
-wisdm,resnet,2,dropout,fault,upstairs,0.3944,0.3183
+wisdm,resnet,2,dropout,fault,upstairs,0.3944,0.3182
 wisdm,resnet,2,dropout,rescaled,upstairs,0.3884,0.5837
 wisdm,resnet,2,clean,stats only,downstairs,0.4926,0.4487
 wisdm,resnet,2,clean,x0.1,standing,1.0,0.0371
-wisdm,resnet,2,clean,x0.5,downstairs,0.4372,0.2035
+wisdm,resnet,2,clean,x0.5,downstairs,0.437,0.2035
 wisdm,resnet,2,clean,x2.0,jogging,0.6694,0.5241
 wisdm,resnet,2,clean,x4.0,jogging,0.9501,0.3319
-wisdm,inception,2,clean,fault,walking,0.4172,0.8174
+wisdm,inception,2,clean,fault,walking,0.4173,0.8174
 wisdm,inception,2,awgn,fault,jogging,1.0,0.3262
-wisdm,inception,2,awgn,rescaled,downstairs,0.3833,0.5825
+wisdm,inception,2,awgn,rescaled,downstairs,0.3832,0.5825
 wisdm,inception,2,awgn,fault only,jogging,1.0,
 wisdm,inception,2,drift,fault,jogging,0.9408,0.3214
 wisdm,inception,2,drift,rescaled,upstairs,0.5518,0.3832
-wisdm,inception,2,drift,fault only,jogging,0.8458,
+wisdm,inception,2,drift,fault only,jogging,0.8459,
 wisdm,inception,2,spikes,fault,jogging,0.9879,0.3338
-wisdm,inception,2,spikes,rescaled,upstairs,0.2835,0.588
+wisdm,inception,2,spikes,rescaled,upstairs,0.2836,0.5881
 wisdm,inception,2,spikes,fault only,jogging,0.9071,
 wisdm,inception,2,dropout,fault,upstairs,0.4708,0.3507
 wisdm,inception,2,dropout,rescaled,upstairs,0.3154,0.6546
 wisdm,inception,2,clean,stats only,downstairs,0.448,0.5277
 wisdm,inception,2,clean,x0.1,standing,1.0,0.0371
 wisdm,inception,2,clean,x0.5,standing,0.3586,0.3306
-wisdm,inception,2,clean,x2.0,jogging,0.4652,0.712
+wisdm,inception,2,clean,x2.0,jogging,0.4651,0.7121
 wisdm,inception,2,clean,x4.0,jogging,0.9645,0.3321
 wisdm,deepconvlstm,2,clean,fault,walking,0.3593,0.7812
 wisdm,deepconvlstm,2,awgn,fault,jogging,0.9987,0.3262
 wisdm,deepconvlstm,2,awgn,rescaled,downstairs,0.4716,0.4966
 wisdm,deepconvlstm,2,awgn,fault only,jogging,1.0,
-wisdm,deepconvlstm,2,drift,fault,upstairs,0.4768,0.3353
-wisdm,deepconvlstm,2,drift,rescaled,upstairs,0.6331,0.2686
+wisdm,deepconvlstm,2,drift,fault,upstairs,0.4771,0.3353
+wisdm,deepconvlstm,2,drift,rescaled,upstairs,0.633,0.2687
 wisdm,deepconvlstm,2,drift,fault only,upstairs,0.5274,
-wisdm,deepconvlstm,2,spikes,fault,jogging,0.943,0.345
-wisdm,deepconvlstm,2,spikes,rescaled,downstairs,0.339,0.4841
+wisdm,deepconvlstm,2,spikes,fault,jogging,0.9431,0.3449
+wisdm,deepconvlstm,2,spikes,rescaled,downstairs,0.339,0.4842
 wisdm,deepconvlstm,2,spikes,fault only,jogging,0.8562,
-wisdm,deepconvlstm,2,dropout,fault,upstairs,0.453,0.3027
-wisdm,deepconvlstm,2,dropout,rescaled,upstairs,0.4523,0.4791
-wisdm,deepconvlstm,2,clean,stats only,downstairs,0.5002,0.4766
+wisdm,deepconvlstm,2,dropout,fault,upstairs,0.4531,0.3027
+wisdm,deepconvlstm,2,dropout,rescaled,upstairs,0.4522,0.4792
+wisdm,deepconvlstm,2,clean,stats only,downstairs,0.5001,0.4767
 wisdm,deepconvlstm,2,clean,x0.1,standing,1.0,0.0371
-wisdm,deepconvlstm,2,clean,x0.5,downstairs,0.4827,0.2404
+wisdm,deepconvlstm,2,clean,x0.5,downstairs,0.4828,0.2404
 wisdm,deepconvlstm,2,clean,x2.0,jogging,0.557,0.6076
 wisdm,deepconvlstm,2,clean,x4.0,jogging,0.8606,0.4157
 uci_har,resnet,0,clean,fault,walking,0.1853,0.9158
-uci_har,resnet,0,awgn,fault,walking,0.661,0.4917
+uci_har,resnet,0,awgn,fault,walking,0.6607,0.492
 uci_har,resnet,0,awgn,rescaled,walking,0.3828,0.717
-uci_har,resnet,0,awgn,fault only,walking,0.9993,
+uci_har,resnet,0,awgn,fault only,walking,0.999,
 uci_har,resnet,0,drift,fault,walking_down,0.5097,0.2257
 uci_har,resnet,0,drift,rescaled,walking_up,0.2314,0.7268
 uci_har,resnet,0,drift,fault only,walking_down,0.4971,
@@ -166,7 +166,7 @@ uci_har,resnet,0,dropout,fault,standing,0.3502,0.5646
 uci_har,resnet,0,dropout,rescaled,walking,0.3088,0.7828
 uci_har,resnet,0,clean,stats only,walking,0.4632,0.6203
 uci_har,resnet,0,clean,x0.1,standing,0.9861,0.186
-uci_har,resnet,0,clean,x0.5,standing,0.4662,0.6067
+uci_har,resnet,0,clean,x0.5,standing,0.4659,0.6074
 uci_har,resnet,0,clean,x2.0,laying,0.1846,0.9006
 uci_har,resnet,0,clean,x4.0,walking_down,0.3889,0.5619
 uci_har,inception,0,clean,fault,laying,0.1826,0.8931
@@ -183,20 +183,20 @@ uci_har,inception,0,dropout,fault,sitting,0.4442,0.511
 uci_har,inception,0,dropout,rescaled,sitting,0.2151,0.7638
 uci_har,inception,0,clean,stats only,walking,0.3315,0.6471
 uci_har,inception,0,clean,x0.1,standing,0.6987,0.2542
-uci_har,inception,0,clean,x0.5,standing,0.4024,0.5212
+uci_har,inception,0,clean,x0.5,standing,0.4021,0.5212
 uci_har,inception,0,clean,x2.0,walking_down,0.2318,0.7923
 uci_har,inception,0,clean,x4.0,walking_down,0.3892,0.6474
 uci_har,deepconvlstm,0,clean,fault,standing,0.1744,0.8941
 uci_har,deepconvlstm,0,awgn,fault,walking_up,0.47,0.5443
 uci_har,deepconvlstm,0,awgn,rescaled,standing,0.1836,0.8137
 uci_har,deepconvlstm,0,awgn,fault only,walking_up,0.927,
-uci_har,deepconvlstm,0,drift,fault,walking_up,0.8015,0.229
+uci_har,deepconvlstm,0,drift,fault,walking_up,0.8012,0.2294
 uci_har,deepconvlstm,0,drift,rescaled,walking_up,0.2202,0.7143
 uci_har,deepconvlstm,0,drift,fault only,walking_up,0.8612,
 uci_har,deepconvlstm,0,spikes,fault,walking_up,0.5042,0.5392
 uci_har,deepconvlstm,0,spikes,rescaled,standing,0.1958,0.792
-uci_har,deepconvlstm,0,spikes,fault only,walking_up,0.8592,
-uci_har,deepconvlstm,0,dropout,fault,sitting,0.3587,0.5755
+uci_har,deepconvlstm,0,spikes,fault only,walking_up,0.8588,
+uci_har,deepconvlstm,0,dropout,fault,sitting,0.359,0.5752
 uci_har,deepconvlstm,0,dropout,rescaled,standing,0.208,0.7513
 uci_har,deepconvlstm,0,clean,stats only,walking,0.2294,0.6895
 uci_har,deepconvlstm,0,clean,x0.1,sitting,0.8205,0.1673
@@ -205,24 +205,24 @@ uci_har,deepconvlstm,0,clean,x2.0,standing,0.2019,0.8741
 uci_har,deepconvlstm,0,clean,x4.0,standing,0.2033,0.8724
 uci_har,resnet,1,clean,fault,standing,0.1781,0.9016
 uci_har,resnet,1,awgn,fault,walking,0.5619,0.4449
-uci_har,resnet,1,awgn,rescaled,walking,0.3376,0.7584
+uci_har,resnet,1,awgn,rescaled,walking,0.3373,0.7587
 uci_har,resnet,1,awgn,fault only,walking,1.0,
 uci_har,resnet,1,drift,fault,walking_down,0.6159,0.2124
 uci_har,resnet,1,drift,rescaled,walking_up,0.2881,0.7431
 uci_har,resnet,1,drift,fault only,walking_down,0.5935,
 uci_har,resnet,1,spikes,fault,walking,0.4554,0.4048
-uci_har,resnet,1,spikes,rescaled,walking,0.3593,0.7357
-uci_har,resnet,1,spikes,fault only,walking,0.9762,
-uci_har,resnet,1,dropout,fault,sitting,0.4496,0.5528
+uci_har,resnet,1,spikes,rescaled,walking,0.359,0.736
+uci_har,resnet,1,spikes,fault only,walking,0.9766,
+uci_har,resnet,1,dropout,fault,sitting,0.4499,0.5528
 uci_har,resnet,1,dropout,rescaled,walking,0.1893,0.848
 uci_har,resnet,1,clean,stats only,walking,0.4693,0.625
 uci_har,resnet,1,clean,x0.1,sitting,0.9946,0.1683
 uci_har,resnet,1,clean,x0.5,sitting,0.3213,0.5124
 uci_har,resnet,1,clean,x2.0,walking_down,0.3336,0.6888
-uci_har,resnet,1,clean,x4.0,walking_down,0.511,0.3587
+uci_har,resnet,1,clean,x4.0,walking_down,0.5107,0.3587
 uci_har,inception,1,clean,fault,sitting,0.1839,0.9101
 uci_har,inception,1,awgn,fault,walking_down,0.7044,0.4272
-uci_har,inception,1,awgn,rescaled,sitting,0.1924,0.8663
+uci_har,inception,1,awgn,rescaled,sitting,0.1924,0.8666
 uci_har,inception,1,awgn,fault only,walking_down,0.9929,
 uci_har,inception,1,drift,fault,walking_down,0.4313,0.3037
 uci_har,inception,1,drift,rescaled,sitting,0.3044,0.6695
@@ -240,22 +240,22 @@ uci_har,inception,1,clean,x4.0,sitting,0.2715,0.7391
 uci_har,deepconvlstm,1,clean,fault,standing,0.1914,0.9077
 uci_har,deepconvlstm,1,awgn,fault,walking_up,0.3733,0.5144
 uci_har,deepconvlstm,1,awgn,rescaled,standing,0.1914,0.851
-uci_har,deepconvlstm,1,awgn,fault only,walking_up,0.7102,
+uci_har,deepconvlstm,1,awgn,fault only,walking_up,0.7099,
 uci_har,deepconvlstm,1,drift,fault,walking_up,0.493,0.2548
-uci_har,deepconvlstm,1,drift,rescaled,standing,0.1978,0.7374
+uci_har,deepconvlstm,1,drift,rescaled,standing,0.1978,0.7377
 uci_har,deepconvlstm,1,drift,fault only,walking_up,0.511,
 uci_har,deepconvlstm,1,spikes,fault,walking_up,0.3746,0.5219
 uci_har,deepconvlstm,1,spikes,rescaled,standing,0.2083,0.8249
-uci_har,deepconvlstm,1,spikes,fault only,walking_up,0.6681,
+uci_har,deepconvlstm,1,spikes,fault only,walking_up,0.6678,
 uci_har,deepconvlstm,1,dropout,fault,sitting,0.2426,0.6515
-uci_har,deepconvlstm,1,dropout,rescaled,standing,0.2287,0.7917
+uci_har,deepconvlstm,1,dropout,rescaled,standing,0.229,0.7913
 uci_har,deepconvlstm,1,clean,stats only,walking,0.2687,0.717
 uci_har,deepconvlstm,1,clean,x0.1,sitting,0.5473,0.1741
 uci_har,deepconvlstm,1,clean,x0.5,standing,0.191,0.8853
 uci_har,deepconvlstm,1,clean,x2.0,standing,0.2134,0.8948
 uci_har,deepconvlstm,1,clean,x4.0,standing,0.2138,0.8904
 uci_har,resnet,2,clean,fault,laying,0.1839,0.9386
-uci_har,resnet,2,awgn,fault,walking,0.3919,0.5935
+uci_har,resnet,2,awgn,fault,walking,0.3916,0.5935
 uci_har,resnet,2,awgn,rescaled,standing,0.2328,0.8157
 uci_har,resnet,2,awgn,fault only,laying,0.8761,
 uci_har,resnet,2,drift,fault,walking_down,0.5643,0.2633
@@ -266,39 +266,39 @@ uci_har,resnet,2,spikes,rescaled,standing,0.2521,0.7781
 uci_har,resnet,2,spikes,fault only,laying,0.9091,
 uci_har,resnet,2,dropout,fault,sitting,0.471,0.4995
 uci_har,resnet,2,dropout,rescaled,standing,0.2104,0.8449
-uci_har,resnet,2,clean,stats only,standing,0.3332,0.5422
+uci_har,resnet,2,clean,stats only,standing,0.3336,0.5419
 uci_har,resnet,2,clean,x0.1,sitting,1.0,0.1666
 uci_har,resnet,2,clean,x0.5,sitting,0.4669,0.5036
-uci_har,resnet,2,clean,x2.0,standing,0.1982,0.9046
+uci_har,resnet,2,clean,x2.0,standing,0.1982,0.9043
 uci_har,resnet,2,clean,x4.0,walking_down,0.3186,0.6488
 uci_har,inception,2,clean,fault,standing,0.188,0.9477
-uci_har,inception,2,awgn,fault,walking,0.6179,0.5402
+uci_har,inception,2,awgn,fault,walking,0.6176,0.5402
 uci_har,inception,2,awgn,rescaled,standing,0.2165,0.8585
 uci_har,inception,2,awgn,fault only,walking,1.0,
 uci_har,inception,2,drift,fault,walking_down,0.4374,0.302
 uci_har,inception,2,drift,rescaled,standing,0.2525,0.715
 uci_har,inception,2,drift,fault only,walking_down,0.4282,
-uci_har,inception,2,spikes,fault,walking,0.6094,0.53
-uci_har,inception,2,spikes,rescaled,standing,0.2348,0.8283
+uci_har,inception,2,spikes,fault,walking,0.6091,0.5304
+uci_har,inception,2,spikes,rescaled,standing,0.2348,0.8286
 uci_har,inception,2,spikes,fault only,walking,0.9949,
 uci_har,inception,2,dropout,fault,standing,0.4971,0.5076
 uci_har,inception,2,dropout,rescaled,standing,0.2236,0.8792
 uci_har,inception,2,clean,stats only,walking,0.3478,0.6328
 uci_har,inception,2,clean,x0.1,standing,1.0,0.1805
-uci_har,inception,2,clean,x0.5,standing,0.601,0.5076
+uci_har,inception,2,clean,x0.5,standing,0.6006,0.508
 uci_har,inception,2,clean,x2.0,laying,0.1836,0.9257
 uci_har,inception,2,clean,x4.0,walking_up,0.1921,0.8826
 uci_har,deepconvlstm,2,clean,fault,laying,0.1819,0.907
 uci_har,deepconvlstm,2,awgn,fault,walking_up,0.5996,0.4072
 uci_har,deepconvlstm,2,awgn,rescaled,walking,0.2246,0.8161
 uci_har,deepconvlstm,2,awgn,fault only,walking_up,0.9359,
-uci_har,deepconvlstm,2,drift,fault,walking_up,0.4014,0.282
+uci_har,deepconvlstm,2,drift,fault,walking_up,0.4021,0.282
 uci_har,deepconvlstm,2,drift,rescaled,walking,0.1999,0.718
-uci_har,deepconvlstm,2,drift,fault only,walking_up,0.3987,
-uci_har,deepconvlstm,2,spikes,fault,walking_up,0.4747,0.4662
+uci_har,deepconvlstm,2,drift,fault only,walking_up,0.3984,
+uci_har,deepconvlstm,2,spikes,fault,walking_up,0.474,0.4666
 uci_har,deepconvlstm,2,spikes,rescaled,walking,0.2324,0.8103
-uci_har,deepconvlstm,2,spikes,fault only,walking_up,0.6912,
-uci_har,deepconvlstm,2,dropout,fault,sitting,0.285,0.6186
+uci_har,deepconvlstm,2,spikes,fault only,walking_up,0.6909,
+uci_har,deepconvlstm,2,dropout,fault,sitting,0.285,0.6189
 uci_har,deepconvlstm,2,dropout,rescaled,standing,0.2223,0.7435
 uci_har,deepconvlstm,2,clean,stats only,walking,0.3359,0.7058
 uci_har,deepconvlstm,2,clean,x0.1,sitting,0.6186,0.188
@@ -309,61 +309,61 @@ motionsense,resnet,0,clean,fault,sitting,0.2358,0.9015
 motionsense,resnet,0,awgn,fault,downstairs,0.4958,0.1681
 motionsense,resnet,0,awgn,rescaled,downstairs,0.2988,0.7557
 motionsense,resnet,0,awgn,fault only,downstairs,0.9858,
-motionsense,resnet,0,drift,fault,jogging,0.8713,0.104
+motionsense,resnet,0,drift,fault,jogging,0.8714,0.104
 motionsense,resnet,0,drift,rescaled,upstairs,0.3171,0.6648
 motionsense,resnet,0,drift,fault only,jogging,0.8473,
-motionsense,resnet,0,spikes,fault,jogging,0.6258,0.1255
+motionsense,resnet,0,spikes,fault,jogging,0.6257,0.1255
 motionsense,resnet,0,spikes,rescaled,downstairs,0.2936,0.7531
 motionsense,resnet,0,spikes,fault only,downstairs,0.6697,
-motionsense,resnet,0,dropout,fault,walking,0.2335,0.7593
-motionsense,resnet,0,dropout,rescaled,sitting,0.2358,0.7791
+motionsense,resnet,0,dropout,fault,walking,0.2337,0.7591
+motionsense,resnet,0,dropout,rescaled,sitting,0.2358,0.7793
 motionsense,resnet,0,clean,stats only,downstairs,0.4009,0.6546
-motionsense,resnet,0,clean,x0.1,standing,0.7115,0.3835
-motionsense,resnet,0,clean,x0.5,walking,0.3013,0.7751
+motionsense,resnet,0,clean,x0.1,standing,0.7118,0.3832
+motionsense,resnet,0,clean,x0.5,walking,0.3014,0.7749
 motionsense,resnet,0,clean,x2.0,jogging,0.3322,0.5807
-motionsense,resnet,0,clean,x4.0,jogging,0.7166,0.1294
+motionsense,resnet,0,clean,x4.0,jogging,0.7166,0.1296
 motionsense,inception,0,clean,fault,sitting,0.236,0.895
 motionsense,inception,0,awgn,fault,jogging,0.9838,0.0916
-motionsense,inception,0,awgn,rescaled,sitting,0.2371,0.8556
+motionsense,inception,0,awgn,rescaled,sitting,0.2371,0.8555
 motionsense,inception,0,awgn,fault only,jogging,0.9928,
 motionsense,inception,0,drift,fault,jogging,0.9743,0.0932
-motionsense,inception,0,drift,rescaled,upstairs,0.3184,0.6662
+motionsense,inception,0,drift,rescaled,upstairs,0.3182,0.6662
 motionsense,inception,0,drift,fault only,jogging,0.9678,
 motionsense,inception,0,spikes,fault,jogging,0.9656,0.0988
 motionsense,inception,0,spikes,rescaled,sitting,0.2373,0.8558
 motionsense,inception,0,spikes,fault only,jogging,0.9021,
 motionsense,inception,0,dropout,fault,standing,0.3251,0.6424
 motionsense,inception,0,dropout,rescaled,upstairs,0.2728,0.7692
-motionsense,inception,0,clean,stats only,downstairs,0.2466,0.7599
+motionsense,inception,0,clean,stats only,downstairs,0.2465,0.76
 motionsense,inception,0,clean,x0.1,standing,1.0,0.2087
-motionsense,inception,0,clean,x0.5,walking,0.3043,0.719
-motionsense,inception,0,clean,x2.0,jogging,0.3726,0.5893
+motionsense,inception,0,clean,x0.5,walking,0.304,0.7192
+motionsense,inception,0,clean,x2.0,jogging,0.3729,0.5892
 motionsense,inception,0,clean,x4.0,jogging,0.778,0.2125
 motionsense,deepconvlstm,0,clean,fault,walking,0.2551,0.9269
 motionsense,deepconvlstm,0,awgn,fault,downstairs,0.5,0.3591
 motionsense,deepconvlstm,0,awgn,rescaled,sitting,0.2525,0.8305
-motionsense,deepconvlstm,0,awgn,fault only,downstairs,0.591,
-motionsense,deepconvlstm,0,drift,fault,downstairs,0.4246,0.1831
+motionsense,deepconvlstm,0,awgn,fault only,downstairs,0.5907,
+motionsense,deepconvlstm,0,drift,fault,downstairs,0.4248,0.1829
 motionsense,deepconvlstm,0,drift,rescaled,sitting,0.2491,0.8008
-motionsense,deepconvlstm,0,drift,fault only,downstairs,0.4249,
+motionsense,deepconvlstm,0,drift,fault only,downstairs,0.4248,
 motionsense,deepconvlstm,0,spikes,fault,downstairs,0.4051,0.3683
 motionsense,deepconvlstm,0,spikes,rescaled,sitting,0.2529,0.8208
-motionsense,deepconvlstm,0,spikes,fault only,downstairs,0.5378,
+motionsense,deepconvlstm,0,spikes,fault only,downstairs,0.5374,
 motionsense,deepconvlstm,0,dropout,fault,standing,0.3316,0.6559
 motionsense,deepconvlstm,0,dropout,rescaled,sitting,0.2495,0.7923
 motionsense,deepconvlstm,0,clean,stats only,sitting,0.2557,0.745
 motionsense,deepconvlstm,0,clean,x0.1,standing,1.0,0.2087
 motionsense,deepconvlstm,0,clean,x0.5,standing,0.2863,0.7778
 motionsense,deepconvlstm,0,clean,x2.0,sitting,0.284,0.864
-motionsense,deepconvlstm,0,clean,x4.0,sitting,0.3382,0.7686
+motionsense,deepconvlstm,0,clean,x4.0,sitting,0.3382,0.7688
 motionsense,resnet,1,clean,fault,sitting,0.236,0.8671
 motionsense,resnet,1,awgn,fault,downstairs,0.7515,0.2197
 motionsense,resnet,1,awgn,rescaled,downstairs,0.2482,0.7698
 motionsense,resnet,1,awgn,fault only,downstairs,0.9907,
-motionsense,resnet,1,drift,fault,jogging,0.8635,0.108
+motionsense,resnet,1,drift,fault,jogging,0.8637,0.1079
 motionsense,resnet,1,drift,rescaled,upstairs,0.3497,0.6782
-motionsense,resnet,1,drift,fault only,jogging,0.8302,
-motionsense,resnet,1,spikes,fault,downstairs,0.6631,0.2012
+motionsense,resnet,1,drift,fault only,jogging,0.8303,
+motionsense,resnet,1,spikes,fault,downstairs,0.6632,0.2012
 motionsense,resnet,1,spikes,rescaled,downstairs,0.2449,0.7633
 motionsense,resnet,1,spikes,fault only,downstairs,0.9331,
 motionsense,resnet,1,dropout,fault,standing,0.3651,0.634
@@ -371,19 +371,19 @@ motionsense,resnet,1,dropout,rescaled,sitting,0.2363,0.7994
 motionsense,resnet,1,clean,stats only,downstairs,0.323,0.6471
 motionsense,resnet,1,clean,x0.1,standing,1.0,0.2087
 motionsense,resnet,1,clean,x0.5,walking,0.2949,0.7351
-motionsense,resnet,1,clean,x2.0,upstairs,0.2554,0.6392
+motionsense,resnet,1,clean,x2.0,upstairs,0.2554,0.6391
 motionsense,resnet,1,clean,x4.0,jogging,0.6445,0.1625
 motionsense,inception,1,clean,fault,walking,0.2583,0.9075
-motionsense,inception,1,awgn,fault,downstairs,0.5193,0.298
+motionsense,inception,1,awgn,fault,downstairs,0.5194,0.298
 motionsense,inception,1,awgn,rescaled,downstairs,0.2485,0.7777
 motionsense,inception,1,awgn,fault only,downstairs,0.9852,
 motionsense,inception,1,drift,fault,jogging,0.798,0.1159
-motionsense,inception,1,drift,rescaled,upstairs,0.2531,0.7094
-motionsense,inception,1,drift,fault only,jogging,0.7506,
-motionsense,inception,1,spikes,fault,jogging,0.6222,0.1931
+motionsense,inception,1,drift,rescaled,upstairs,0.2532,0.7092
+motionsense,inception,1,drift,fault only,jogging,0.7505,
+motionsense,inception,1,spikes,fault,jogging,0.6219,0.1933
 motionsense,inception,1,spikes,rescaled,downstairs,0.2486,0.7725
-motionsense,inception,1,spikes,fault only,downstairs,0.7399,
-motionsense,inception,1,dropout,fault,standing,0.3109,0.6733
+motionsense,inception,1,spikes,fault only,downstairs,0.74,
+motionsense,inception,1,dropout,fault,standing,0.3109,0.6731
 motionsense,inception,1,dropout,rescaled,sitting,0.2367,0.8177
 motionsense,inception,1,clean,stats only,downstairs,0.3817,0.6595
 motionsense,inception,1,clean,x0.1,standing,1.0,0.2087
@@ -391,23 +391,23 @@ motionsense,inception,1,clean,x0.5,walking,0.3152,0.7423
 motionsense,inception,1,clean,x2.0,sitting,0.2403,0.7328
 motionsense,inception,1,clean,x4.0,jogging,0.5257,0.4911
 motionsense,deepconvlstm,1,clean,fault,sitting,0.2361,0.8973
-motionsense,deepconvlstm,1,awgn,fault,jogging,0.6861,0.1938
+motionsense,deepconvlstm,1,awgn,fault,jogging,0.6862,0.1937
 motionsense,deepconvlstm,1,awgn,rescaled,standing,0.2448,0.7721
 motionsense,deepconvlstm,1,awgn,fault only,jogging,0.9951,
-motionsense,deepconvlstm,1,drift,fault,jogging,0.633,0.1531
+motionsense,deepconvlstm,1,drift,fault,jogging,0.6332,0.1531
 motionsense,deepconvlstm,1,drift,rescaled,sitting,0.2358,0.7757
-motionsense,deepconvlstm,1,drift,fault only,jogging,0.6339,
+motionsense,deepconvlstm,1,drift,fault only,jogging,0.6342,
 motionsense,deepconvlstm,1,spikes,fault,jogging,0.3988,0.2748
-motionsense,deepconvlstm,1,spikes,rescaled,standing,0.2472,0.7722
+motionsense,deepconvlstm,1,spikes,rescaled,standing,0.2472,0.7724
 motionsense,deepconvlstm,1,spikes,fault only,jogging,0.6152,
 motionsense,deepconvlstm,1,dropout,fault,walking,0.2767,0.7124
 motionsense,deepconvlstm,1,dropout,rescaled,sitting,0.2364,0.7856
 motionsense,deepconvlstm,1,clean,stats only,downstairs,0.2843,0.7007
 motionsense,deepconvlstm,1,clean,x0.1,standing,0.993,0.2016
 motionsense,deepconvlstm,1,clean,x0.5,standing,0.2928,0.7857
-motionsense,deepconvlstm,1,clean,x2.0,sitting,0.2426,0.8535
-motionsense,deepconvlstm,1,clean,x4.0,sitting,0.2577,0.76
-motionsense,resnet,2,clean,fault,sitting,0.2364,0.8469
+motionsense,deepconvlstm,1,clean,x2.0,sitting,0.2426,0.8536
+motionsense,deepconvlstm,1,clean,x4.0,sitting,0.2577,0.7599
+motionsense,resnet,2,clean,fault,sitting,0.2364,0.847
 motionsense,resnet,2,awgn,fault,downstairs,0.8156,0.1974
 motionsense,resnet,2,awgn,rescaled,downstairs,0.3584,0.7003
 motionsense,resnet,2,awgn,fault only,downstairs,1.0,
@@ -415,10 +415,10 @@ motionsense,resnet,2,drift,fault,jogging,0.7343,0.1232
 motionsense,resnet,2,drift,rescaled,upstairs,0.331,0.6695
 motionsense,resnet,2,drift,fault only,jogging,0.6757,
 motionsense,resnet,2,spikes,fault,downstairs,0.676,0.1756
-motionsense,resnet,2,spikes,rescaled,downstairs,0.3592,0.7
+motionsense,resnet,2,spikes,rescaled,downstairs,0.3591,0.7002
 motionsense,resnet,2,spikes,fault only,downstairs,0.9636,
 motionsense,resnet,2,dropout,fault,standing,0.3018,0.6293
-motionsense,resnet,2,dropout,rescaled,sitting,0.2363,0.7528
+motionsense,resnet,2,dropout,rescaled,sitting,0.2363,0.7527
 motionsense,resnet,2,clean,stats only,downstairs,0.4495,0.6032
 motionsense,resnet,2,clean,x0.1,standing,1.0,0.2087
 motionsense,resnet,2,clean,x0.5,standing,0.2652,0.6805
@@ -427,34 +427,34 @@ motionsense,resnet,2,clean,x4.0,jogging,0.5269,0.1473
 motionsense,inception,2,clean,fault,walking,0.2922,0.8955
 motionsense,inception,2,awgn,fault,jogging,0.9333,0.1021
 motionsense,inception,2,awgn,rescaled,downstairs,0.2473,0.7626
-motionsense,inception,2,awgn,fault only,jogging,0.6897,
+motionsense,inception,2,awgn,fault only,jogging,0.6894,
 motionsense,inception,2,drift,fault,jogging,0.9628,0.0974
 motionsense,inception,2,drift,rescaled,sitting,0.2361,0.6933
 motionsense,inception,2,drift,fault only,jogging,0.95,
 motionsense,inception,2,spikes,fault,jogging,0.9757,0.0981
-motionsense,inception,2,spikes,rescaled,sitting,0.2361,0.803
-motionsense,inception,2,spikes,fault only,jogging,0.9199,
+motionsense,inception,2,spikes,rescaled,sitting,0.2361,0.8031
+motionsense,inception,2,spikes,fault only,jogging,0.9196,
 motionsense,inception,2,dropout,fault,walking,0.3654,0.7368
-motionsense,inception,2,dropout,rescaled,walking,0.2403,0.8158
+motionsense,inception,2,dropout,rescaled,walking,0.2404,0.8156
 motionsense,inception,2,clean,stats only,downstairs,0.3483,0.677
-motionsense,inception,2,clean,x0.1,standing,0.9968,0.2087
-motionsense,inception,2,clean,x0.5,walking,0.4098,0.8017
-motionsense,inception,2,clean,x2.0,jogging,0.37,0.6668
-motionsense,inception,2,clean,x4.0,jogging,0.7554,0.3041
+motionsense,inception,2,clean,x0.1,standing,0.997,0.2087
+motionsense,inception,2,clean,x0.5,walking,0.41,0.8016
+motionsense,inception,2,clean,x2.0,jogging,0.3699,0.6668
+motionsense,inception,2,clean,x4.0,jogging,0.7552,0.3043
 motionsense,deepconvlstm,2,clean,fault,walking,0.2593,0.9429
-motionsense,deepconvlstm,2,awgn,fault,downstairs,0.5194,0.3194
+motionsense,deepconvlstm,2,awgn,fault,downstairs,0.5193,0.3192
 motionsense,deepconvlstm,2,awgn,rescaled,sitting,0.2433,0.821
 motionsense,deepconvlstm,2,awgn,fault only,downstairs,0.7256,
-motionsense,deepconvlstm,2,drift,fault,downstairs,0.4328,0.1846
+motionsense,deepconvlstm,2,drift,fault,downstairs,0.4328,0.1845
 motionsense,deepconvlstm,2,drift,rescaled,sitting,0.2429,0.7784
 motionsense,deepconvlstm,2,drift,fault only,downstairs,0.4517,
 motionsense,deepconvlstm,2,spikes,fault,downstairs,0.523,0.3011
 motionsense,deepconvlstm,2,spikes,rescaled,sitting,0.2433,0.8046
-motionsense,deepconvlstm,2,spikes,fault only,downstairs,0.6957,
-motionsense,deepconvlstm,2,dropout,fault,standing,0.2931,0.6323
+motionsense,deepconvlstm,2,spikes,fault only,downstairs,0.696,
+motionsense,deepconvlstm,2,dropout,fault,standing,0.2931,0.6322
 motionsense,deepconvlstm,2,dropout,rescaled,downstairs,0.2647,0.7246
 motionsense,deepconvlstm,2,clean,stats only,downstairs,0.2659,0.7436
 motionsense,deepconvlstm,2,clean,x0.1,standing,0.9702,0.2087
-motionsense,deepconvlstm,2,clean,x0.5,walking,0.2489,0.9008
+motionsense,deepconvlstm,2,clean,x0.5,walking,0.2491,0.9009
 motionsense,deepconvlstm,2,clean,x2.0,walking,0.261,0.929
-motionsense,deepconvlstm,2,clean,x4.0,sitting,0.2527,0.9001
+motionsense,deepconvlstm,2,clean,x4.0,sitting,0.2527,0.9002

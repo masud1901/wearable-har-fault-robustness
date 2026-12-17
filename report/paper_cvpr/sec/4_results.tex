@@ -1,0 +1,174 @@
+\section{Results}
+\subsection{Clean and corrupted performance}
+\label{sec:clean}
+\begin{table}[t]
+\caption{Macro F1 and accuracy (\%) on clean test data, mean over subjects and seeds, with clean and augmented training.}
+\label{tab:clean}
+\centering\small\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Measure, training & Dataset & ResNet & Incept. & DCLSTM & RF \\
+\midrule
+F1, clean & UCI-HAR & 90.6 & 90.3 & 88.9 & 90.0 \\
+ & MotionSense & 84.7 & 87.0 & 90.5 & 96.3 \\
+ & WISDM & 78.8 & 72.9 & 75.1 & 76.1 \\
+ & PAMAP2 & 58.5 & 57.8 & 67.3 & 89.4 \\
+\midrule
+F1, augm. & UCI-HAR & 91.0 & 90.4 & 88.9 & 91.2 \\
+ & MotionSense & 84.7 & 88.8 & 90.4 & 95.0 \\
+ & WISDM & 76.7 & 71.7 & 71.3 & 70.8 \\
+ & PAMAP2 & 65.5 & 63.5 & 69.9 & 86.4 \\
+\midrule
+Acc., clean & UCI-HAR & 91.2 & 91.1 & 89.5 & 90.8 \\
+ & MotionSense & 87.2 & 89.9 & 92.1 & 96.6 \\
+ & WISDM & 82.1 & 78.3 & 78.5 & 77.0 \\
+ & PAMAP2 & 62.5 & 62.4 & 70.7 & 89.8 \\
+\midrule
+Acc., augm. & UCI-HAR & 91.7 & 91.0 & 89.8 & 91.9 \\
+ & MotionSense & 87.3 & 90.9 & 92.6 & 95.0 \\
+ & WISDM & 79.4 & 77.3 & 75.1 & 74.4 \\
+ & PAMAP2 & 67.7 & 67.0 & 72.8 & 86.7 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+Table~\ref{tab:clean} reports the clean-data baselines, and Fig.~\ref{fig:curves} shows the F1 curves across fault levels. The deep networks perform similarly on UCI-HAR, but their scores are lower than the forest's on PAMAP2. Subject 108 accounts for much of this difference. This participant is left-handed and wears the wrist sensor on the dominant hand. On this subject, clean-trained networks achieve macro F1 scores of 31--52\%, compared with 63--81\% for the other two test subjects. The forest reaches 90\%. The PAMAP2 comparison between the forest and neural networks should therefore be interpreted cautiously.
+
+\subsection{Which faults matter}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig_curves.pdf}
+\caption{Macro F1 against severity level for clean-trained models, averaged over three seeds except for the PAMAP2 Random Forest, which has two. Rows are datasets, columns are faults; levels are defined in Table~\ref{tab:faults}.}
+\label{fig:curves}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig_collapse_arrows.pdf}
+\caption{Fault power needed to make each model collapse, as a percentage of the signal power (logarithmic axis), from clean training (filled) to augmented training (hollow). Further right means a stronger fault is needed, so an arrow pointing right is an improvement. Markers are the median over seeds and shaded bars the range over seeds (three seeds, except two for the PAMAP2 Random Forest). An asterisk marks a median collapse point beyond level~9; the plotted value is the level-9 fault-power bound.}
+\label{fig:collapse}
+\end{figure*}
+\begin{table}[t]
+\caption{Collapse points of clean-trained models in physical units (median over seeds). For noise a higher SNR means earlier collapse; for the other faults a lower value does.}
+\label{tab:collapse}
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Model & Noise (dB) & Drift (amp.) & Spikes (\%) & Missing (\%) \\
+\midrule
+UCI-HAR & ResNet & 4.1 & 0.63 & 3.2 & 33 \\
+ & Incept. & 3.1 & 0.68 & 4.2 & 34 \\
+ & DCLSTM & 2.0 & 0.54 & 5.3 & 37 \\
+ & RF & 11.5 & 0.39 & 2.0 & 37 \\
+\midrule
+MotionSense & ResNet & 7.2 & 0.34 & 2.4 & 42 \\
+ & Incept. & 8.4 & 0.50 & 2.3 & 39 \\
+ & DCLSTM & 4.3 & 0.36 & 3.3 & 35 \\
+ & RF & 14.0 & 0.30 & 1.0 & 24 \\
+\midrule
+WISDM & ResNet & 11.5 & 0.55 & 1.9 & 21 \\
+ & Incept. & 12.8 & 0.79 & 2.2 & 31 \\
+ & DCLSTM & 10.6 & 0.70 & 2.1 & 20 \\
+ & RF & 16.8 & 0.29 & 2.0 & 17 \\
+\midrule
+PAMAP2 & ResNet & 0.7 & 0.61 & 4.3 & 41 \\
+ & Incept. & 3.8 & 0.59 & 3.7 & 42 \\
+ & DCLSTM & 4.0 & 0.59 & 3.1 & 45 \\
+ & RF & 17.4 & 0.28 & 1.3 & 27 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+Fig.~\ref{fig:collapse} and Table~\ref{tab:collapse} summarize the collapse points. For all 16 dataset--model pairs trained on clean data, spikes required more injected power than noise or drift to cause collapse. Among the deep networks, drift caused collapse at lower fault power on UCI-HAR, MotionSense, and PAMAP2. Noise caused collapse at lower fault power on WISDM. For the forest, noise caused collapse at lower fault power on all four datasets. The noise and drift collapse points differed by less than 0.5\,dB on UCI-HAR and MotionSense, and by about 3\,dB on WISDM and PAMAP2.
+
+For missing samples, collapse occurs after 24--45\% of samples are lost on UCI-HAR, MotionSense, and PAMAP2. On WISDM, collapse occurs after 17--31\% are lost. WISDM has both the shortest windows and the fewest channels. These results do not show which factor accounts for the difference.
+
+The ranking was similar when we changed the collapse threshold. At thresholds of 5 and 20 percentage points, spikes remained the least harmful additive fault in all 16 pairs, and the most harmful fault for the deep networks did not change. For the forest, noise remained the most harmful fault except on one dataset at the 5-percentage-point threshold.
+
+\subsection{Is early collapse a deep learning problem?}
+In this comparison, early collapse was not limited to the deep networks. The forest reached collapse at higher noise SNRs and lower drift amplitudes than all three networks on all four datasets. It also reached collapse at lower spike rates on three datasets; on WISDM, its spike collapse point was similar to ResNet's. For missing samples, the forest collapsed first on three datasets. To complement these relative collapse points, we averaged macro F1 across the nine severity levels. The absolute scores give a more mixed picture. The forest has the lowest F1 under noise on UCI-HAR, MotionSense, and WISDM, but the highest F1 under missing samples on UCI-HAR, MotionSense, and PAMAP2. It also has the highest F1 under drift and spikes on PAMAP2, where its clean baseline is much higher, and under spikes on WISDM. These findings apply to the selected networks and this feature set; they do not establish a general difference between deep and non-deep learning.
+
+\subsection{Effect of augmented training}
+Augmented training shifted the collapse point to a more severe level in 62 of 64 dataset--model--fault cases (Fig.~\ref{fig:collapse}). The two exceptions were ResNet and InceptionTime under missing samples on PAMAP2; they are not shown in the figure. Spikes remained the least harmful additive fault in 13 of the 16 pairs. Because the test fault type was included in augmented training, this comparison does not establish robustness to unseen fault types.
+
+\subsection{How failure unfolds}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig_confidence.pdf}
+\caption{Macro F1 (solid) and mean top-class probability (dashed; ``confidence'' in the legend) against severity level for clean-trained models. Both measures are averaged over subjects and model--seed runs. Blue denotes the mean over nine deep-network runs; amber denotes the mean over three Random Forest runs (two for PAMAP2). Rows are datasets and columns are faults.}
+\label{fig:confidence}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/fig_recall.pdf}
+\caption{Recall of each activity against severity level, averaged over nine clean-trained deep-network runs and computed over pooled test windows. The red line marks the first tested level at which mean macro F1 across the deep networks is at least 10 percentage points below its clean mean. This reference is distinct from the seed-wise interpolated collapse points reported in Table~\ref{tab:collapse}.}
+\label{fig:recall}
+\end{figure*}
+\emph{Top-class probability does not track performance.} In several dataset--fault conditions, mean top-class probability remains high as macro F1 declines (Fig.~\ref{fig:confidence}). This is especially clear for WISDM under severe noise: the deep networks' mean top-class probability stays near its clean-data level even as macro F1 falls sharply. The probability summary is descriptive and should not be interpreted as a measure of calibration.
+
+\emph{Standing fails first.} Recall declines at different rates across activities (Fig.~\ref{fig:recall}). Under noise, drift, and spikes, standing is the first activity, either alone or tied with another, to lose 20 percentage points of recall in all four datasets. It is also the first to lose half of its clean-data recall. Under noise on WISDM, standing recall falls from 98\% to 11\% by the point at which overall F1 has collapsed. This pattern does not hold for missing samples or for every stationary activity. For example, lying retains recall much longer on UCI-HAR and PAMAP2. We did not test why standing is especially vulnerable.
+
+\subsection{Where predictions go}
+\begin{table}[t]
+\caption{Predicted-class shares at level~9 under clean training. The top class is the one with the largest mean share across available model--seed runs. \emph{Clean} and \emph{Fault} give that class's mean share on clean and corrupted test windows; \emph{Runs} counts runs in which it has the largest share.}
+\label{tab:classes}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lllrrr}
+\toprule
+Dataset & Fault & Top class & Clean (\%) & Fault (\%) & Runs \\
+\midrule
+UCI-HAR & Gaussian noise & walking down & 15 & 46 & 5/12 \\
+ & Baseline drift & walking up & 16 & 46 & 6/12 \\
+ & Spikes & walking down & 15 & 43 & 5/12 \\
+ & Missing samples & sitting & 17 & 38 & 9/12 \\
+\midrule
+MotionSense & Gaussian noise & jogging & 9 & 56 & 6/12 \\
+ & Baseline drift & jogging & 9 & 52 & 7/12 \\
+ & Spikes & jogging & 9 & 47 & 6/12 \\
+ & Missing samples & standing & 20 & 30 & 7/12 \\
+\midrule
+WISDM & Gaussian noise & jogging & 28 & 100 & 12/12 \\
+ & Baseline drift & jogging & 28 & 77 & 9/12 \\
+ & Spikes & jogging & 28 & 90 & 12/12 \\
+ & Missing samples & upstairs & 13 & 46 & 12/12 \\
+\midrule
+PAMAP2 & Gaussian noise & rope jumping & 3 & 28 & 3/11 \\
+ & Baseline drift & running & 4 & 30 & 4/11 \\
+ & Spikes & rope jumping & 3 & 29 & 4/11 \\
+ & Missing samples & ironing & 13 & 22 & 8/11 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+At the highest fault level, predictions become concentrated in some dataset--fault conditions, but not in all of them (Table~\ref{tab:classes}). On WISDM, noise sends more than 99.8\% of windows to jogging in all 12 model--seed runs, even though jogging accounts for only 28\% of predictions on clean input. Under spikes, 90\% of windows are predicted as jogging; under drift, 77\%. Missing samples instead increase the share predicted as upstairs from 13\% to 46\%. On MotionSense, noise, drift, and spikes shift predictions toward jogging (47--56\%, compared with 9\% on clean input), although jogging is the top class in only about half the runs. Under missing samples, UCI-HAR predictions shift toward sitting and MotionSense predictions shift toward standing. PAMAP2 shows no similarly dominant class: no class exceeds 30\% of predictions on average.
+
+\subsection{Does the activity still matter?}
+\begin{table}[t]
+\caption{Fault-alone control at level~9 for clean-trained deep networks: the modal run-level top class, the mean share assigned to each run's top class (\%), and the number of runs selecting the modal class.}
+\label{tab:only}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Dataset & Fault & Activity + fault & Fault alone \\
+\midrule
+WISDM & Gaussian noise & jogging 100 (9/9) & jogging 100 (9/9) \\
+ & Baseline drift & jogging 70 (6/9) & jogging 58 (6/9) \\
+ & Spikes & jogging 98 (9/9) & jogging 92 (9/9) \\
+\midrule
+MotionSense & Gaussian noise & jogging 42 (3/9) & downstairs 59 (6/9) \\
+ & Baseline drift & jogging 68 (7/9) & jogging 65 (7/9) \\
+ & Spikes & jogging 48 (5/9) & downstairs 53 (6/9) \\
+\midrule
+UCI-HAR & Gaussian noise & walking 32 (4/9) & walking 36 (3/9) \\
+ & Baseline drift & walk down 38 (6/9) & walk down 36 (6/9) \\
+ & Spikes & walk down 32 (2/9) & walking 37 (3/9) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+In some conditions, the top predicted class is the same with and without the underlying activity (Table~\ref{tab:only}). On WISDM, the fault-alone input produces jogging as the top class under noise, drift, and spikes. For noise and spikes, the mean share assigned to the top class is similar with and without activity. Under drift, it is lower for the fault-alone input (58\% versus 70\%). On MotionSense and UCI-HAR, the top class also matches between the two inputs under drift. These results suggest that the fault can influence predictions, but the pattern is not consistent across conditions. Under noise and spikes on MotionSense and spikes on UCI-HAR, the top class differs between inputs. On UCI-HAR, no predicted class exceeds 38\% on average.
+
+Increased amplitude may help explain this pattern. Multiplying clean WISDM windows by four, without adding a fault, causes 92\% to be labeled jogging. The corresponding share for MotionSense is 49\%. Multiplying the windows by 0.1 instead shifts predictions toward stationary activities. These controls are consistent with fault power resembling vigorous movement, but they do not separate amplitude effects from changes in frequency content. They also do not explain the UCI-HAR results, and PAMAP2 was not tested.

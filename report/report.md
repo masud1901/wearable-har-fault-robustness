@@ -2,7 +2,7 @@
 
 **Md Akmol Masud**
 ELEC872: AI and Interactive Systems, 2026
-Code: https://github.com/masud1901/kalman-har-robustness
+Code: https://github.com/masud1901/wearable-har-fault-robustness
 
 ---
 
@@ -359,4 +359,4 @@ Whether cleaning the signal helps wearable activity recognition depends on the m
 
 ## Appendix A: Reproducibility
 
-All code is public at https://github.com/masud1901/kalman-har-robustness. `python run_all.py` downloads UCI-HAR, tunes preprocessing, runs every experiment and analysis, and writes a results bundle (CSV, figures, tables, logs, and no model files). The Colab notebook in the repository runs the same pipeline on a GPU and ends with one download. The run reported here used commit `b01ba45` on a Tesla T4. A `--quick` mode runs a reduced version of every stage in minutes.
+All code is public at https://github.com/masud1901/wearable-har-fault-robustness. `python run_all.py` downloads UCI-HAR, tunes preprocessing, runs every experiment and analysis, and writes a results bundle (CSV, figures, tables, logs, and no model files). The Colab notebook in the repository runs the same pipeline on a GPU and ends with one download. The run reported here used commit `b01ba45` on a Tesla T4. A `--quick` mode runs a reduced version of every stage in minutes.
