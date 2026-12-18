@@ -18,7 +18,10 @@ from analysis import plot_style as ps
 from analysis import stress_summary as ss
 
 FAMILY = {"Deep networks": (ss.DEEP, "#2a78d6", "o"), "Random Forest": (["rf"], "#eda100", "D")}
-SEQ = LinearSegmentedColormap.from_list("recall", ["#f4f8fd", "#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"])
+# Sequential recall scale: high recall fades toward white so failure stands out.
+SEQ = LinearSegmentedColormap.from_list(
+    "recall", ["#f7fbff", "#deebf7", "#c6dbef", "#9ecae1", "#6baed6",
+               "#4292c6", "#2171b5", "#08519c", "#08306b"]).reversed()
 
 
 def fig_confidence(df, out):
@@ -85,33 +88,66 @@ def collapse_level(curves, ds, f):
 
 
 def fig_recall(table, curves, out):
-    heights = [len(ss.CLASSES[ds]) + 1.2 for ds in ss.DATASETS]
-    fig, axes = ps.plt.subplots(4, 4, figsize=(ps.TEXT, 6.2), sharex=True,
-                                gridspec_kw=dict(height_ratios=heights, hspace=0.09, wspace=0.07))
+    heights = [len(ss.CLASSES[ds]) + 1.4 for ds in ss.DATASETS]
+    fig = ps.plt.figure(figsize=(ps.TEXT, 5.8))
+    gs = fig.add_gridspec(4, 4, left=0.135, right=0.995, top=0.945, bottom=0.180,
+                          height_ratios=heights, hspace=0.085, wspace=0.055)
     cmap = SEQ.copy()
     cmap.set_bad("#bbbbbb")
+    collapse_color = "#D55E00"
+    axes = np.empty((4, 4), dtype=object)
     for i, ds in enumerate(ss.DATASETS):
         names = [c.replace("walking_downstairs", "walk down").replace("_", " ") for c in ss.CLASSES[ds]]
         for j, f in enumerate(ss.FAULTS):
-            ax = axes[i, j]
+            ax = fig.add_subplot(gs[i, j])
+            axes[i, j] = ax
             ax.grid(False)
-            im = ax.imshow(100 * table[(ds, f)], cmap=cmap, vmin=0, vmax=100, aspect="auto", interpolation="nearest")
+            ax.imshow(100 * table[(ds, f)], cmap=cmap, vmin=0, vmax=100, aspect="auto",
+                      interpolation="nearest")
+            n = len(names)
+            for gx in np.arange(0.5, 9.5, 1.0):
+                ax.axvline(gx, color="white", lw=0.35, alpha=0.35, zorder=2)
+            for gy in np.arange(0.5, n - 0.5, 1.0):
+                ax.axhline(gy, color="white", lw=0.35, alpha=0.35, zorder=2)
             level = collapse_level(curves, ds, f)
-            if level is not None:                       # line on the left edge of the first collapsed column
-                ax.axvline(level - 0.5, color="#c4261d", lw=1.4)
-            ax.set_yticks(range(len(names)), names if j == 0 else [], fontsize=6)
-            ax.tick_params(length=0)
-            ax.set_xticks([0, 3, 6, 9], ["clean", "3", "6", "9"])
+            if level is not None:                       # marker on the left edge of the first collapsed column
+                x = level - 0.5
+                ax.axvline(x, color="white", lw=2.1, alpha=0.8, zorder=4)
+                ax.axvline(x, color=collapse_color, lw=1.0, ls=(0, (3.2, 1.6)), zorder=5)
+                ax.plot(x, -0.48, marker="v", ms=3.2, color=collapse_color,
+                        markeredgecolor="white", markeredgewidth=.35, clip_on=False, zorder=6)
+            ax.set_yticks(range(n), names if j == 0 else [], fontsize=6.8)
+            if j == 0:                                  # highlight the activity discussed in the results
+                for lab in ax.get_yticklabels():
+                    if lab.get_text() == "standing":
+                        lab.set_fontweight("bold")
+            ax.tick_params(length=0, pad=2)
+            if i == len(ss.DATASETS) - 1:
+                ax.set_xticks([0, 3, 6, 9], ["clean", "3", "6", "9"])
+            else:
+                ax.set_xticks([])
             if i == 0:
-                ax.set_title(ps.LABEL[f])
+                ax.set_title(ps.LABEL[f], pad=3, fontsize=8.5)
             if j == 0:
-                ax.annotate(ps.LABEL[ds], (-0.62, 0.5), xycoords="axes fraction", rotation=90, va="center",
-                            ha="center")
-    for ax in axes[-1]:
-        ax.set_xlabel("severity level")
-    bar = fig.colorbar(im, ax=axes, orientation="horizontal", fraction=0.025, pad=0.065, aspect=45)
-    bar.set_label("recall (%)")
-    bar.outline.set_linewidth(0.4)
+                ax.annotate(ps.LABEL[ds], (-0.60, 0.5), xycoords="axes fraction", rotation=90,
+                            va="center", ha="center", fontsize=8.2, fontweight="bold")
+            for sp in ax.spines.values():
+                sp.set_visible(False)
+    fig.text(0.565, 0.132, "severity level", ha="center", va="center", fontsize=8)
+    cax = fig.add_axes([0.20, 0.055, 0.42, 0.014])
+    bar = fig.colorbar(ps.plt.cm.ScalarMappable(norm=ps.plt.Normalize(0, 100), cmap=cmap),
+                       cax=cax, orientation="horizontal", ticks=[0, 25, 50, 75, 100])
+    bar.outline.set_visible(False)
+    bar.ax.tick_params(length=2, width=.4, pad=1.5, labelsize=7)
+    bar.set_label("recall (%)", labelpad=2, fontsize=8)
+    lx0, lx1, ly = 0.70, 0.745, 0.062
+    fig.add_artist(Line2D([lx0, lx1], [ly, ly], transform=fig.transFigure,
+                          color=collapse_color, lw=1.0, ls=(0, (3.2, 1.6))))
+    fig.add_artist(Line2D([(lx0 + lx1) / 2], [ly], transform=fig.transFigure,
+                          color=collapse_color, marker="v", ms=3.2,
+                          markeredgecolor="white", markeredgewidth=.35, ls="none"))
+    fig.text(lx1 + 0.012, ly, "deep-network collapse point", va="center", ha="left",
+             fontsize=7, color="#333333")
     ps.savefig(fig, os.path.join(out, "fig_recall"))
 
 

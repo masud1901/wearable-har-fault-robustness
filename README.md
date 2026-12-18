@@ -23,6 +23,16 @@ Each fault type is applied independently at nine severity levels using subject-w
 
 The paper source is maintained separately on Overleaf and is not tracked in this repository.
 
+## Selected figures
+
+![Experimental workflow](figures/workflow.png)
+
+**Experimental workflow.** We prepare four datasets with subject-wise splits, inject one synthetic fault at a time across nine severity levels, and evaluate clean-trained and fault-augmented classifiers.
+
+![Macro F1 under sensor faults](figures/fig_curves.png)
+
+**Macro F1 under sensor faults.** Rows are datasets and columns are faults. The PDF version is in [`figures/`](figures/).
+
 ## Repository layout
 
 ```
@@ -30,6 +40,7 @@ kalmanhar/                  Core package: data loaders, stream corruption, model
                             Kalman layers, preprocessing, temporal stages, metrics, warning scores
 experiments/                Experiment runners (stress test and its helper definitions)
 analysis/                   Result aggregation, figures, tables, and class-bias diagnostics
+figures/                    README preview images and selected paper figures
 results/stress/             Compact stress-test outputs (CSVs, prediction arrays, summaries)
 kaggle/                     Kaggle notebooks for the GPU and Random Forest runs
 configs/                    Tuned preprocessing parameters
@@ -89,17 +100,6 @@ Some tests require the downloaded datasets and are skipped when those files are 
 - **MotionSense**: M. Malekzadeh, R. G. Clegg, A. Cavallaro, H. Haddadi, *Mobile Sensor Data Anonymization*, IoTDI 2019 (https://github.com/mmalekzadeh/motion-sense).
 - **WISDM v1.1**: J. R. Kwapisz, G. M. Weiss, S. A. Moore, *Activity Recognition using Cell Phone Accelerometers*, SIGKDD Explorations 2011 (https://www.cis.fordham.edu/wisdm/dataset.php).
 - **PAMAP2**: A. Reiss, D. Stricker, *Introducing a New Benchmarked Dataset for Activity Monitoring*, ISWC 2012 (CC BY 4.0, https://archive.ics.uci.edu/dataset/231).
-
-## Citation
-
-```bibtex
-@software{masud2026wearableharfault,
-  author = {Masud, Md Akmol},
-  title  = {Severity-Dependent Robustness and Prediction Shifts in Wearable Activity Recognition Under Synthetic Sensor Faults},
-  year   = {2026},
-  url    = {https://github.com/masud1901/wearable-har-fault-robustness}
-}
-```
 
 ## License
 
